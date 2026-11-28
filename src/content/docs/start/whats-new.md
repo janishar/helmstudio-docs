@@ -1,15 +1,24 @@
 ---
-title: What's new in 0.1.0-alpha.6
-description: The latest release, with Magic and its director Assistant, an Assistant that listens, audio fades, crossfades and ducking, music and sound effects on Create, several model folders per host, a new rail and clearer error states.
+title: What's new in 0.1.0-alpha.7
+description: The latest release, a small fix on top of 0.1.0-alpha.6, which brought Magic and its director Assistant, an Assistant that listens, audio fades, crossfades and ducking, music and sound effects on Create, several model folders per host, a new rail and clearer error states.
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.6 is out, released on 28 November 2026 as a pre-release. Get it from
+0.1.0-alpha.7 is out, released on 29 November 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs:
 [Install and run](/start/install/).
+
+## Fixes in 0.1.0-alpha.7
+
+- **MiniMax H3 and ZONOS3 work from the Mac app.** The alpha.6 `.dmg` left out their programs, so those models
+  failed with "the h3 binary is not built". If you are on alpha.6, update.
+- **The Assistant no longer stops while other runs finish.** Designing a voice or running blocks on a Magic board
+  could fail with "board changed since you opened it".
+
+Everything else below came in 0.1.0-alpha.6, released on 28 November 2026.
 
 ## Magic
 
@@ -158,4 +167,4 @@ See [MCP tools](/mcp/tools/#magic-boards).
   [Web search](/plugins/web-search/), [skills](/plugins/skills/) and [Media tools](/plugins/media-tools/), render
   times on every take, a faster Gallery, and a Mac app that updates itself.
 
-Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.6/CHANGELOG.md).
+Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.7/CHANGELOG.md).

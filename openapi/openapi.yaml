@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: helmstudio API
-  version: 1.110.0
+  version: 1.111.0
   description: The HTTP API of helmstudio, served through its gateway. See the API overview for authentication, errors and live updates.
 servers:
   - url: http://localhost:8300
@@ -20940,6 +20940,7 @@ components:
         revision:
           type: integer
           minimum: 1
+          description: The board's current revision
         design:
           type: string
           minLength: 1
@@ -21027,7 +21028,7 @@ components:
         revision:
           type: integer
           minimum: 1
-          description: The board's current revision (409 when stale)
+          description: The board's current revision
         views:
           type: array
           minItems: 1
@@ -21217,7 +21218,7 @@ components:
         revision:
           type: integer
           minimum: 1
-          description: The board's current revision, as the caller has it (409 when stale)
+          description: The board's current revision, as the caller has it
         blocks:
           type: array
           minItems: 1
