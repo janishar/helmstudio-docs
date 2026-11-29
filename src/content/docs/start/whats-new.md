@@ -1,15 +1,54 @@
 ---
-title: What's new in 0.1.0-alpha.7
-description: The latest release, a small fix on top of 0.1.0-alpha.6, which brought Magic and its director Assistant, an Assistant that listens, audio fades, crossfades and ducking, music and sound effects on Create, several model folders per host, a new rail and clearer error states.
+title: What's new in 0.1.0-alpha.8
+description: The latest release lets you change a Magic board's or a sequence's size and frame rate after it is made, and fit or retime each shot on its own. Below it, 0.1.0-alpha.7's fixes and 0.1.0-alpha.6, which brought Magic and its director Assistant, an Assistant that listens, audio fades, and music and sound effects on Create.
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.7 is out, released on 29 November 2026 as a pre-release. Get it from
+0.1.0-alpha.8 is out, released on 29 November 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs:
 [Install and run](/start/install/).
+
+## Change the size and frame rate later
+
+- **A Magic board's canvas.** Click the size chip in the board's top bar to open **Canvas**: a preset (now with 9:16
+  1080 × 1920) or **Custom** in steps of 8, any frame rate from 1 to 120, and the **Fit** for a new shape (**Fit**,
+  **Center crop**, **Fit width**, **Fit height**). Every block keeps its time in seconds. It is one edit, with Undo
+  and a line in History. See [Change the size or frame rate](/studio/magic/#change-the-size-or-frame-rate).
+- **Old shots stay, fitted.** Shots made at the old size are fitted and scaled, and retimed to the new frame rate.
+  They show a grey badge with their size (such as **848 × 480**) and **Run again at W × H** in their menu. A big size
+  warns when shots may not fit a host's memory.
+- **Sequence settings on the Timeline.** The size chip opens the same choices for a sequence: any whole frame rate
+  from 1 to 120, and Fit (the whole picture, the default, as Export did before), Center crop, Fit width or Fit height.
+  Clips made at another size or frame rate are fitted and retimed in the player and Export, with the same badge and
+  **Re-render at W × H**. See [Sequence settings](/studio/timeline/#sequence-settings).
+
+## Fit and time each shot
+
+- **Each clip and block fits on its own**: Fit, Fill, Fit width or Fit height, for an image or video.
+- **Slow or fast to fill** (0.25× to 4×) makes a take fill its block or clip; audio keeps its pitch.
+- Set them in Magic's block dialog, the Timeline inspector or the right-click menu. The player, Send to Timeline and
+  Export match. See [Picture and Time](/studio/magic/#picture-and-time) and
+  [The clip inspector](/studio/timeline/#the-clip-inspector).
+
+## Smaller things
+
+- **Takes show their size and length** in Magic's frame and block dialogs and the side panel: a video's size and
+  seconds, an image's size, audio's seconds.
+- **Magic remembers each board's zoom** and scroll, in this browser.
+- **The Mac app's start list** stays a small card in the middle of a large or full-screen window.
+- The [Assistant](/studio/assistant/) and [helm mcp](/mcp/tools/) can do all of the above.
+
+## Known limits in 0.1.0-alpha.8
+
+- A shot shown at a bigger size is scaled up, not made again: it looks softer until you run it again (or re-render
+  it) at the new size.
+- A big canvas can make shots too big for a host's memory, long LTX shots most of all. Canvas warns, but does not
+  stop it.
+- The rest are as in 0.1.0-alpha.6: see its
+  [release notes](https://github.com/janishar/helmstudio/releases/tag/v0.1.0-alpha.6).
 
 ## Fixes in 0.1.0-alpha.7
 
@@ -18,14 +57,15 @@ sidebar:
 - **The Assistant no longer stops while other runs finish.** Designing a voice or running blocks on a Magic board
   could fail with "board changed since you opened it".
 
-Everything else below came in 0.1.0-alpha.6, released on 28 November 2026.
+0.1.0-alpha.7 was a short fix release on 29 November 2026. Everything else below came in 0.1.0-alpha.6, released on
+28 November 2026.
 
 ## Magic
 
 A new page in the rail, after Create, to lay out a short film in time.
 
-- **New board** asks the name, the size (four presets or a custom width and height) and the frame rate. They stay
-  as set; the top bar shows them with a lock.
+- **New board** asks the name, the size (presets or a custom width and height) and the frame rate. From
+  0.1.0-alpha.8 you can change them later.
 - Lanes for the **Assets** row, **Storyboard**, **Shots**, **Voice**, **Music**, **Sound**, and lanes you name.
 - **Add** at any point on a lane: a shot, a still, a line, a dialogue, a music cue, a sound or a storyboard frame,
   5 s, 10 s or a custom length. **From Gallery** places a take you already have.
@@ -167,4 +207,4 @@ See [MCP tools](/mcp/tools/#magic-boards).
   [Web search](/plugins/web-search/), [skills](/plugins/skills/) and [Media tools](/plugins/media-tools/), render
   times on every take, a faster Gallery, and a Mac app that updates itself.
 
-Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.7/CHANGELOG.md).
+Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.8/CHANGELOG.md).

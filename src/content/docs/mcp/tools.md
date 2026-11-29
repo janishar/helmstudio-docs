@@ -53,7 +53,7 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `show_timeline` | Read | One sequence for an agent: its revision, tracks, every clip flat (ids, times in seconds and frames), and its exports. |
 | `timeline_frame` | Read | The picture at a time, as an image. |
 | `try_timeline_edit` | Read | Tries edits without saving: the result it would have, or the op that fails and why. |
-| `edit_timeline` | Destructive | Applies edits (split, trim, move, remove, lift, replace, set, add, insert and more) in order, all or nothing, as one undo step. `set` takes a clip's fades and crossfade; `ducking` sets Duck music. |
+| `edit_timeline` | Destructive | Applies edits (split, trim, move, remove, lift, replace, set, add, insert and more) in order, all or nothing, as one undo step. `set` takes a clip's fades, crossfade, `fit` and `speed`; `canvas` changes the sequence's size, frame rate and fit; `ducking` sets Duck music. |
 | `timeline_revisions` | Read | A sequence's history (the last 100 revisions: who, via what, which ops), or one revision. |
 | `restore_timeline` | Destructive | Brings back a kept revision as a new one. |
 | `add_to_timeline` | Write | Appends takes in order (V1, or A2 to A9 for sound). Without a timeline id, makes a new sequence. |
@@ -88,7 +88,7 @@ write does what it says when it is called, and your client's own ask is the Yes.
 | `design_voice` | Write | Designs a character's voice from words and starts one run saying a line. |
 | `save_voice` | Write | Keeps the take you picked as that voice's clip and sets it on the asset. Needs `consent: true`: you have the right to use this voice. |
 | `send_to_timeline` | Write | The board as a new sequence; the answer says what went and what it bakes. |
-| `edit_board` | Destructive | Applies edits in order, all or nothing, as one undo step. A block's `gain_db` sets its level, `fade_in` and `fade_out` its fades; a `crossfade` join blends two sound blocks; `ducking` sets Duck music. |
+| `edit_board` | Destructive | Applies edits in order, all or nothing, as one undo step. A block's `gain_db` sets its level, `fade_in` and `fade_out` its fades; a `crossfade` join blends two sound blocks; a block's `fit` and `speed` set how its take fits and fills; `canvas` changes the board's size, frame rate and fit; `ducking` sets Duck music. |
 | `restore_board` | Destructive | Brings back a kept revision as a new one. |
 
 ### Building a board

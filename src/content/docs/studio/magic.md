@@ -16,7 +16,7 @@ board. When it plays right, **Export** makes an MP4, and **Send to Timeline** ma
 Magic is in the rail after **Create**. The board fills the page's height; its lanes scroll inside it.
 
 - **Top bar**: the board's name (open it to switch boards, search them or make a new one), its size and frame rate
-  with a lock, **Snapshots**, **History**, **Sends**, the **Undo** and **Redo** icons, **Export**, and the **Send to
+  (click them to change the [canvas](#change-the-size-or-frame-rate)), **Snapshots**, **History**, **Sends**, the **Undo** and **Redo** icons, **Export**, and the **Send to
   Timeline** icon beside it.
 - **Tools**: **Snap**, **Insert** or **Overwrite**, **+ Lane**, the side panel toggle, **Play**, **Run board** with
   its estimate (such as **· ≈ 1:35**), **Stop runs (N)** while anything is queued or running, and the zoom group
@@ -28,6 +28,8 @@ Magic is in the rail after **Create**. The board fills the page's height; its la
   or **F** for full screen; **Esc** comes back.
 - **Warnings**: an icon with a count at the bottom left when blocks need you. See
   [Blocks that need you](#blocks-that-need-you).
+
+Each board opens at the zoom and scroll you left it at, in this browser.
 
 To zoom, use ⌘ + the mouse wheel or pinch on a trackpad; it zooms at the pointer. Shift + the wheel scrolls across.
 **Fit** (⇧Z) shows the whole board.
@@ -45,14 +47,35 @@ At phone width the player sits on top, the lanes scroll sideways, and a tap open
 1. Open the board's name and choose **New board**.
 2. Give it a **Name**, or leave it empty: an untitled board names itself from its first prompt, as a Timeline
    sequence does. A short "named by …" note shows once beside the name. A name you type is kept.
-3. Pick a **Size**: 16:9 1280 × 720, 16:9 1920 × 1080, 9:16 720 × 1280, 1:1 1024 × 1024, or **Custom** (width and
-   height in steps of 16).
+3. Pick a **Size**: 16:9 1280 × 720, 16:9 1920 × 1080, 9:16 720 × 1280, 9:16 1080 × 1920, 1:1 1024 × 1024, or
+   **Custom** (width and height in steps of 8).
 4. Pick the **Frame rate**: 24, 25, 30, 50 or 60.
 5. Press **Create**.
 
-The size and frame rate can't change later. The top bar shows them with a lock. Sound is 48 kHz.
+You can change the size and frame rate later. Sound is 48 kHz.
 
 ![New board: name, size, width and height, frame rate](/screens/magic-newboard.jpg)
+
+### Change the size or frame rate
+
+1. Click the size chip in the top bar (such as **848 × 480 · 24 fps**). **Canvas** opens.
+2. Pick a **Size** preset, or **Custom**: a width or height you type moves to the nearest step of 8.
+3. Set the **Frame rate**: any whole number from 1 to 120, with 24, 25 and 30 as quick picks.
+4. Pick the **Fit** for a new shape: **Fit** (the whole picture, with black bars), **Center crop** (fills the
+   canvas and cuts the edges, the default), **Fit width** or **Fit height**. It is greyed ("same shape") when only
+   the frame rate changes.
+5. Press **Apply**.
+
+![Canvas: a 9:16 preset, width and height, the frame rate and the four Fit choices](/screens/magic-canvas.jpg)
+
+It is one edit: the note has **Undo**, and History shows it. Every block keeps its place and length in seconds, so
+voice, music and fades stay in step. If a block is too short for the new frame rate, Canvas says so and Apply stays
+off. A big size shows a warning when shots may not fit a host's memory; Apply still works.
+
+Shots made at the old size are not run again. They play and export fitted to the new canvas (scaled up when it is
+bigger, so they look softer), and a take made at another frame rate is retimed. Such a block shows a grey badge with
+the size it was made at, such as **848 × 480**. Its menu has **Run again at 1080 × 1920**, and
+[Blocks that need you](#blocks-that-need-you) lists these blocks in grey with **Run again at the new size**.
 
 ## Add a block
 
@@ -122,7 +145,8 @@ Double-click a block, or choose **Open**, to see all of it:
 - The **run history**: each run with its variant and seed (such as **Run 3 · Distilled · seed 46**), how long it took,
   and whether the Assistant ran it.
 - The request, with **Advanced**.
-- Its takes, and under the picture the model and variant that made it. Click a take to show it, **Pin** the one the
+- Its takes, and under the picture the model and variant that made it, with the take's size and length (a video
+  "832 × 512 · 4.0 s", an image its size, audio its length). The side panel shows them too. Click a take to show it, **Pin** the one the
   board should use, or **Compare** two side by side. The full-screen button opens a take big.
 
 ![A shot opened: references, tied blocks, notes, run history, the request and its takes](/screens/magic-block.jpg)
@@ -140,6 +164,24 @@ Voice, music and sound blocks have a **Level**: a slider in decibels, from −60
 badge such as **−6 dB**. Play, Export and Send to Timeline use it. Fades are next to it: see
 [Fades, crossfades and ducking](#fades-crossfades-and-ducking).
 
+### Picture and Time
+
+A block can fit and time its take on its own, in the block's dialog (under Notes) or its right-click menu.
+
+- **Picture** (frame, image and video blocks; menu **Fit ›**): **Board default**, **Fit** (the whole picture, with
+  bars), **Fill** (center crop), **Fit width** or **Fit height**.
+- **Time** (video, voice, music and sound blocks; menu **Time ›**): **Trim / hold** (the take plays at its own speed,
+  cut or held to the block), or **Slow or fast to fill**: the take is slowed down or sped up to fill the block, from
+  0.25× to 4×. The line shows the rate, such as **0.8× to fill 5 s · take 2 is 4.0 s**. Resize the block to change
+  it. Audio keeps its pitch.
+
+A block with its own fit or speed shows a small mark at its bottom right (such as **Fill** or **0.8×**). With several
+blocks selected, the menu sets them all in one edit. Play, Send to Timeline and Export use them. A block that would
+need more than 4× (or less than 0.25×) plays at the limit and is listed in
+[Blocks that need you](#blocks-that-need-you).
+
+![A shot's Picture and Time: Fit picked, and Slow or fast to fill at 0.8× to fill 5 s](/screens/magic-block-time.jpg)
+
 ## Blocks that need you
 
 When a block failed, is out of date or no longer fits, a warning icon with a count shows at the board's bottom left:
@@ -150,6 +192,9 @@ Click it to open the list. Each row has the block's picture, why it needs you an
 - A failed or out-of-date block: **Retry**, **Open** or **Run**, or a take to pin (**Pin newest**, **Pin take**,
   **Unpin**).
 - A line that no longer fits its shot: **Speed up**, **Trim**, **Unlink** or **Keep**.
+- A block that would need more than 4× to fill (or less than 0.25×): **Trim / hold** or **Open**.
+- A shot made at another size or frame rate, in grey: **Run**, or **Run again at the new size** for all of them.
+  These don't count in the amber warning; with only them the icon stays grey. Above your run limit it asks first.
 
 Click a block's name to select it on the board; right-click it for the block's menu. **Run all (n)** runs every block
 in the list that can run.
@@ -235,8 +280,8 @@ Every join between two shots is a point with a chip. Click it, or right-click, t
 
 A lane can also fade in at its start and out at its end.
 
-Effects are badges on a shot: **Grade** (temperature and contrast), **Slow** (0.5× to 2×) and **Stabilize**. Click
-one to edit it.
+Effects are badges on a shot: **Grade** (temperature and contrast) and **Stabilize**. Click one to edit it. To slow
+a shot down or speed it up, use its [Time](#picture-and-time); an older board's **Slow** badge still works.
 
 ## Fades, crossfades and ducking
 
@@ -311,6 +356,7 @@ What goes:
 
 - The first Shots lane goes on the picture track, each shot with its pinned take (or its latest).
 - Voice, music and sound go on audio tracks at their level, linked to their shots when they are tied.
+- The sequence gets the board's size, frame rate and fit, and each block's own fit and speed.
 - **Cut** and **Dissolve** go as they are when they can. **Fade**, **Wipe** and effects are baked into short clips;
   a **Morph** is its own clip. The board's timing stays the same.
 - A block with no take leaves a gap, with a warning. A fade on a voice, music or sound lane is not sent, with a

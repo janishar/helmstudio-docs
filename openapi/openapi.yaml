@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: helmstudio API
-  version: 1.111.0
+  version: 1.113.0
   description: The HTTP API of helmstudio, served through its gateway. See the API overview for authentication, errors and live updates.
 servers:
   - url: http://localhost:8300
@@ -16698,22 +16698,23 @@ components:
           multipleOf: 2
         fps:
           type: number
-          enum:
-            - 23.976
-            - 24
-            - 25
-            - 29.97
-            - 30
-            - 48
-            - 50
-            - 59.94
-            - 60
-          description: One of the rate table (exact rates 24000/1001, 30000/1001, 60000/1001 for the NTSC ones)
+          anyOf:
+            - enum:
+                - 23.976
+                - 29.97
+                - 59.94
+            - type: integer
+              minimum: 1
+              maximum: 120
+          description: The rate table (exact rates 24000/1001, 30000/1001, 60000/1001 for the NTSC ones)
         sample_rate:
           type: integer
           enum:
             - 44100
             - 48000
+        fit:
+          $ref: "#/components/schemas/MagicFit"
+          description: "How a picture of another shape fills the frame when played and exported (a clip's own `fit` wins); absent: contain, the whole picture with black bars, as every export before 1.113"
     TimelineSeconds:
       type: number
       minimum: 0
@@ -16797,6 +16798,12 @@ components:
           exclusiveMinimum: 0
           maximum: 3600
           description: "An image take or an empty slot: its length in seconds"
+        speed:
+          $ref: "#/components/schemas/ClipSpeed"
+          description: "A video or audio take's clip (else `speed_clip`): fill = in..out retimed to fill `hold` (required then), rate (out − in) ÷ hold within 0.25-4 (else `speed_range`); timed like an image (trim, roll and slide change hold; slip moves in and out); its dissolve handles hold its first and last frames"
+        fit:
+          $ref: "#/components/schemas/MagicFit"
+          description: "A V1 video or image clip (else `fit_clip`): its own fit over the sequence's"
         at:
           $ref: "#/components/schemas/TimelineSeconds"
           description: "An audio track: where it starts on the sequence (required there); V1: computed, ignored in a write"
@@ -17463,6 +17470,16 @@ components:
               minimum: 0
               maximum: 10
               description: "An audio-track clip: Crossfade into next, seconds (the menu's is 2; 0 or null removes it)"
+            speed:
+              oneOf:
+                - $ref: "#/components/schemas/ClipSpeed"
+                - type: "null"
+              description: "Fill (the clip keeps its length: hold = now's, or this op's `hold`); null back to trim (hold removed: as long as what it plays; V1 ripples)"
+            fit:
+              oneOf:
+                - $ref: "#/components/schemas/MagicFit"
+                - type: "null"
+              description: "A V1 video or image clip: its own fit; null: the sequence's"
         - title: add
           description: "Append takes in order to `track` (default V1); `ids` for the new clips, in order (absent ones: studio makes them)"
           type: object
@@ -17754,6 +17771,30 @@ components:
               type: number
               minimum: -24
               maximum: -3
+        - title: canvas
+          description: "The sequence's size, fps and fit: absent fields kept; width and height snapped to the nearest multiple of 8 (16-4096); a new fps keeps every cut in seconds on the new grid (dissolves in even frames, shortened where their handles no longer reach: warnings `canvas_dissolve`; audio clips cut where they now run on: `canvas_cut`); a clip rounding to no frames is `canvas_short`"
+          type: object
+          required:
+            - op
+          additionalProperties: false
+          properties:
+            op:
+              const: canvas
+            width:
+              type: integer
+              minimum: 1
+              maximum: 4096
+            height:
+              type: integer
+              minimum: 1
+              maximum: 4096
+            fps:
+              $ref: "#/components/schemas/TimelineTarget/properties/fps"
+            fit:
+              oneOf:
+                - $ref: "#/components/schemas/MagicFit"
+                - type: "null"
+              description: "Null: the default, contain"
     TimelineEdits:
       type: object
       required:
@@ -17809,7 +17850,7 @@ components:
                 $ref: "#/components/schemas/TimelineClipId"
               fields:
                 type: object
-                description: Field → [before, after], among take_id, in, out, hold, at, gain_db, mute, transition_in, alternatives, shot, offline, track, link and fade_in, fade_out, crossfade (a V1 ripple shows as `at` changes)
+                description: Field → [before, after], among take_id, in, out, hold, at, gain_db, mute, transition_in, alternatives, shot, offline, track, link and fade_in, fade_out, crossfade, speed, fit (a V1 ripple shows as `at` changes)
                 additionalProperties:
                   type: array
                   minItems: 2
@@ -17864,6 +17905,13 @@ components:
             oneOf:
               - $ref: "#/components/schemas/Ducking"
               - type: "null"
+        target:
+          type: array
+          minItems: 2
+          maxItems: 2
+          description: "Only when it changed (the canvas op): [before, after]"
+          items:
+            $ref: "#/components/schemas/TimelineTarget"
         markers:
           type: object
           required:
@@ -18157,6 +18205,32 @@ components:
         sound:
           $ref: "#/components/schemas/SoundClass"
           description: "An audio take's clip only: music, sound or voice (what ducking reads)"
+        speed:
+          $ref: "#/components/schemas/ClipSpeed"
+          description: A fill clip only
+        rate:
+          type: number
+          description: "A fill clip only: (out − in) ÷ hold, the speed it plays at (0.8 = slower)"
+        fit:
+          $ref: "#/components/schemas/MagicFit"
+          description: A clip with its own fit only
+        made_at:
+          type: object
+          required:
+            - width
+            - height
+            - fps
+          additionalProperties: false
+          description: "A V1 clip whose take a workflow made (`made_with`) at another size or fps than the target's: its size and (a video) fps; null fps for an image. Re-render with `size` makes it at the sequence's"
+          properties:
+            width:
+              type: integer
+            height:
+              type: integer
+            fps:
+              type:
+                - number
+                - "null"
     TimelineAgentView:
       type: object
       required:
@@ -18472,6 +18546,10 @@ components:
           minLength: 1
           maxLength: 40
           description: A preset every selected clip's workflow has in `studio.presets` (for example final); applied over the clip's own settings; absent = the clip's own settings and seed
+        size:
+          type: boolean
+          default: false
+          description: "Re-render at W × H: the sequence's width and height laid over each step's inputs through its workflow's standard `width` and `height` fields (registry `standard`); a workflow without them keeps its own size"
     TimelineRerenderAnswer:
       type: object
       required:
@@ -18515,6 +18593,7 @@ components:
             - aspect
             - field_order
             - frame_rate
+            - speed
             - trimmed
             - profile
             - level
@@ -19208,6 +19287,43 @@ components:
           type: integer
           minimum: 8000
           maximum: 192000
+        fit:
+          $ref: "#/components/schemas/MagicFit"
+          description: "How a take of another shape fills the canvas when played and sent; absent: crop"
+    MagicFit:
+      type: string
+      enum:
+        - contain
+        - crop
+        - fit_width
+        - fit_height
+      description: Crop scales the take to cover the canvas and cuts the edges, centred; fit_width scales it to the canvas's width and fit_height to its height, keeping its aspect ratio, centred (black where it does not reach, cut where it passes)
+    ClipSpeed:
+      type: string
+      enum:
+        - fill
+      description: "Fill = slow or fast to fill: the take is retimed to fill the length (a Magic block's; a Timeline clip's `hold`), rate = what it plays ÷ the length, 0.25-4; audio stretched with its pitch kept. Absent: trim / hold, as before"
+    MagicMadeAt:
+      type: object
+      required:
+        - width
+        - height
+        - fps
+      additionalProperties: false
+      description: The canvas a block's shown take was made for, when that differs from the board's now
+      properties:
+        width:
+          type: integer
+          minimum: 16
+          maximum: 8192
+        height:
+          type: integer
+          minimum: 16
+          maximum: 8192
+        fps:
+          type: integer
+          minimum: 1
+          maximum: 120
     MagicLane:
       type: object
       required:
@@ -19477,6 +19593,12 @@ components:
           minimum: 0
           maximum: 10
           description: As fade_in, at its end (not played while a crossfade follows it)
+        fit:
+          $ref: "#/components/schemas/MagicFit"
+          description: "A frame, image or video block only (another kind: 422 `blocks[<i>]: fit is for picture blocks`): its own fit over the board's; absent: the board's"
+        speed:
+          $ref: "#/components/schemas/ClipSpeed"
+          description: "A video, voice, music or sound block only (another kind: 422 `blocks[<i>]: speed is for video and sound blocks`): fill = its take retimed to fill the block (rate take ÷ block, held to 0.25-4 with the warning `Shot 2 needs 4.4× to fill; it plays at 4× and stops.`); absent: trim / hold. It wins over an old Slow badge (skipped on Send, a warning)"
     MagicBlock:
       allOf:
         - $ref: "#/components/schemas/MagicBlockNew"
@@ -20060,6 +20182,16 @@ components:
                       maximum: 10
                     - type: "null"
                   description: "An audio block only: seconds; 0 or null takes it off"
+                fit:
+                  oneOf:
+                    - $ref: "#/components/schemas/MagicFit"
+                    - type: "null"
+                  description: "A frame, image or video block: its own fit; null: the board's"
+                speed:
+                  oneOf:
+                    - $ref: "#/components/schemas/ClipSpeed"
+                    - type: "null"
+                  description: "A video, voice, music or sound block: fill (its take retimed to fill the block); null: trim / hold"
         - type: object
           required:
             - op
@@ -20235,6 +20367,28 @@ components:
               type: number
               minimum: -24
               maximum: -3
+        - type: object
+          required:
+            - op
+          additionalProperties: false
+          description: "The board's canvas: absent fields kept; width and height snapped to the nearest multiple of 8 (16-8192); a new fps rescales every block's and transition's frames so its time in seconds stays"
+          properties:
+            op:
+              const: canvas
+            width:
+              type: integer
+              minimum: 1
+              maximum: 8192
+            height:
+              type: integer
+              minimum: 1
+              maximum: 8192
+            fps:
+              type: integer
+              minimum: 1
+              maximum: 120
+            fit:
+              $ref: "#/components/schemas/MagicFit"
     MagicIds:
       type: array
       minItems: 1
@@ -20729,6 +20883,9 @@ components:
         error:
           type: string
           description: "Failed: why"
+        made_at:
+          $ref: "#/components/schemas/MagicMadeAt"
+          description: "Its shown take came from a run made for another canvas (absent: the board's, or no run); a neutral badge, not a status: the take plays fitted and retimed"
         turns:
           type: array
           description: "A dialogue only: each turn's own status, in the turns' order (the block's is running when one is, failed when one failed with no take, draft when none has a take, out of date when one is out of date or has no take, else done)"
@@ -20801,6 +20958,23 @@ components:
           items:
             $ref: "#/components/schemas/AudioSection"
           description: "A song with tagged lyrics (Take.audio.sections): its parts, the markers on its music block"
+        width:
+          type:
+            - integer
+            - "null"
+          minimum: 1
+          description: The take's own size (Take.width), null for audio; Play and Send fit it to the canvas by the board's fit
+        height:
+          type:
+            - integer
+            - "null"
+          minimum: 1
+        fps:
+          type:
+            - number
+            - "null"
+          exclusiveMinimum: 0
+          description: "A video: its own frame rate (Take.video.fps); Play and Send retime it to the board's fps, keeping its seconds; null otherwise"
     MagicBlockRun:
       type: object
       required:
@@ -21448,6 +21622,18 @@ components:
         fade_out:
           type: number
           description: "An audio block with a fade out only: seconds"
+        made_at:
+          $ref: "#/components/schemas/MagicMadeAt"
+          description: "As MagicStatus.made_at (its take was made for another canvas: \"made at 848 × 480 · 24 fps\"; run it again to make it at the board's)"
+        fit:
+          $ref: "#/components/schemas/MagicFit"
+          description: A block with its own fit only (a block op's `fit` sets it)
+        speed:
+          $ref: "#/components/schemas/ClipSpeed"
+          description: A block with `speed` only
+        rate:
+          type: number
+          description: "With speed fill and a shown take: take ÷ block seconds, before the 0.25-4 hold"
     MagicAgentView:
       type: object
       required:

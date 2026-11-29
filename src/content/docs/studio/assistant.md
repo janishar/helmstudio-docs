@@ -122,7 +122,8 @@ this order:
   lists the clips, the joins it will bake, the time and any warnings.
 
 It can also select a block, open it, play the board, move the playhead, set a block's level and fades, add a
-crossfade, turn Duck music on or off, pick a variant ("use Turbo"), and stop the board's runs when you ask. It checks
+crossfade, turn Duck music on or off, change the board's size, frame rate and fit, set a block's own fit and
+speed, pick a variant ("use Turbo"), and stop the board's runs when you ask. It checks
 music and sound by their facts, and listens to a take when that helps (see [Watch and listen](#watch-and-listen)).
 
 While runs finish, new takes land on the board. Its edits still apply on top of them. If something else changed the

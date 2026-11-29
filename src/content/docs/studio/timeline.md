@@ -15,6 +15,8 @@ shots in all (for example ⏱ 12:40), its cast and look defaults, undo and redo,
 
 - **New sequence**: give it a name. Its width, height and frame rate come from the first clip; with no clip yet it is
   1280 × 720 at 24 fps. Sound is 48 kHz.
+- **Sequence settings**: click the size chip in the sequence bar to change the size, frame rate and fit. See
+  [Sequence settings](#sequence-settings).
 - **Switch, rename, clone or delete**: open the sequence switcher (**Sequences**). **Clone** copies a sequence with
   all its clips, markers, cast and look; the copy uses the same takes, so nothing is rendered again. Deleting a sequence keeps its clips in
   the Gallery and cancels an unfinished export. Type in the dialog's search field to find a sequence, older ones
@@ -26,6 +28,26 @@ shots in all (for example ⏱ 12:40), its cast and look defaults, undo and redo,
 
 Right-click a clip, a gap, a track, the ruler or a selection for its actions, with their shortcuts. Shift +
 right-click gives the browser's menu.
+
+### Sequence settings
+
+The size chip (such as **1280 × 720 · 24 fps**) opens **Sequence settings**, the same dialog as Magic's
+[Canvas](/studio/magic/#change-the-size-or-frame-rate):
+
+- **Size**: a preset (16:9, 9:16 or 1:1) or **Custom**, in steps of 8.
+- **Frame rate**: any whole number from 1 to 120, or 23.976, 29.97 and 59.94 typed.
+- **Fit**: **Fit** (the whole picture with black bars, the default, as Export always did), **Center crop**, **Fit
+  width** or **Fit height**.
+
+Press **Apply**. It is one edit, with **Undo** in the note. Cuts keep their place in seconds, moved to the nearest
+frame. A dissolve that no longer has enough of its clip to blend is made shorter, with a warning; a clip too short for
+the new frame rate stops the change.
+
+Clips made at another size or frame rate are fitted and retimed in the player and Export, not rendered again. A clip
+a workflow made shows a grey badge with its size (such as **1280 × 720**), and its menu has **Re-render at 1080 ×
+1920**. Uploads and imports have no badge.
+
+![Sequence settings: a custom size in steps of 8, 23.976 fps, Fit width, and a dissolve made shorter](/screens/timeline-sequence-settings.jpg)
 
 ## Add clips
 
@@ -104,6 +126,15 @@ Select a clip to set its in and out, a dissolve (**Transition in**), its gain in
 another take**. An audio clip also has **Fade in** and **Fade out**. The line under its title names the take it comes
 from and the take's render time (⏱).
 
+A picture clip on V1 also has **Fit**: **Sequence** (the sequence's fit), **Fit**, **Fill** (center crop), **Fit
+width** or **Fit height**. A video or audio clip has **Time**: **Trim**, or **Slow or fast to fill** with a
+**Length** in seconds; the take is slowed down or sped up to fill it, from 0.25× to 4× (the line shows the rate, such
+as **0.8× to fill 3.8 s**). Audio keeps its pitch. The right-click menu has the same choices under **Fit ›** and
+**Speed ›**; an audio clip also has **Fill to the next clip**. A clip with its own fit or speed shows a small mark at
+its bottom right.
+
+![A clip's inspector: Fit set to Fill, and Slow or fast to fill at 0.8× to fill 5 s](/screens/timeline-clip-time.jpg)
+
 ### Fades, crossfades and ducking
 
 - **Fades.** Every audio clip has a fade in and a fade out, 0 to 10 s each. Drag the handle at the clip's top left or
@@ -142,8 +173,10 @@ workflow, seed and inputs; each result becomes its slot's take.
 ## Export
 
 1. Press **Export**. The plan shows first:
-   - **Stream copy** when every clip matches the sequence's size, frame rate and codec. It is fast and loses nothing.
+   - **Stream copy** when every clip matches the sequence's size, frame rate and codec and none is slowed or sped up.
+     It is fast and loses nothing.
    - **Re-encode** otherwise, to H.264. On a Mac it uses VideoToolbox.
+   - Each picture is fitted by its fit, and slowed or sped-up clips are retimed.
    - Sound is always re-encoded (AAC), so cuts stay in sync. Fades, crossfades and Duck music are applied.
 2. Start the export. You can leave the screen: the export keeps going.
 3. The MP4 lands in the Gallery as a take (**From Timeline**). Open it from the dialog when it is done.
