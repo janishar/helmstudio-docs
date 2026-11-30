@@ -18,6 +18,10 @@ Revoice uses three models together, downloaded as one **Revoice** pack on [Model
 - **Runtime:** a Mac (Apple Silicon), about 4.5 to 7 GB of memory. Not tested on NVIDIA yet.
 - **Takes:** up to 120 s and 8 speakers.
 
+## Known limit
+
+Revoice's separator (htdemucs) is not on Hugging Face: Models downloads the rest; on a fresh Mac, place htdemucs in the models folder by hand. Until then Revoice shows as partly downloaded.
+
 ## Used by
 
 - **Revoice…** in the Gallery, on Magic and on the Timeline. See [Revoice](/studio/revoice-upscale/#revoice).

@@ -64,6 +64,8 @@ See [Gallery](/studio/gallery/).
 ## Known limits in 0.1.0-alpha.9
 
 - Revoice and Upscale run on the Mac only for now.
+- Revoice's separator (htdemucs) is not on Hugging Face: Models downloads the rest; on a fresh Mac, place htdemucs
+  in the models folder by hand.
 - Upscale's times and memory for 1080p, 2× and long takes are estimates that err high.
 - The first Upscale downloads its runner once.
 - The rest are as in 0.1.0-alpha.6: see its

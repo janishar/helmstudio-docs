@@ -41,7 +41,9 @@ The result shows the old and new take side by side, with **Revoice again** and *
 (Undo takes it back); on Magic it becomes the shot's new take.
 
 Limits: up to 8 speakers and 120 s of take. Hindi and Hinglish lines work. Revoice asks first like any run above your
-limit. It needs the **Revoice** models from [Models](/studio/models/); see [Revoice models](/models/revoice/).
+limit. It needs the **Revoice** models from [Models](/studio/models/); see [Revoice models](/models/revoice/). One of them,
+htdemucs, is not on Hugging Face: Models downloads the rest, and on a fresh Mac you place htdemucs in the models
+folder by hand.
 
 ## Upscale
 
