@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-`helm mcp` offers 43 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
+`helm mcp` offers 47 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
 depending on your client. **Destructive** tools are marked so your client can ask before each call. See
 [Use helmstudio from Claude](/mcp/) to set it up.
 
@@ -28,9 +28,13 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 
 | Tool | Kind | What it does |
 |---|---|---|
-| `search_takes` | Read | Searches your gallery: words in the title, prompt, @elements, workflow or model. |
+| `search_takes` | Read | Searches your gallery: words in the title, prompt, @elements, workflow or model. `stack_id` lists a stack's versions; `place` keeps one project, board or batch. |
+| `list_places` | Read | Where your takes were made (Create projects, Magic boards, batches), with counts. |
 | `get_take` | Read | One take with a small thumbnail the agent can see (a video as a 12-frame picture), what was made from it, where it can be used, and the decisions about it. A video or audio take has its facts: length, loudness, peak, silence at the ends, an abrupt end and scene cuts. |
 | `listen` | Write | Asks the local listen model one question about a video or audio take's sound and picture, with a transcript. Says which model answered. See [Qwen Omni](/models/qwen-omni/). |
+| `find_speakers` | Read | Finds the speakers in a video or audio take: who speaks when, other sound and overlaps. Use before `revoice`. |
+| `revoice` | Write | Gives a take's speakers new voices, timing kept, as a new take. See [Revoice](/studio/revoice-upscale/#revoice). |
+| `upscale` | Write | Makes a video take bigger with SeedVR2 as a new take. `plan: true` returns the time and memory only. See [Upscale](/studio/revoice-upscale/#upscale). |
 | `upload` | Write | Uploads a local PNG, JPEG or WebP image as a take, to use as an input. |
 | `delete_take` | Destructive | Deletes a take from your gallery. Cannot be undone. |
 | `list_library` | Read | Your elements, looks, voices and LoRAs. With a pipeline id, that pipeline's memory. |
@@ -53,11 +57,11 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `show_timeline` | Read | One sequence for an agent: its revision, tracks, every clip flat (ids, times in seconds and frames), and its exports. |
 | `timeline_frame` | Read | The picture at a time, as an image. |
 | `try_timeline_edit` | Read | Tries edits without saving: the result it would have, or the op that fails and why. |
-| `edit_timeline` | Destructive | Applies edits (split, trim, move, remove, lift, replace, set, add, insert and more) in order, all or nothing, as one undo step. `set` takes a clip's fades, crossfade, `fit` and `speed`; `canvas` changes the sequence's size, frame rate and fit; `ducking` sets Duck music. |
+| `edit_timeline` | Destructive | Applies edits (split, trim, move, remove, lift, replace, set, add, insert and more) in order, all or nothing, as one undo step. `set` takes a clip's fades, crossfade, `fit` and `speed`; `canvas` changes the sequence's size, frame rate and fit; `off` turns a clip off; `ducking` sets Duck music. |
 | `timeline_revisions` | Read | A sequence's history (the last 100 revisions: who, via what, which ops), or one revision. |
 | `restore_timeline` | Destructive | Brings back a kept revision as a new one. |
 | `add_to_timeline` | Write | Appends takes in order (V1, or A2 to A9 for sound). Without a timeline id, makes a new sequence. |
-| `export_timeline` | Write | Exports the current revision as an MP4 take. `out` waits and saves the file; `plan_only` returns only the plan. |
+| `export_timeline` | Write | Exports the current revision as an MP4 take. `out` waits and saves the file; `plan_only` returns only the plan. `upscale` upscales shots smaller than the sequence first. |
 
 ### Editing a sequence
 
@@ -76,7 +80,7 @@ write does what it says when it is called, and your client's own ask is the Yes.
 | Tool | Kind | What it does |
 |---|---|---|
 | `list_boards` | Read | Your [Magic](/studio/magic/) boards, newest first; `q` finds them by name. |
-| `show_board` | Read | One board for an agent: its revision, lanes, every block with its request, status, takes and level, the assets with their views and voices, and the estimate for what is not done. |
+| `show_board` | Read | One board for an agent: its revision, lanes, every block with its request, status, takes and level, the assets with their views and voices, and the estimate for what is not done. `blocks` or `lane` reads just those blocks in full. |
 | `magic_kinds` | Read | Each kind's models: the fields each fills, the ones greyed and why, and its Advanced settings. |
 | `try_board_edit` | Read | Tries edits without saving: the diff and warnings, or the edit that fails and why. |
 | `plan_board` | Read | What running blocks would cost: GPU seconds per block, lane and in all, the machine and the run order. |
@@ -84,11 +88,11 @@ write does what it says when it is called, and your client's own ask is the Yes.
 | `create_board` | Write | A new empty board, with its name, size and frame rate. |
 | `run_blocks` | Write | Runs named blocks, a lane's, or every block not done. It plans first and answers the plan with the runs. |
 | `cancel_runs` | Write | Stops a board's runs still going: of named blocks, a lane, named runs, or all. A queued run drops at once, a running one at its next safe point. |
-| `make_views` | Write | One image run per view of an asset ("Front", "Side", or your own name), each joining its sheet. Takes a size, a variant and a precision; by default Qwen Image on Turbo at about 1K. |
+| `make_views` | Write | One image run per view of an asset ("Front", "Side", or your own name), each joining its sheet. Takes a size, a variant and a precision; by default Qwen Image on Turbo at about 1K. `reference: false` makes them from their prompts only. |
 | `design_voice` | Write | Designs a character's voice from words and starts one run saying a line. |
 | `save_voice` | Write | Keeps the take you picked as that voice's clip and sets it on the asset. Needs `consent: true`: you have the right to use this voice. |
 | `send_to_timeline` | Write | The board as a new sequence; the answer says what went and what it bakes. |
-| `edit_board` | Destructive | Applies edits in order, all or nothing, as one undo step. A block's `gain_db` sets its level, `fade_in` and `fade_out` its fades; a `crossfade` join blends two sound blocks; a block's `fit` and `speed` set how its take fits and fills; `canvas` changes the board's size, frame rate and fit; `ducking` sets Duck music. |
+| `edit_board` | Destructive | Applies edits in order, all or nothing, as one undo step. A block's `gain_db` sets its level, `fade_in` and `fade_out` its fades; a `crossfade` join blends two sound blocks; a block's `fit` and `speed` set how its take fits and fills; `canvas` changes the board's size, frame rate and fit (and Draft, then upscale); `off` turns a block or lane off; `mute` and `detach` set a shot's own sound; `request.refs` sets MiniMax H3 References; `ducking` sets Duck music. |
 | `restore_board` | Destructive | Brings back a kept revision as a new one. |
 
 ### Building a board

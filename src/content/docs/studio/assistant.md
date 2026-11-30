@@ -39,6 +39,7 @@ and set it up later from **Assistant** or **⌘J**.
 | Control | What it does |
 |---|---|
 | **Full screen** (⇧⌘J, Ctrl+Shift+J) | The chat fills the window. Press it again, or **Esc**, to go back to the drawer. |
+| **Relaxed** / **Compact** | In full screen, Relaxed (the default) shows text and controls a little bigger; Compact is the drawer's size. |
 | **Minimize** | Shrinks it to a small bar at the bottom right, so you can work on the screen. The bar shows **Working** with **Stop**, **Waiting** when a step needs you, or a dot for a new answer. Click it to open the chat as you left it. |
 | **Esc** or **⌘J** | Closes it. The work keeps going. |
 
@@ -52,7 +53,8 @@ while a chip shows. When a page opens a side form (for example Edit or Add), a d
 
 ## What it can do
 
-It works every screen:
+It works every screen. Every right-click menu item, toolbar button and shortcut is also something it can press, with
+the same greying and reasons. Its replies are short: the result or the question first.
 
 - **Anywhere**: take you to any screen with the right thing open, explain what is on screen, and answer "how do I…".
 - **Create**: write prompts with `@elements`, pick looks and voices, switch Image, Video, Voice, Music or Sound, pick the workflow,
@@ -173,7 +175,8 @@ Anything that uses the GPU, deletes something, or sends data out of the machine 
 will happen, for example the model, machine, size and estimated time for a run, or "This can't be undone." for a
 delete. The card's button (such as **Generate**) is your click and runs the screen's own button. **Not now** cancels.
 
-[Auto mode](#auto-mode) lets safe steps run without the card.
+[Auto mode](#auto-mode) lets safe steps run without the card. A card for a change you can undo also has **Always
+allow**: the next card of that kind in this chat runs without asking. It never shows for runs, spending or deletes.
 
 Some things always stay yours. The Assistant points at them but never does them:
 
@@ -197,16 +200,26 @@ Each step it runs by itself shows as a line starting **Auto ·** with **Undo**. 
 deletes their takes; on a saved item it deletes the item. **Stop** ends the answer as usual.
 
 When a step still asks, its card shows with a line saying why, such as "Auto stops here: deleting needs you" or "Auto
-paused · 8 of 8 takes this hour". While it works, a chip under the chat counts the takes it has used this hour.
+paused · 40 of 40 takes this hour". While it works, a chip under the chat counts the takes it has used this hour.
 
 The caps are per user, per hour. The admin sets them in [Hub › Assistant](/studio/hub/#caps-per-user):
 
 | Cap | Default |
 |---|---|
-| **Auto takes, an hour** | 8 |
-| **Auto GPU minutes, an hour** | 30 |
+| **Auto takes, an hour** | 40 |
+| **Auto GPU minutes, an hour** | 120 |
 
 Turning Auto off during an answer takes effect at its next step.
+
+## It checks its work
+
+After a change it reads the screen back and looks at a frame, then adds a line to the chat:
+
+- **Checked** with what it compared.
+- **Doesn't match** with what differs and the frame. It tries to fix it at most twice, then stops.
+- **Not checked by eye** with why.
+
+![The Assistant presses Shot 2 › Fit › Fill, applies it, reads the board back, and says Checked with the frame it looked at](/screens/assistant-checked.jpg)
 
 ## Look at takes
 

@@ -149,6 +149,7 @@ Workflows that take images (and, for MiniMax H3, videos and sounds) have a refer
   becomes a Gallery take first.
 - Drag to reorder, or use Alt+arrow keys.
 - Each reference shows how the prompt names it, such as `<image1>`.
+- A MiniMax H3 sound under 2 s is padded with silence to 2 s.
 
 How many references a family takes, and what they do, is on each [model page](/models/).
 

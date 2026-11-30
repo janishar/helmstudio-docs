@@ -8,19 +8,39 @@ sidebar:
 The Gallery holds every take you have made or uploaded. Each take keeps the settings and inputs that made it, so you
 can repeat it or build on it. Every image, video or sound input in helmstudio is picked from here.
 
+## The wall
+
+Each tile shows the take, a short name, and where and when it was made (such as **Toy shop board · 14:02**). Hover a
+name for the full title. Marks at the bottom left say a take was **Upscaled**, **Edited** or **Revoiced**. Hover a
+video or sound and press its play mark to play it in place.
+
+The header stays at the top while you scroll. New takes show up by themselves.
+
+![The Gallery: stacks marked ×N, short names with place and time, and a stack's versions in the side panel](/screens/gallery-stacks.jpg)
+
+## Stacks
+
+Versions of a take stack under it as one tile marked **×N**: its edits, upscales, revoices, views, and a run's other
+seeds. A video made from an image starts its own stack.
+
+- Click a stack to select it. Press **Enter**, double-click, or click **×N** to open it; **Esc** goes back.
+- The side panel's **Versions** strip shows the whole stack, oldest first.
+- Right-click an opened version for **Make cover**. Right-click a stack for **Open stack**, **Star all**, **Add all to
+  timeline** or **Delete N takes…**.
+- **Stack** in the header turns stacks off to see every take on its own.
+
 ## Find takes
 
-- **Search** prompts, elements and models with the search box.
-- **Filter** with the chips: **All**, **Images**, **Video**, **Voice**, **Music**, **Sound**, **Starred**, **From Create**, **From
-  Pipelines**, **From Timeline**, **Uploads**, and **This project only** (the session you last opened on Create).
-  Chips combine.
-- **Sort**: takes show newest first. Ask the [Assistant](/studio/assistant/) to sort by **Oldest**, **Starred
-  first** or **Name**; a **Sort** chip then shows the order, and clicking it goes back to newest first.
+- **Search** prompts, elements and models.
+- **All**, **Images**, **Video** or **Audio**. With **Audio**, pick **Voice**, **Music** or **Sound** too.
+- **Filter** opens **From** (Create, Magic, Pipelines, Timeline, Uploads), **Starred**, and **Place**: a project, board
+  or batch, with its count. **Clear** turns them all off.
+- Each filter on shows as a chip under the header; click it to clear it.
+- Takes show newest first. Ask the [Assistant](/studio/assistant/) to sort by **Oldest**, **Starred first** or
+  **Name**.
 
-A batch's **Open in gallery** shows only that batch's takes, with a chip you can clear.
-
-The grid draws only the rows near the screen, so a gallery of thousands of takes stays fast and keeps its scroll
-position and selection. The Gallery picker on Create works the same way.
+With **Audio**, takes are rows: play, name, length, place and time. **Space** plays the selected one. A voice or sound
+tile in the mixed wall shows its words.
 
 ## Upload
 
@@ -31,6 +51,7 @@ for one. An upload becomes a take like any other.
 
 Click a take to see it in the side panel:
 
+- **Prompt**, then **Place**: a link to the board, project or batch it came from.
 - **Made with**: the workflow, the host it ran on, its looks, LoRAs, size, seed, length and **Render time** (for
   example ⏱ 1:14).
 - **Lineage**: **Made from** shows the takes it was built from, and **Used in** the takes built from it. Click one to
@@ -53,6 +74,8 @@ Right-click a take for the same actions. Shift + right-click gives the browser's
 | **Save as element** | Makes an element from an image take. See [Elements and Looks](/studio/elements-and-looks/). |
 | **Save as look** | Makes a look from the take's prompt, LoRAs or the image itself. |
 | **Save as pipeline** | Turns the take's lineage into a pipeline, one step per workflow. See [Pipelines](/studio/pipelines/). |
+| **Revoice…** | Gives a video's or audio's speakers new voices. See [Revoice](/studio/revoice-upscale/#revoice). |
+| **Upscale…** | Makes a video bigger. See [Upscale](/studio/revoice-upscale/#upscale). |
 | **Edit** | Crops, trims, resizes and more, and saves the result as a new take. Shows while [Media tools](/plugins/media-tools/) is on. See [Edit a take](#edit-a-take). |
 | **Export file** | Downloads the file. |
 | **Delete** | Removes the take from the Gallery and Create. This cannot be undone. |
@@ -73,5 +96,5 @@ changes. See [Media tools](/plugins/media-tools/) for every control.
 
 ## Work on several takes
 
-Choose **Select several**, then pick takes. You can **Star** them, **Delete** them, add them to the timeline in the
+Choose **Select**, then pick takes. You can **Star** them, **Delete** them, add them to the timeline in the
 order you picked, or make an element from 1 to 4 images. Press **Done** to stop selecting.

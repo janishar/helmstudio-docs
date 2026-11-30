@@ -30,7 +30,7 @@ From the composer:
 3. Fill in the name, group and text, and add 1 to 4 images with **Add from gallery**.
 4. Press **Save**.
 
-From the Gallery: select an image take (or select up to 4 with **Select several**) and choose **Save as element**.
+From the Gallery: select an image take (or select up to 4 with **Select**) and choose **Save as element**.
 
 ### Use an element
 

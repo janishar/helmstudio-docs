@@ -42,6 +42,8 @@ When it is saved, the Assistant is on and its drawer opens. To change it later, 
 | **Context** | **Chat window, tokens** for the chosen model, and **Prompt cache, last 30 days**. |
 | **Memory** | Your own memory: only yours, the same list as in the drawer. |
 
+Each section is a card; **Edit** opens one at a time, and **Cancel**, **Save** or **Esc** closes it.
+
 Tools and skills are turned on and off only here. The [Plugins](#plugins) tab adds and removes them.
 
 **Chat window, tokens** is the model's real limit (60000 until set; each model keeps its own). Past 70% the oldest
@@ -50,12 +52,22 @@ half of a chat folds once into a short summary, so plans and decisions stay. A s
 **Prompt cache** lists each model with its **Calls** and **Cache hits**: the share of prompt tokens the provider read
 from its cache. Hits cost less. See [How it keeps long chats](/studio/assistant/#how-it-keeps-long-chats).
 
+### With your Claude subscription
+
+When the Assistant runs on **Your Claude subscription** (Mac only), the **Model** card has two switches, off by
+default:
+
+- **Name my sessions**: your new sessions are named through your subscription.
+- **Run my pipeline steps**: the Auto write, decide and agent steps of your own pipelines run on it.
+
+They act only for your own account.
+
 ### Caps per user
 
 | Cap | What it limits |
 |---|---|
-| **Auto takes, an hour** | Takes [Auto mode](/studio/assistant/#auto-mode) may start without asking (default 8). |
-| **Auto GPU minutes, an hour** | GPU minutes Auto mode may use without asking (default 30). |
+| **Auto takes, an hour** | Takes [Auto mode](/studio/assistant/#auto-mode) may start without asking (default 40). |
+| **Auto GPU minutes, an hour** | GPU minutes Auto mode may use without asking (default 120). |
 | **Model calls a day** | Calls to the Assistant's model. |
 | **Tokens a day** | Tokens the Assistant's model uses. |
 | **Look at, an hour** | Takes it may look at with Look at. |
@@ -79,7 +91,8 @@ The model a pipeline's write, decide or agent step uses when its **Runs on** is 
 
 A step that names its own model keeps it. A judge on Auto always keeps its family's vision model, since it looks at
 thumbnails. If the chosen default can no longer be used (disabled, deleted, or remote models turned off), Auto falls
-back to the Local LLM. Your Claude subscription is never offered here, as pipelines run for every account.
+back to the Local LLM. Your Claude subscription is not offered as the default, as pipelines run for every account; each user can turn it
+on for their own steps (see [With your Claude subscription](#with-your-claude-subscription)).
 
 ### Session names
 

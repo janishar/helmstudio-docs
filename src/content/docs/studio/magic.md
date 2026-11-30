@@ -66,6 +66,9 @@ You can change the size and frame rate later. Sound is 48 kHz.
    the frame rate changes.
 5. Press **Apply**.
 
+Under Fit, **Draft, then upscale** makes MiniMax H3 and LTX shots small and upscales them to the canvas in one run. See
+[Draft, then upscale](/studio/revoice-upscale/#draft-then-upscale).
+
 ![Canvas: a 9:16 preset, width and height, the frame rate and the four Fit choices](/screens/magic-canvas.jpg)
 
 It is one edit: the note has **Undo**, and History shows it. Every block keeps its place and length in seconds, so
@@ -110,6 +113,24 @@ Every kind asks for the same few fields, whichever model makes it:
 **Variant** sits beside Model: for example **Base** or **Turbo**. An fp8 variant shows only where a host has the GPU
 for it, and a variant no host can run is greyed, with why. The estimate follows the variant you pick.
 
+### References
+
+Pick **MiniMax H3 References** as a shot's model to make it from references instead of a first and last frame:
+
+- Up to 9 pictures (assets and frames), 3 videos (other shots' takes) and 3 sounds (voice, music or sound takes), 12
+  in all. Videos and sounds are 2 to 15 s each, 15 s in all per kind. A sound needs a picture or a video with it.
+- **+** adds one from **Assets**, **Blocks** or **Gallery**. Typing `@name` in the prompt adds that asset's picture.
+- Each shows its tag, such as **Picture 1** or **Audio 1**; write the tag in the prompt. Drag to reorder.
+- A character with a voice lists as **Tom · voice**, and a dialogue line as **Good morning · Tom**, to make the shot
+  speak in that voice.
+- Right-click a block or asset for **Use as reference in ›**, or a shot for **References ›**.
+
+The count under them reads like **4 of 12 · 2 pictures (of 9), 1 video, 1 sound**. Past a limit, **Run** is greyed
+with the reason. Switching back to **MiniMax H3** keeps the references, unsent, with **Use References** to switch
+again. It needs the Turbo Ref LoRA from [Models](/studio/models/).
+
+![A shot on MiniMax H3 References: tags in the prompt, the reference thumbnails and their count](/screens/magic-references.jpg)
+
 **Advanced** holds the model's own settings. A field the model can't use is greyed, with the reason: for example
 MiniMax Music 3 has no Key or BPM. **Run on** in an open block picks the machine, as on Create; **Auto** is the
 default.
@@ -143,7 +164,7 @@ Double-click a block, or choose **Open**, to see all of it:
 
 - Its **@ references**, what is **tied** to it, and **notes** (the Assistant reads them too).
 - The **run history**: each run with its variant and seed (such as **Run 3 · Distilled · seed 46**), how long it took,
-  and whether the Assistant ran it.
+  and whether the Assistant ran it. The newest 3 show; **Show all** opens the rest.
 - The request, with **Advanced**.
 - Its takes, and under the picture the model and variant that made it, with the take's size and length (a video
   "832 × 512 · 4.0 s", an image its size, audio its length). The side panel shows them too. Click a take to show it, **Pin** the one the
@@ -181,6 +202,23 @@ need more than 4× (or less than 0.25×) plays at the limit and is listed in
 [Blocks that need you](#blocks-that-need-you).
 
 ![A shot's Picture and Time: Fit picked, and Slow or fast to fill at 0.8× to fill 5 s](/screens/magic-block-time.jpg)
+
+### A shot's own sound
+
+A shot whose take has sound shows it as a strip under the picture, and Play plays it. Right-click the strip for
+**Sound ›**: **Mute sound**, **Louder**, **Quieter**, **Reset level** and **Detach sound**. The shot's dialog has the
+same under **Its sound**.
+
+**Detach sound** puts the sound on a Sound lane as its own block, tied to the shot, and mutes the shot. **Put sound
+back** undoes it. **Revoice…** gives the voices new ones; see [Revoice](/studio/revoice-upscale/#revoice).
+
+![Shots with their own sound strips: 0 dB, −6 dB and muted](/screens/magic-sound.jpg)
+
+### Upscale
+
+**Upscale…** in a shot's menu makes its take bigger, to the canvas by default. See
+[Upscale](/studio/revoice-upscale/#upscale). To make shots small first and upscale them in one run, turn on **Draft,
+then upscale** in [Canvas](#change-the-size-or-frame-rate).
 
 ## Blocks that need you
 
@@ -227,7 +265,11 @@ Only the chain from asset to frame to first frame keeps a character looking the 
 4. Press **Make n**.
 
 Views run on Qwen Image on Turbo unless you pick another image model. A character's views are 3:4, a prop's 1:1 and
-a place's the board's shape, at about 1K.
+a place's the board's shape, at about 1K. Characters and props are made on a plain white background; places keep
+theirs.
+
+Views follow the sheet's first picture. Turn on **No reference** beside **Make** to make them from their prompts
+only.
 
 ![An asset's Make views: the views to make, Add a view, and the size, variant and precision line](/screens/magic-views.jpg)
 
@@ -318,6 +360,8 @@ crossfade onto the outgoing clip, and Duck music onto the new sequence.
 - Select several blocks to move, run or delete them together.
 - **Split at playhead** (S), **Duplicate** (⌘D) and **Delete** (⌫) are in a block's right-click menu.
 - **Undo** (⌘Z) and **Redo** (⇧⌘Z) step through your edits.
+- **Turn off** (⇧E) a block or a lane to leave it out without deleting it. It stays greyed with an **Off** badge and is
+  skipped in Play, runs, Send and Export; a shot plays black for its length. **Turn on** brings it back.
 
 Everything on the board has a right-click menu: blocks of each kind, lane headers, the empty lane, assets and their
 views, joins, ties, effects, snapshots and sends.
@@ -342,7 +386,7 @@ with no estimate, asks first with the time, in a small popover on the button you
 ## Export
 
 **Export** makes an MP4 of the board in one step. It sends the board to a new sequence, waits for its joins to bake,
-then exports that sequence with the Timeline's own defaults. The button's line follows the steps (sending, baking,
+then exports that sequence with the Timeline's own defaults. Shots smaller than the canvas are upscaled first. The button's line follows the steps (sending, baking,
 frame n of the total), and a note at the end has **Open in Timeline**, or says what went wrong.
 
 ## Send to Timeline

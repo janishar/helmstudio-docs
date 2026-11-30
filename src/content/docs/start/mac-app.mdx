@@ -27,8 +27,8 @@ port: the studio is at `http://127.0.0.1:8310`.
 
 <Steps>
 
-1. Download `helmstudio-0.1.0-alpha.8.dmg` from the [GitHub releases](https://github.com/janishar/helmstudio/releases). To check
-   it, compare `shasum -a 256 helmstudio-0.1.0-alpha.8.dmg` with the release's `SHA256SUMS`.
+1. Download `helmstudio-0.1.0-alpha.9.dmg` from the [GitHub releases](https://github.com/janishar/helmstudio/releases). To check
+   it, compare `shasum -a 256 helmstudio-0.1.0-alpha.9.dmg` with the release's `SHA256SUMS`.
 
 2. Open it and drag helmstudio to Applications.
 
@@ -63,15 +63,15 @@ The window itself never scrolls; only the panels inside it do.
 
 ## Updates
 
-From 0.1.0-alpha.2 the app updates itself: on 0.1.0-alpha.2 to 0.1.0-alpha.7, choose **Check for updates…** to get
-0.1.0-alpha.8. An older app has no updater: download the new `.dmg` and replace it by hand once.
+From 0.1.0-alpha.2 the app updates itself: on 0.1.0-alpha.2 to 0.1.0-alpha.8, choose **Check for updates…** to get
+0.1.0-alpha.9. An older app has no updater: download the new `.dmg` and replace it by hand once.
 
 ![The update window: checking, up to date, a new version is out, downloading, checking the download and ready to install](/screens/mac-update.jpg)
 
 The app checks for a new release when it opens and every 24 hours. While it is an alpha, it offers pre-releases too.
 To check now, choose **Check for updates…** in the menu bar menu.
 
-When a new version is out, a small window says so (for example **0.1.0-alpha.8 is out**), with your version, the
+When a new version is out, a small window says so (for example **0.1.0-alpha.9 is out**), with your version, the
 download size, what changed and a **Release notes** link. The menu shows **Update to …** and the menu bar icon gets a
 small blue dot.
 
@@ -118,8 +118,22 @@ Its menu:
 | **Open logs** | The app's log and one log per runner |
 | **Keep running** | On by default. Closing the window or Cmd+Q only hides the app; the studio keeps running. |
 | **Open at login** | Off by default |
+| **Settings…** (⌘,) | The VM's CPUs, memory and disk. See [Settings](#settings). |
 | **Check for updates…** | Checks for a new version now |
 | **Quit** | Stops the runners, the services and the VM (about 25 seconds). Your takes and data stay. |
+
+## Settings
+
+**Settings…** (⌘,) sets the small VM that runs helmstudio's services. The models run on the Mac itself, not here.
+
+| Setting | Default | Range |
+|---|---|---|
+| **CPUs** | 4 | 2 to this Mac's cores |
+| **Memory (GB)** | 2 | 2 to this Mac's memory less 4 GB |
+| **Disk (GB)** | 60 | From its size now up to the free space. It can only grow. |
+
+**Save** asks **Restart the VM now?** (running jobs stop). **Restart now** restarts it with the new values; **Later**
+keeps them for its next start.
 
 ## Plugins
 

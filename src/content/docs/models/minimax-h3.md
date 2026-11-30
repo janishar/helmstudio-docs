@@ -79,7 +79,7 @@ Set a **First frame**, a **Last frame**, or both, from your gallery.
 |---|---|---|---|
 | Images | 9 | `<Picture 1>`, `<Picture 2>`… | — |
 | Videos | 3 | `<Video 1>`, `<Video 2>`… | 2 to 15 s each |
-| Sounds | 3 | `<Audio 1>`, `<Audio 2>`… | 2 to 15 s each |
+| Sounds | 3 | `<Audio 1>`, `<Audio 2>`… | 2 to 15 s each; a shorter one is padded with silence to 2 s |
 
 - At most 12 references in all, and 15 s of video and sound in all.
 - A sound needs an image or video reference too.

@@ -135,6 +135,17 @@ its bottom right.
 
 ![A clip's inspector: Fit set to Fill, and Slow or fast to fill at 0.8× to fill 5 s](/screens/timeline-clip-time.jpg)
 
+### Sound, turn off, revoice and upscale
+
+Right-click a clip on V1:
+
+- **Detach sound** puts the clip's sound on an audio track, linked to it, and mutes the clip. **Put sound back**
+  undoes it.
+- **Turn off** (⇧E) leaves a clip in place, greyed with an **Off** badge. It plays black and silent for its length;
+  nothing moves. **Turn on** brings it back. Works on audio clips too.
+- **Revoice…** and **Upscale…** make a new take of the clip. When it is done, **Use on clip** in the note puts it on
+  the clip, keeping its in and out; Undo takes it back. See [Revoice and Upscale](/studio/revoice-upscale/).
+
 ### Fades, crossfades and ducking
 
 - **Fades.** Every audio clip has a fade in and a fade out, 0 to 10 s each. Drag the handle at the clip's top left or
@@ -177,6 +188,8 @@ workflow, seed and inputs; each result becomes its slot's take.
      It is fast and loses nothing.
    - **Re-encode** otherwise, to H.264. On a Mac it uses VideoToolbox.
    - Each picture is fitted by its fit, and slowed or sped-up clips are retimed.
+   - Shots smaller than the sequence show as a line such as **3 shots below canvas: 2, 4, 5**, with **Upscale them
+     first** (on). The export upscales them, puts the new takes on their clips, then exports.
    - Sound is always re-encoded (AAC), so cuts stay in sync. Fades, crossfades and Duck music are applied.
 2. Start the export. You can leave the screen: the export keeps going.
 3. The MP4 lands in the Gallery as a take (**From Timeline**). Open it from the dialog when it is done.
