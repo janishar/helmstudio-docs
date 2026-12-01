@@ -92,7 +92,7 @@ the size it was made at, such as **848 × 480**. Its menu has **Run again at 108
 3. Pick the length: **5 s** (the default), **10 s** or **Custom**. In a gap, **Fill gap** fits it to the gap.
 4. Pick **Insert** (the blocks after it move along) or **Overwrite** (it covers what is there).
 5. Pick where it starts from, if it can: for example **Start from Shot 2 · last frame** or **Make from Frame 3**.
-6. Press **Next**, fill the request, then press **Generate**, or close it to keep the block as a draft.
+6. Press **Next**, fill the request, then press **Run**, or close it to keep the block as a draft.
 
 ![Add at a point: the kinds, the length, Insert or Overwrite, and From Gallery](/screens/magic-add.jpg)
 
@@ -129,11 +129,10 @@ Pick **MiniMax H3 References** as a shot's model to make it from references inst
   speak in that voice.
 - Right-click a block or asset for **Use as reference in ›**, or a shot for **References ›**.
 
-The count under them reads like **4 of 12 · 2 pictures (of 9), 1 video, 1 sound**. Past a limit, **Run** is greyed
-with the reason. Switching back to **MiniMax H3** keeps the references, unsent, with **Use References** to switch
-again. It needs the Turbo Ref LoRA from [Models](/studio/models/).
-
-![A shot on MiniMax H3 References: tags in the prompt, the reference thumbnails and their count](/screens/magic-references.jpg)
+The grid shows the count, such as **From Frame 1 · 8 of 9**. Past a limit the count turns red and **Run** is greyed,
+with the reason on it. Switching back to **MiniMax H3** keeps the references, unsent, with **Use References** to switch
+again. It runs on **Turbo 4** (4 steps) by default, with the Turbo 4 Ref LoRA from [Models](/studio/models/);
+**Advanced** reads **Turbo 4 · 4 steps**.
 
 **Advanced** holds the model's own settings. A field the model can't use is greyed, with the reason: for example
 MiniMax Music 3 has no Key or BPM. **Run on** in an open block picks the machine, as on Create; **Auto** is the
@@ -146,8 +145,10 @@ video runs on MMAudio.
 Shots are made at the board's size. Frames, stills and views are made at about 1K (long side 1024), in the board's
 shape, unless a block sets its own size.
 
-**Generate** shows the estimated GPU time, such as **≈ 1:50**, before you press it. **Seed** can make several takes
-at once, such as **42 · 2 seeds**. Text boxes show 3 lines and scroll; **Expand** opens them big.
+Each setting is a chip at the dialog's foot, showing its value: **Length**, **Size**, **Seed**, **Fit**, **Time**,
+**Upscale**, **Sound**, **Look** and **Advanced**, as the kind has them. Click one for its popup; **Esc** closes it.
+**Seed** can make several takes at once, such as **42 · 2**. **Run** shows the estimated GPU time, such as
+**≈ 1:50**. There is no Save: the request saves when you press Run or close the dialog.
 
 ## Blocks, takes and status
 
@@ -163,17 +164,21 @@ Each block shows a preview and its status:
 
 Run an out-of-date block again to bring it up to date. Its older takes stay in its history.
 
-Double-click a block, or choose **Open**, to see all of it:
+Double-click a block, or choose **Open**. It all fits on one screen:
 
-- Its **@ references**, what is **tied** to it, and **notes** (the Assistant reads them too).
-- The **run history**: each run with its variant and seed (such as **Run 3 · Distilled · seed 46**), how long it took,
-  and whether the Assistant ran it. The newest 3 show; **Show all** opens the rest.
-- The request, with **Advanced**.
-- Its takes, and under the picture the model and variant that made it, with the take's size and length (a video
-  "832 × 512 · 4.0 s", an image its size, audio its length). The side panel shows them too. Click a take to show it, **Pin** the one the
-  board should use, or **Compare** two side by side. The full-screen button opens a take big.
+- **Top bar**: the kind, name, time and status, a chip for each tied block, then **Model**, **Variant** and **Run
+  on**. A shot from a frame adds **Mode** and **Film | Sketch**.
+- **Left**: the prompt, with the references under it and **+** to add one.
+- **Right**: the take, with **Takes**, **History** and **Notes** (the Assistant reads notes too). History lists each
+  run with its variant and seed, such as **Run 3 · Distilled · seed 46**, how long it took, and whether the Assistant
+  ran it.
+- **Foot**: the setting chips and **Run**.
 
-![A shot opened: references, tied blocks, notes, run history, the request and its takes](/screens/magic-block.jpg)
+Under the picture are the model and variant that made it, and the take's size and length, such as
+"832 × 512 · 4.0 s". Click a take to show it, **Pin** the one the board should use, or **Compare** two side by side.
+The full-screen button opens a take big.
+
+![A shot opened: the prompt and its references, the take, the setting chips and Run](/screens/magic-block.jpg)
 
 ### Stop a run
 
@@ -190,7 +195,7 @@ badge such as **−6 dB**. Play, Export and Send to Timeline use it. Fades are n
 
 ### Picture and Time
 
-A block can fit and time its take on its own, in the block's dialog (under Notes) or its right-click menu.
+A block can fit and time its take on its own, with the block's **Fit** and **Time** chips or its right-click menu.
 
 - **Picture** (frame, image and video blocks; menu **Fit ›**): **Board default**, **Fit** (the whole picture, with
   bars), **Fill** (center crop), **Fit width** or **Fit height**.
@@ -204,24 +209,37 @@ blocks selected, the menu sets them all in one edit. Play, Send to Timeline and 
 need more than 4× (or less than 0.25×) plays at the limit and is listed in
 [Blocks that need you](#blocks-that-need-you).
 
-![A shot's Picture and Time: Fit picked, and Slow or fast to fill at 0.8× to fill 5 s](/screens/magic-block-time.jpg)
+![A shot's Time chip: Trim / hold or Slow or fast, at 0.96× to fill 5 s](/screens/magic-block-time.jpg)
 
 ### A shot's own sound
 
 A shot whose take has sound shows it as a strip under the picture, and Play plays it. Right-click the strip for
 **Sound ›**: **Mute sound**, **Louder**, **Quieter**, **Reset level** and **Detach sound**. The shot's dialog has the
-same under **Its sound**.
+same in its **Sound** chip.
 
 **Detach sound** puts the sound on a Sound lane as its own block, tied to the shot, and mutes the shot. **Put sound
 back** undoes it. **Revoice…** gives the voices new ones; see [Revoice](/studio/revoice-upscale/#revoice).
 
-![Shots with their own sound strips: 0 dB, −6 dB and muted](/screens/magic-sound.jpg)
+![A shot's Sound chip: on, its level and Detach sound](/screens/magic-sound.jpg)
 
 ### Upscale
 
 **Upscale…** in a shot's menu makes its take bigger, to the canvas by default. See
 [Upscale](/studio/revoice-upscale/#upscale). To make shots small first and upscale them in one run, turn on **Draft,
 then upscale** in [Canvas](#change-the-size-or-frame-rate).
+
+### What went in
+
+Right-click a block, a drawn panel or a take for **What went in**: the prompt sent, every picture, video and sound
+sent with its tag (a sheet cut is named, such as **Mara · back view**), the model, LoRAs, size, seed and render time.
+Click an input to see it big; a cut shows the whole sheet with its box. A panel or shot with no take yet shows
+**Model reads**: what it would send, with the estimate.
+
+![Model reads: the inputs and prompt a shot would send, with its model, estimate and Run](/screens/model-reads.jpg)
+
+![What went in: the prompt, the inputs with their tags, and the render time](/screens/what-went-in.jpg)
+
+An upscaled or revoiced take also has **Compare with original**: a wipe between the two, playing together.
 
 ## Blocks that need you
 
@@ -307,28 +325,52 @@ asset's handle has no spaces, such as `@red-umbrella`.
 
 ### Sheets
 
-A sheet is one 2K picture of an asset from every angle the film needs. It is the asset's reference everywhere, never
-a shot's first or last frame.
+A sheet is one 2K picture of an asset in boxes: each box is one pose or view the film needs. It is drafted from the
+asset's note and the scenes it is in. It is the asset's reference everywhere, never a shot's first or last frame.
 
-| Asset | Sheet |
-|---|---|
-| Character | **Turnaround**, 2048 × 2048: full body front, left, right and back, and three close-ups. |
-| Prop | **Prop sheet**, 2048 × 2048: four views, its key detail, and its size beside a person. |
-| Place | **Place sheet**, the board's shape at 2048: wide, reverse angle, the key area and a floor plan. |
+| Layout | For | Boxes it starts with |
+|---|---|---|
+| **Tall** | people, robots, standing birds | Front, Left, Right, Back; Face, Face left, Face right |
+| **Wide** | four-legged animals, dragons | Front, Side, Back, Head |
+| **Flying** | fairies, birds in flight | Wings spread; Front, Back, Face |
+| **Serpent** | snakes, long bodies | Full length; Head, Detail |
+| **Tiny** | small creatures | Body, Scale; Side, Face |
+| **Prop** | props | Front, Side, Back, Top; Close-up, Scale |
+| **Place** | places | Wide, Reverse, Key area, Plan |
+
+A character's layout follows its body; pick another under **Layout**. A scene adds boxes it needs, such as **Running,
+side · Scene 2**, or **Clasp open** for a prop. With no scenes yet, a sheet comes out as the layout's boxes.
+
+![A fairy on the Flying layout: Wings spread, then Front, Back and Face](/screens/sheet-layouts.jpg)
 
 1. Open the asset. The sheet sits on the left; click it or **↗** for full screen.
-2. For a prop or place, type its **Detail** if you like, such as "the brass clasp".
-3. Press **Make sheet** (about 3 minutes on Qwen Image Turbo).
+2. Check the **Boxes**. **+ Box** adds one (up to 12); **Redraft** drafts them again from the note and scenes.
+3. For a prop or place, type its **Detail** if you like, such as "the brass clasp".
+4. Press **Make sheet** (about 3 minutes on Qwen Image Turbo).
 
-A sheet made again uses the last one as its reference, so the face stays. **Add a view** makes one named picture
-beside it, such as "Front" for a first frame or "smiling". **No reference** makes the next one from its words only.
+![A character drafted from its scenes: the sheet, the Boxes with Tall picked and a box's menu, Redraft and Make sheet](/screens/sheet-dynamic.jpg)
 
-![A character's Turnaround: four full-body views and three close-ups](/screens/sheet-character.jpg)
+Click a box to set its **Name**, **Pose**, **Width** and **Height** (in fractions such as ½ or ⅓) and **Tags**
+(front, side, back, close-up, face, main, or your own word). Right-click a box to **Edit** or **Remove** it.
+
+**Save as layout** keeps the boxes under a name, as a chip for that kind; right-click it to **Rename** or **Delete**.
+
+The sheet is cut on its drawn lines. When it comes out with the wrong count of boxes, it shows **Layout off**:
+press **Redraw**. Until then, panels get the whole sheet.
+
+![A place sheet drafted from its scenes, showing Layout off and Redraw](/screens/sheet-place.jpg)
+
+A sheet made again uses the last one's main box as its reference, so the face stays. **Add a view** makes one named
+picture beside it, such as "Front" for a first frame or "smiling". **No reference** makes the next one from its words
+only. Characters stand in their natural pose: a person upright, a horse on all fours.
+
+![A character's Tall sheet: four full-body views and three close-ups](/screens/sheet-character.jpg)
 
 ![A prop sheet: four views, the clasp close up, and the case beside a person for size](/screens/sheet-prop.jpg)
 
-A panel sends the view its words name: "from behind" sends a character's back, "in profile" its side, "close-up" its
-face; "reverse angle" a place's reverse. Otherwise it sends the front, or a place's wide view.
+A panel sends the box its words name: "from behind" sends a character's back, "in profile" its side, "close-up"
+its face; "reverse angle" a place's reverse; a word you tagged, such as "running", that box. Otherwise it sends the
+main box. With a back or side view the face goes too, so it stays the same.
 
 ### Freeform assets
 
@@ -340,7 +382,7 @@ For what is not a person, prop or place, or for your own pictures. A freeform as
    adds your own.
 
 A panel sends one picture whole: the one its words name, else the first. Right-click a picture for **Make again**,
-**Rename picture** or **Take off**.
+**Rename picture**, **Make it the first** or **Take off**.
 
 ![A freeform asset: its picture, Add picture with Name and Prompt, From Gallery and A file](/screens/asset-freeform.jpg)
 
@@ -378,6 +420,8 @@ the lines as captions. Nothing is rendered.
   9 pictures. The prompt is timed from the panels.
 - **First and last frame** (MiniMax H3): the first and last panels; the ones between become words.
 - **Keyframes** (LTX-2.5): each Film panel at its time.
+
+![A shot made First and last from a frame: Panel 1 and Panel 4, panels 2–3 as words](/screens/magic-references.jpg)
 
 A redrawn or retimed panel puts its shot out of date. Storyboard frames, scenes and assets never go to the Timeline.
 
@@ -455,7 +499,7 @@ views, joins, ties, effects, snapshots and sends.
 
 ## Run and GPU time
 
-Run one block with **Generate** or **Run**, everything up to a block with **Run up to here**, a lane with **Run
+Run one block with **Run**, everything up to a block with **Run up to here**, a lane with **Run
 lane**, or every block that needs it with **Run board**. Each shows the GPU time first.
 
 The estimate comes from your own recent runs of that model and variant, or from the model's own figures when you have

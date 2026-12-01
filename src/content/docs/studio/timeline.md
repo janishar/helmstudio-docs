@@ -124,7 +124,8 @@ points. A sequence holds up to 200.
 
 Select a clip to set its in and out, a dissolve (**Transition in**), its gain in dB and mute, or to **Replace with
 another take**. An audio clip also has **Fade in** and **Fade out**. The line under its title names the take it comes
-from and the take's render time (⏱).
+from and the take's render time (⏱). **What went in** (in the inspector and the clip's menu) shows what made it; an
+upscaled or revoiced clip also has **Compare with original**.
 
 A picture clip on V1 also has **Fit**: **Sequence** (the sequence's fit), **Fit**, **Fill** (center crop), **Fit
 width** or **Fit height**. A video or audio clip has **Time**: **Trim**, or **Slow or fast to fill** with a

@@ -81,14 +81,14 @@ write does what it says when it is called, and your client's own ask is the Yes.
 |---|---|---|
 | `list_boards` | Read | Your [Magic](/studio/magic/) boards, newest first; `q` finds them by name. |
 | `show_board` | Read | One board for an agent: its revision, lanes, every block with its request, status, takes and level, the assets with their sheets, views and voices, the Look, the scenes, each frame's panels, and the estimate for what is not done. `blocks` or `lane` reads just those blocks in full. |
-| `magic_kinds` | Read | Each kind's models: the fields each fills, the ones greyed and why, and its Advanced settings. |
+| `magic_kinds` | Read | Each kind's models: the fields each fills, the ones greyed and why, and its Advanced settings. Also your saved sheet layouts (`sheet_layouts`). |
 | `try_board_edit` | Read | Tries edits without saving: the diff and warnings, or the edit that fails and why. |
 | `plan_board` | Read | What running blocks would cost: GPU seconds per block, lane and in all, the machine and the run order. |
 | `board_frame` | Read | What each lane shows at a time: the block, its take and the second into it. |
 | `create_board` | Write | A new empty board, with its name, size and frame rate. |
 | `run_blocks` | Write | Runs named blocks, a lane's, every block not done, or a frame's `panels`. It plans first and answers the plan with the runs. |
 | `cancel_runs` | Write | Stops a board's runs still going: of named blocks, a lane, named runs, or all. A queued run drops at once, a running one at its next safe point. |
-| `make_views` | Write | With no `views`, the asset's sheet: one 2K picture, first on its sheet. Named `views` ("Front", "smiling") make single 1K pictures beside it. `detail` names a prop's or place's key part; `reference: false` makes them from their words only. For a freeform asset, `prompts` gives each picture's words, one per view. |
+| `make_views` | Write | With no `views`, the asset's sheet: one 2K picture, first on its sheet. Named `views` ("Front", "smiling") make single 1K pictures beside it. `detail` names a prop's or place's key part; `reference: false` makes them from their words only. `layout` (tall, wide, flying, serpent, tiny, prop, place), `saved_layout` or `spec` (up to 12 boxes, each with a name, tags, pose and size in fractions) sets the sheet's boxes. For a freeform asset, `prompts` gives each picture's words, one per view. |
 | `design_voice` | Write | Designs a character's voice from words and starts one run saying a line. |
 | `save_voice` | Write | Keeps the take you picked as that voice's clip and sets it on the asset. Needs `consent: true`: you have the right to use this voice. |
 | `send_to_timeline` | Write | The board as a new sequence; the answer says what went and what it bakes. |

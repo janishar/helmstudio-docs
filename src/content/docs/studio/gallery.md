@@ -21,7 +21,7 @@ The header stays at the top while you scroll. New takes show up by themselves.
 ## Stacks
 
 Versions of a take stack under it as one tile marked **×N**: its edits, upscales, revoices, views, and a run's other
-seeds. A video made from an image starts its own stack.
+seeds. Every take of one Magic panel or shot is one stack too. A video made from an image starts its own stack.
 
 - Click a stack to select it. Press **Enter**, double-click, or click **×N** to open it; **Esc** goes back.
 - The side panel's **Versions** strip shows the whole stack, oldest first.
@@ -60,6 +60,20 @@ Click a take to see it in the side panel:
   plays. A single click only selects it.
 
 Right-click a take for the same actions. Shift + right-click gives the browser's menu.
+
+### What went in and Compare with original
+
+**What went in** (first in a take's menu) shows the prompt sent and every picture, video and sound sent, in order,
+each with its tag (such as **Picture 1**, **First** or **At 1.5 s**); a cut from a sheet is named, such as
+**Mara · back view**. Then the model, LoRAs, size, seed, render time and **Made from**. Click an input to see it big.
+
+![What went in: the prompt, the inputs with their tags, and the render time](/screens/what-went-in.jpg)
+
+**Compare with original** on an upscaled, revoiced or edited take shows a wipe: the original on the left, the new
+take on the right, each with its size. Videos play together with one play button. It is also in the **Versions**
+strip.
+
+![Compare with original: the original and the upscaled take, with their sizes and a wipe](/screens/compare-original.jpg)
 
 ## Take actions
 

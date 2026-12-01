@@ -130,6 +130,8 @@ On the stage you can:
 - **Compare** it with another take (a wipe between two takes, or a grid of seeds).
 - **Explain run**: see the settings after defaults, the preset, what each element or look added, the model and the
   planned memory.
+- **What went in** (the take's menu): the prompt and every input sent, with its tag. **Compare with original** on an
+  upscaled, revoiced or edited take. See [the Gallery](/studio/gallery/#what-went-in-and-compare-with-original).
 - Open it **Full screen** (**F**). Esc closes it; the arrow keys step through the takes.
 
 **Use in…** in the strip puts the take into another workflow's input: an image to edit or animate, a video to extend

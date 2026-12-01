@@ -1,78 +1,69 @@
 ---
-title: What's new in 0.1.0-alpha.9
-description: Revoice and Upscale a video take, a calmer Gallery with stacks, MiniMax H3 References on Magic, and an Assistant that drives the whole app and checks its work.
+title: What's new in 0.1.0-alpha.10
+description: "Magic in a film's order: script, breakdown, Look book, sheets in boxes, storyboard panels and an animatic before any shot. What went in on every take, and a one-screen block dialog."
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.9 is out, released on 30 November 2026 as a pre-release. Get it from
+0.1.0-alpha.10 is out, released on 2 December 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs: [Install and run](/start/install/).
 
-## Revoice and Upscale
+:::caution[Old Magic boards are removed]
+Magic boards made before 0.1.0-alpha.10 are removed when it is installed. Their takes stay in the Gallery, with
+their names and stacks.
+:::
 
-- **Revoice** finds a take's speakers and gives each a new voice: a character's, a library voice, any audio take, or
-  keep. Timing is kept, so lips still match.
-- **Upscale** makes a video bigger with SeedVR2 3B or 7B, to the canvas, 1080p or 2×, with its time and memory shown
-  first. The sound is kept.
-- Both from the Gallery, a Magic shot or a Timeline clip, as a new take. Mac only for now.
-- **Draft, then upscale** on Magic makes a shot in one run in about half the time. Export can upscale small shots
-  first.
+## Magic, in a film's order
 
-See [Revoice and Upscale](/studio/revoice-upscale/).
+- A strip over the board: **Script › Breakdown › Look › Sheets › Storyboard › Animatic › Shots**. See
+  [Pre-production](/studio/magic/#pre-production).
+- **Script lane**: import a script, and each scene's cast, props and place.
+- **Look book**: mood pictures, colours and style words added to every picture and shot. A block can have its own.
+- **Sheets**: one 2K picture per asset, in boxes drafted from its scenes: **Tall**, **Wide**, **Flying**,
+  **Serpent**, **Tiny**, **Prop** and **Place**. Edit any box; **Save as layout** keeps yours. See
+  [Sheets](/studio/magic/#sheets).
+- **Freeform assets**: anything a sheet doesn't fit, or your own pictures. See
+  [Freeform assets](/studio/magic/#freeform-assets).
+- **Storyboard panels** in **Film** or **Sketch**, an **Animatic**, and shots made from the panels. A panel sends
+  the view its words name, and keeps the face.
+- The block dialog fits on one screen: settings are chips at its foot, and **Generate** is now **Run**.
+- MiniMax H3 References runs on **Turbo 4** (4 steps) by default.
 
-## A calmer Gallery
+Gone, replaced by the above: Make views, a frame's single picture and its styles, and Rough cut.
 
-- Versions stack under their take as one **×N** tile, with a **Versions** strip.
-- Short names, with where and when each take was made.
-- One **Filter** menu (From, Starred, Place), and sound as rows under **Audio**.
-- The header stays put, and new takes appear without a reload.
+## What went in, everywhere
 
-See [Gallery](/studio/gallery/).
-
-## Magic
-
-- **MiniMax H3 References**: a shot made from pictures, frames, other shots, voices and dialogue lines. See
-  [References](/studio/magic/#references).
-- **A shot's own sound** shows and plays; **Detach sound** puts it on a Sound lane.
-- **Turn off** any block or lane: kept in place, skipped in Play, runs, Send and Export.
-- **Make views**: characters and props on a white background, and a **No reference** switch.
-
-## The Assistant
-
-- It can press every right-click item, toolbar button and shortcut, reads a screen's errors in full, and fixes a
-  Create form's errors itself.
-- It looks before it says done: **Checked**, **Doesn't match** or **Not checked by eye**.
-- Short replies; full screen has **Compact** and **Relaxed**.
-- **Always allow** on cards for changes you can undo.
-- Auto mode does more: 40 takes and 120 GPU minutes an hour by default (was 8 and 30).
-- **Your Claude subscription** can name your sessions and run your own pipeline steps. See
-  [Hub](/studio/hub/#with-your-claude-subscription).
-- The official MiniMax H3 and LTX prompt guides ship with their models.
+- **What went in** on any take, panel or block shows the prompt and every input sent, with its tag. A panel not
+  drawn yet shows **Model reads**.
+- **Compare with original** on an upscaled, revoiced or edited take.
+- In the Gallery, Create, Magic and the Timeline. See
+  [the Gallery](/studio/gallery/#what-went-in-and-compare-with-original).
 
 ## Elsewhere
 
-- **Timeline**: **Turn off** and **Detach sound** on clips. See [Timeline](/studio/timeline/#sound-turn-off-revoice-and-upscale).
-- **Create**: MiniMax H3 voice lines under 2 s are padded, no longer refused.
-- **Mac app**: the VM's CPUs, memory and disk in **Settings…** (⌘,). See [Settings](/start/mac-app/#settings).
-  Renaming in Magic works.
-- **Fixes**: Play's sound when the app is opened at another host name, a card's play mark plays, long dialog titles,
-  full-screen Expand on more text boxes, and the Assistant no longer hangs on "Trying the edits".
+- **Gallery**: every take of one Magic panel or shot is one stack.
+- **MiniMax H3**: picking a LoRA sets its steps. See [MiniMax H3](/models/minimax-h3/).
+- **The Assistant** works a board in the film's order, drafts each sheet's boxes, and shows its model, thinking,
+  context and cache on a chip. Long chats fold at 90%. See [On a Magic board](/studio/assistant/#on-a-magic-board).
+- **Your Claude subscription** counts each prompt once, so its daily cap lasts longer.
 - The Assistant and [helm mcp](/mcp/tools/) can do all of the above.
 
-## Known limits in 0.1.0-alpha.9
+## Known limits in 0.1.0-alpha.10
 
-- Revoice and Upscale run on the Mac only for now.
-- Revoice's separator (htdemucs) is not on Hugging Face: Models downloads the rest; on a fresh Mac, place htdemucs
-  in the models folder by hand.
-- Upscale's times and memory for 1080p, 2× and long takes are estimates that err high.
-- The first Upscale downloads its runner once.
-- The rest are as in 0.1.0-alpha.6: see its
-  [release notes](https://github.com/janishar/helmstudio/releases/tag/v0.1.0-alpha.6).
+- MiniMax H3 References time estimates run 2 to 2.5 times low.
+- Turbo 4 has not been run on an NVIDIA GPU yet.
+- A sheet's boxes can't be dragged yet; set their size in fractions.
+- A sheet may come out with the wrong count of boxes: **Layout off**, then **Redraw**.
+- A box isn't picked by time of day, and close-up camera words can lose to a full-body box.
+- The rest are as in 0.1.0-alpha.9.
 
 ## Earlier releases
 
+- **0.1.0-alpha.9:** [Revoice and Upscale](/studio/revoice-upscale/), a calmer [Gallery](/studio/gallery/) with
+  stacks and filters, MiniMax H3 [References](/studio/magic/#references) on Magic, a shot's own sound, **Turn off**
+  for blocks, lanes and clips, and an Assistant that drives the whole app and checks its work.
 - **0.1.0-alpha.8:** change a Magic board's or a sequence's size and frame rate after it is made
   ([Canvas](/studio/magic/#change-the-size-or-frame-rate), [Sequence settings](/studio/timeline/#sequence-settings)),
   each shot's own [Fit and Time](/studio/magic/#picture-and-time), takes show their size and length, and Magic
@@ -96,4 +87,4 @@ See [Gallery](/studio/gallery/).
   [Web search](/plugins/web-search/), [skills](/plugins/skills/) and [Media tools](/plugins/media-tools/), render
   times on every take, a faster Gallery, and a Mac app that updates itself.
 
-Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.9/CHANGELOG.md).
+Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.10/CHANGELOG.md).

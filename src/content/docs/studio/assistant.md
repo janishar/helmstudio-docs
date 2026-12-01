@@ -77,7 +77,7 @@ Each step shows as a line in the chat as it starts, such as "Reading the boardâ€
 done, such as "Opened Timeline", with **Undo** where the screen can undo it. An answer shows its steps first, then
 the answer, then any choices.
 
-It starts from the fast defaults, as Create does: Turbo for Qwen Image and MiniMax H3, Distilled for LTX-2.5. Ask
+It starts from the fast defaults, as Create does: Turbo for Qwen Image and MiniMax H3 (Turbo 4 for References), Distilled for LTX-2.5. Ask
 for Base, or the Quality preset, when you want the final.
 
 Try: "Take me to my newest batch", "What is on this screen?" or "Why did my last run fail?"
@@ -101,7 +101,8 @@ this order:
 2. **Script and breakdown.** Scenes on the Script lane, then each scene's cast, props and place, adding missing
    assets. Style words it finds in a note move to the Look, after it asks.
 3. **Look book.** Style words, colours and mood pictures.
-4. **Sheets.** Each asset's sheet. It looks at each one and remakes what is off.
+4. **Sheets.** It drafts each asset's boxes from its note and the script (**Apply** puts them on the asset), makes the
+   sheet, looks at it and remakes what is off. It picks **Freeform** for what is not a person, prop or place.
 5. **Voices.** For a character who speaks, it designs a voice and plays you a line. Its card's **Yes** is your tick
    that you have the right to use this voice.
 6. **Storyboard.** Frames of panels timed to the lines and the music. It looks at each panel and redraws what is off.
