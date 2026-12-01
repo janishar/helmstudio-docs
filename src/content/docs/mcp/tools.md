@@ -57,7 +57,7 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `show_timeline` | Read | One sequence for an agent: its revision, tracks, every clip flat (ids, times in seconds and frames), and its exports. |
 | `timeline_frame` | Read | The picture at a time, as an image. |
 | `try_timeline_edit` | Read | Tries edits without saving: the result it would have, or the op that fails and why. |
-| `edit_timeline` | Destructive | Applies edits (split, trim, move, remove, lift, replace, set, add, insert and more) in order, all or nothing, as one undo step. `set` takes a clip's fades, crossfade, `fit` and `speed`; `canvas` changes the sequence's size, frame rate and fit; `off` turns a clip off; `ducking` sets Duck music. |
+| `edit_timeline` | Destructive | Applies edits (split, trim, move, remove, lift, replace, set, add, insert and more) in order, all or nothing, as one undo step. `set` takes a clip's fades, crossfade, `fit` and `speed`; `canvas` changes the sequence's size, frame rate and fit; `off` turns a clip off; `ducking` sets Duck music; an asset of kind `freeform` has no sheet or voice. |
 | `timeline_revisions` | Read | A sequence's history (the last 100 revisions: who, via what, which ops), or one revision. |
 | `restore_timeline` | Destructive | Brings back a kept revision as a new one. |
 | `add_to_timeline` | Write | Appends takes in order (V1, or A2 to A9 for sound). Without a timeline id, makes a new sequence. |
@@ -88,7 +88,7 @@ write does what it says when it is called, and your client's own ask is the Yes.
 | `create_board` | Write | A new empty board, with its name, size and frame rate. |
 | `run_blocks` | Write | Runs named blocks, a lane's, every block not done, or a frame's `panels`. It plans first and answers the plan with the runs. |
 | `cancel_runs` | Write | Stops a board's runs still going: of named blocks, a lane, named runs, or all. A queued run drops at once, a running one at its next safe point. |
-| `make_views` | Write | With no `views`, the asset's sheet: one 2K picture, first on its sheet. Named `views` ("Front", "smiling") make single 1K pictures beside it. `detail` names a prop's or place's key part; `reference: false` makes them from their words only. |
+| `make_views` | Write | With no `views`, the asset's sheet: one 2K picture, first on its sheet. Named `views` ("Front", "smiling") make single 1K pictures beside it. `detail` names a prop's or place's key part; `reference: false` makes them from their words only. For a freeform asset, `prompts` gives each picture's words, one per view. |
 | `design_voice` | Write | Designs a character's voice from words and starts one run saying a line. |
 | `save_voice` | Write | Keeps the take you picked as that voice's clip and sets it on the asset. Needs `consent: true`: you have the right to use this voice. |
 | `send_to_timeline` | Write | The board as a new sequence; the answer says what went and what it bakes. |

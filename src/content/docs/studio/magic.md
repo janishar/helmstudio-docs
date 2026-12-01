@@ -295,7 +295,7 @@ its own Look too; it reaches the blocks under it.
 
 ## Assets and @ picks
 
-Assets are the board's own characters, props and places. They live in the **Assets row** and belong to this board.
+Assets are the board's own characters, props, places and freeform things. They live in the **Assets row** and belong to this board.
 
 - **+ Asset** makes one. **Import** copies a take or an Element from your Gallery into the board. Later changes in the
   Gallery don't reach the board.
@@ -326,6 +326,23 @@ beside it, such as "Front" for a first frame or "smiling". **No reference** make
 ![A character's Turnaround: four full-body views and three close-ups](/screens/sheet-character.jpg)
 
 ![A prop sheet: four views, the clasp close up, and the case beside a person for size](/screens/sheet-prop.jpg)
+
+A panel sends the view its words name: "from behind" sends a character's back, "in profile" its side, "close-up" its
+face; "reverse angle" a place's reverse. Otherwise it sends the front, or a place's wide view.
+
+### Freeform assets
+
+For what is not a person, prop or place, or for your own pictures. A freeform asset has no sheet and no voice.
+
+1. **+ Asset**, pick **Freeform**, and write its **Prompt**.
+2. **Make asset** makes one 2K picture in the board's shape (about 50 s).
+3. **Add picture** makes another: a **Name**, such as "Reverse", and its **Prompt**. **From Gallery** or **A file**
+   adds your own.
+
+A panel sends one picture whole: the one its words name, else the first. Right-click a picture for **Make again**,
+**Rename picture** or **Take off**.
+
+![A freeform asset: its picture, Add picture with Name and Prompt, From Gallery and A file](/screens/asset-freeform.jpg)
 
 ## Storyboard panels
 

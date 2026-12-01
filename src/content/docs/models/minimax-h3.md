@@ -35,7 +35,7 @@ references: images, videos and sounds together. It is slower than [LTX-2.5](/mod
 | Length | 5 to 362 frames, on a 5 + 17k grid | 124 (about 5 s) | 362 frames is about 15 s. |
 | Frame rate | 24 | 24 | MiniMax H3 runs at 24 fps only. |
 | Steps | 2 to 50 | 8 | 50 is reference quality, 4 a draft. The default is the Turbo preset's 8. |
-| LoRA | none, turbo | turbo | Turbo: 8 steps, near the 50-step look. Needs the Turbo LoRA add-on (Turbo Ref LoRA for References). Use 8 steps. |
+| LoRA | none, turbo, turbo4 | turbo | Turbo: 8 steps, near the 50-step look. Needs the Turbo LoRA add-on (Turbo Ref LoRA for References). Use 8 steps. Turbo 4: 4 steps, fastest; References only, with the Turbo 4 Ref LoRA add-on (1.4 GB, Base only). |
 | Seed | -1 or a number | -1 | -1 is random. |
 
 ### Speed settings on a Mac (Base)
@@ -63,6 +63,7 @@ references: images, videos and sounds together. It is slower than [LTX-2.5](/mod
 | Draft | 4 steps |
 | Fast | 20 steps, 45 layers, Reuse 2, Token reduction on |
 | Turbo | The default. 8 steps with the Turbo LoRA (an add-on) |
+| Turbo 4 | References only. 4 steps with the Turbo 4 Ref LoRA (an add-on) |
 | Default | 20 steps, 45 layers, Reuse 2 |
 | Reference | 50 steps, every layer |
 
@@ -94,5 +95,5 @@ Set a **First frame**, a **Last frame**, or both, from your gallery.
 ## Memory and speed
 
 - Peak memory is about 24 GB plus an amount that grows with size × length.
-- The Turbo LoRA adds about 4.5 GB.
+- The Turbo and Turbo 4 LoRAs add about 4.5 GB.
 - Draft with the Draft or Turbo preset, then render the final with Default or Reference.
