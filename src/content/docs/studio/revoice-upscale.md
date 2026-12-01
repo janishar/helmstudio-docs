@@ -65,7 +65,12 @@ itself (about 30% slower). When it doesn't fit even in tiles, pick a smaller siz
 **On** or **Off**.
 
 An Upscale waits for a MiniMax H3 run on the same Mac and then starts. The result has a before-and-after wipe you
-drag, with **Again** and **Keep**. The new take is named like **Fox at dusk · 1280×736** and has an Upscaled mark.
+drag, zoomed crops of the draft over the upscaled take, and **Again** and **Keep**. The take is already saved;
+**Keep** just closes.
+
+![Upscaled: a wipe between draft and upscaled, zoomed crops of each, the sizes and time, Again and Keep](/screens/upscale-compare.jpg)
+
+The new take is named like **Fox at dusk · 1280×736** and has an Upscaled mark.
 On the Timeline, **Use on clip** in the note puts it on the clip.
 
 Limits: takes up to 20 s, sides up to 2048. The first Upscale downloads its runner (about 51 MB) once. Times and
