@@ -196,7 +196,8 @@ Choose **Music** to make a song or an instrumental from a style and lyrics. Thre
 - **MiniMax Music 3** is the default. It sounds best, with sung lyrics, but is slow: about 5 seconds of work for each
   second of song on a Mac. It has no BPM, key, reference song or editing.
 - **ACE-Step 1.5**, **2B turbo** or **XL turbo**, is fast (about 16 s for 30 s of song on a Mac) and can set BPM, key
-  and time, borrow the sound of a reference song, and edit songs.
+  and time, borrow the sound of a reference song, and edit songs. **XL sft** sounds richer and takes about 2.5 times
+  as long: use it for the final take.
 
 Generate shows the time before you run. See [MiniMax Music 3](/models/minimax-music3/) and
 [ACE-Step 1.5](/models/ace-step/).

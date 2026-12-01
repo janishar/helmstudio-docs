@@ -52,13 +52,15 @@ Gone, replaced by the above: Make views, a frame's single picture and its styles
   takes up to 10 minutes, and [Qwen3-TTS](/models/qwen3-tts/) and [ZONOS3](/models/zonos3/) speak up to about
   10 minutes (9,000 characters).
 - **m4a** uploads work in every audio input.
+- **ACE-Step 1.5 XL sft**: a richer ACE-Step model for final takes, 50 steps with **Guidance**, about 2.5 times XL
+  turbo's time. Music, Repaint, Cover and Extend all run on it. See [ACE-Step 1.5](/models/ace-step/).
 - **Fixed**: studio starts on a fresh install with no plugins folder.
 - The Assistant and [helm mcp](/mcp/tools/) can do all of the above.
 
 ## Known limits in 0.1.0-alpha.10
 
 - MiniMax H3 References time estimates run 2 to 2.5 times low.
-- Turbo 4 has not been run on an NVIDIA GPU yet.
+- Turbo 4 and ACE-Step XL sft have not been run on an NVIDIA GPU yet.
 - A sheet's boxes can't be dragged yet; set their size in fractions.
 - A sheet may come out with the wrong count of boxes: **Layout off**, then **Redraw**.
 - A box isn't picked by time of day, and close-up camera words can lose to a full-body box.

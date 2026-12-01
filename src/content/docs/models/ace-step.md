@@ -31,9 +31,11 @@ Repaint, Cover and Extend show on a music take as **Repaint**, **Cover** and **E
 |---|---|
 | 2B turbo | The default. Fast drafts and edits. About 10 GB to download. |
 | XL turbo | The larger 4B model, better sound. It shares the planner, text encoder and decoder with 2B turbo, and adds about 20 GB. |
+| XL sft | The best detail and closest to the style, for final takes: 50 steps with guidance, about 2.5 times XL turbo's time. Adds about 20 GB. |
 
-Either needs about 24 GB of memory for 30 s of song, and about 26 GB for 2 minutes. On a 64 GB Mac, 30 s of song
-takes about 16 s with either.
+Each needs about 24 GB of memory for 30 s of song, and about 26 GB for 2 minutes. On a Mac, 30 s of song takes
+about 16 s on a turbo and 36 s on XL sft; 2 minutes take about 2 min 9 s on XL sft. Use a turbo for drafts and XL sft
+for the final take.
 
 ## The plan
 
@@ -55,7 +57,8 @@ Turn on **No rewrite** under **Advanced** to keep your style as written. The len
 | Time | Auto, 2/4, 3/4, 4/4, 6/8 | Auto | Beats per bar. |
 | Vocal language | Auto, or one of 20 languages | Auto | The language sung. Auto tells it from the lyrics. |
 | Reference | one song | none | A song, voice or sound whose sound the new song borrows. The first 30 s are used. |
-| Steps | 1 to 20 | 8 | The turbo models are made for 8. |
+| Steps | Auto, or 1 to 100 | Auto | Auto is 8 on the turbos (made for 8) and 50 on XL sft. More steps take longer. |
+| Guidance | 1 to 15 | 7 | XL sft only. Higher keeps closer to the style, but too high overdoes it. |
 | Seed | -1 or a number | -1 | -1 is random. |
 
 ## Edits
