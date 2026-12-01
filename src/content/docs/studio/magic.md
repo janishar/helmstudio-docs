@@ -485,6 +485,6 @@ to rev N** and **Remove from list** (the sequence stays). You can keep up to 100
 
 ## With the Assistant
 
-The Assistant plans and builds a board with you: a plan you approve first, then the assets and their views, the
-characters' voices, the frames, the shots, the sound, a review, and the send. It checks the music and sound by their
+The Assistant plans and builds a board with you in the same order: a plan you approve first, then the script and
+breakdown, the Look, the sheets, the voices, the panels, the animatic, the shots, the sound, a review, and the send. It checks the music and sound by their
 measured facts and can listen to a take. Its changes are drawn on the board for you to **Apply** or **Discard**. See [The Assistant on a Magic board](/studio/assistant/#on-a-magic-board).
