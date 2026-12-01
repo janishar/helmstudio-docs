@@ -77,35 +77,50 @@ import Win from '../components/Win.astro';
   <section class="rooms" aria-label="What it does">
     <article class="room">
       <div class="copy">
-        <p class="eyebrow">Assets</p>
-        <h3>Your cast, drawn once.</h3>
-        <p>Characters, props and places are the board's own. Make views picks the missing ones, front, side and back, and draws them on Qwen Image Turbo at about 1K: 3:4 for a character, square for a prop.</p>
+        <p class="eyebrow">Pre-production</p>
+        <h3>Script to shots, in a film's order.</h3>
+        <p>Import a script; each heading becomes a scene. Break it down into cast, props and places, set the Look book once, and every stage feeds the next.</p>
         <ul>
-          <li>Add your own views, such as "smiling"</li>
-          <li>Change the size, variant and precision in one line</li>
-          <li>Click a view to see it full screen</li>
+          <li>Script › Breakdown › Look › Sheets › Storyboard › Animatic › Shots</li>
+          <li>A strip over the board counts each stage</li>
+          <li>The Assistant works the same order and checks each stage</li>
         </ul>
-        <a href="/studio/magic/#make-views">Make views →</a>
+        <a href="/studio/magic/#pre-production">Pre-production →</a>
       </div>
-      <Win src="magic-views" alt="An asset opened: its sheet of views, the views to make with Add a view, and the size, variant and precision line under Make" />
+      <Win src="magic-preprod" alt="A board in pre-production: the stage strip, the Script lane with three scenes, frames of storyboard panels, shots and a voice line" />
     </article>
 
     <article class="room flip">
       <div class="copy">
-        <p class="eyebrow">Storyboard</p>
-        <h3>Sketch it first, then make the shot.</h3>
-        <p>A frame is a quick picture in the film's own style, or a sketch. Set who is in it, the framing, the angle and the move. Generate from board makes the shot under it from that frame.</p>
+        <p class="eyebrow">Sheets and Look</p>
+        <h3>Your cast, drawn once.</h3>
+        <p>One 2K sheet per character, prop and place, every angle the film needs. It is the asset's reference everywhere. The Look book adds the film's style, colours and key picture to every run.</p>
         <ul>
-          <li>Characters, props and places as the board's own assets, called with @</li>
-          <li>Rough cut plays the frames in order with their lines</li>
-          <li>Change a frame and its shot shows out of date</li>
+          <li>Turnaround, prop sheet and place sheet</li>
+          <li>Up to 6 mood pictures, 5 named colours, the style words</li>
+          <li>A block's own Look for a dream or a flashback</li>
         </ul>
-        <a href="/studio/magic/#storyboard-frames">Storyboard frames →</a>
+        <a href="/studio/magic/#sheets">Sheets →</a>
       </div>
-      <Win src="magic-storyboard" alt="A storyboard frame opened: Sketch, Rough and Full takes, who and where, framing, angle and move, the line, and Generate from board" />
+      <Win src="sheet-character" alt="A character's Turnaround sheet: four full-body views on one floor line and three close-ups, in a yellow raincoat" />
     </article>
 
     <article class="room">
+      <div class="copy">
+        <p class="eyebrow">Storyboard</p>
+        <h3>Panels in time, then the animatic.</h3>
+        <p>A frame is a row of timed panels, each with its action, line and camera. Draw them as Film or Sketch, play the animatic with the sound, then make the shot from the panels.</p>
+        <ul>
+          <li>About one panel per 1.5 s, redraw any one</li>
+          <li>Shots from References, First and last frame, or LTX keyframes</li>
+          <li>Change a panel and its shot shows out of date</li>
+        </ul>
+        <a href="/studio/magic/#storyboard-panels">Storyboard panels →</a>
+      </div>
+      <Win src="magic-panels" alt="A storyboard frame of six panels: the picked panel big, each panel's action, camera and line, and Draw" />
+    </article>
+
+    <article class="room flip">
       <div class="copy">
         <p class="eyebrow">Voice, music and sound</p>
         <h3>Sound that moves with its shot.</h3>
@@ -121,13 +136,13 @@ import Win from '../components/Win.astro';
       <Win src="magic-tied" alt="Voice and music tied to shots: selecting a shot lights up its tied line and the music cue that spans the shots" />
     </article>
 
-    <article class="room flip">
+    <article class="room">
       <div class="copy">
         <p class="eyebrow">Export and send</p>
         <h3>An MP4 in one press, or a new sequence.</h3>
         <p>Export sends the board, bakes its joins and exports the MP4. Send to Timeline makes a new sequence to keep cutting: shots on the picture track, lines, music and sound on audio tracks, linked to their shots.</p>
         <ul>
-          <li>Storyboard frames and assets stay on the board</li>
+          <li>Scenes, storyboard and assets stay on the board</li>
           <li>The sends list opens each one, or restores the board as it was</li>
         </ul>
         <a href="/studio/magic/#export">Export and send →</a>
@@ -152,7 +167,7 @@ import Win from '../components/Win.astro';
       <span class="chip">Grade, slow and stabilize</span>
       <span class="chip">Compare and pin takes</span>
       <span class="chip">Snapshots and history</span>
-      <span class="chip">Play the board, or its rough cut</span>
+      <span class="chip">Play the board, or its animatic</span>
       <span class="chip">Drag the playhead from any lane</span>
       <span class="chip">Stop runs at any time</span>
       <span class="chip">One list of what needs you</span>

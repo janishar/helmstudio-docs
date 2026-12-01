@@ -42,7 +42,8 @@ once per row of a list, while you are away.
 **Host.** A machine with runners. A Mac runs MLX, PyTorch and native runners. An NVIDIA host runs PyTorch and native
 runners. Each host does one run at a time; other runs wait in a queue.
 
-**Magic board.** A plan of a short film as lanes in time: storyboard frames, shots, voice, music and sound. Each
+**Magic board.** A short film from script to shots, as lanes in time: scenes, storyboard panels, shots, voice, music
+and sound, with sheets for its cast and a Look book. Each
 block is a generation; the board goes to the Timeline as a new sequence. See [Magic](/studio/magic/).
 
 **Elements and Looks.** Elements are your characters, places and props, called by name with `@`. Looks are styles for

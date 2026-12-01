@@ -80,19 +80,19 @@ write does what it says when it is called, and your client's own ask is the Yes.
 | Tool | Kind | What it does |
 |---|---|---|
 | `list_boards` | Read | Your [Magic](/studio/magic/) boards, newest first; `q` finds them by name. |
-| `show_board` | Read | One board for an agent: its revision, lanes, every block with its request, status, takes and level, the assets with their views and voices, and the estimate for what is not done. `blocks` or `lane` reads just those blocks in full. |
+| `show_board` | Read | One board for an agent: its revision, lanes, every block with its request, status, takes and level, the assets with their sheets, views and voices, the Look, the scenes, each frame's panels, and the estimate for what is not done. `blocks` or `lane` reads just those blocks in full. |
 | `magic_kinds` | Read | Each kind's models: the fields each fills, the ones greyed and why, and its Advanced settings. |
 | `try_board_edit` | Read | Tries edits without saving: the diff and warnings, or the edit that fails and why. |
 | `plan_board` | Read | What running blocks would cost: GPU seconds per block, lane and in all, the machine and the run order. |
 | `board_frame` | Read | What each lane shows at a time: the block, its take and the second into it. |
 | `create_board` | Write | A new empty board, with its name, size and frame rate. |
-| `run_blocks` | Write | Runs named blocks, a lane's, or every block not done. It plans first and answers the plan with the runs. |
+| `run_blocks` | Write | Runs named blocks, a lane's, every block not done, or a frame's `panels`. It plans first and answers the plan with the runs. |
 | `cancel_runs` | Write | Stops a board's runs still going: of named blocks, a lane, named runs, or all. A queued run drops at once, a running one at its next safe point. |
-| `make_views` | Write | One image run per view of an asset ("Front", "Side", or your own name), each joining its sheet. Takes a size, a variant and a precision; by default Qwen Image on Turbo at about 1K. `reference: false` makes them from their prompts only. |
+| `make_views` | Write | With no `views`, the asset's sheet: one 2K picture, first on its sheet. Named `views` ("Front", "smiling") make single 1K pictures beside it. `detail` names a prop's or place's key part; `reference: false` makes them from their words only. |
 | `design_voice` | Write | Designs a character's voice from words and starts one run saying a line. |
 | `save_voice` | Write | Keeps the take you picked as that voice's clip and sets it on the asset. Needs `consent: true`: you have the right to use this voice. |
 | `send_to_timeline` | Write | The board as a new sequence; the answer says what went and what it bakes. |
-| `edit_board` | Destructive | Applies edits in order, all or nothing, as one undo step. A block's `gain_db` sets its level, `fade_in` and `fade_out` its fades; a `crossfade` join blends two sound blocks; a block's `fit` and `speed` set how its take fits and fills; `canvas` changes the board's size, frame rate and fit (and Draft, then upscale); `off` turns a block or lane off; `mute` and `detach` set a shot's own sound; `request.refs` sets MiniMax H3 References; `ducking` sets Duck music. |
+| `edit_board` | Destructive | Applies edits in order, all or nothing, as one undo step. A block's `gain_db` sets its level, `fade_in` and `fade_out` its fades; a `crossfade` join blends two sound blocks; a block's `fit` and `speed` set how its take fits and fills; `canvas` changes the board's size, frame rate and fit (and Draft, then upscale); `off` turns a block or lane off; `mute` and `detach` set a shot's own sound; `request.refs` sets MiniMax H3 References; `look_book` sets the board's Look; scenes go on the Script lane; a frame's `request.panels` sets its panels; `ducking` sets Duck music. |
 | `restore_board` | Destructive | Brings back a kept revision as a new one. |
 
 ### Building a board

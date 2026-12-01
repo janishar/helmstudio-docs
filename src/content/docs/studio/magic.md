@@ -1,6 +1,6 @@
 ---
 title: Magic
-description: Lay out a short film in time on lanes of assets, storyboard frames, shots, voice, music and sound, run each block, then export the board or send it to the Timeline as a new sequence.
+description: Plan a short film from script to shots on one board (script, breakdown, Look book, sheets, storyboard panels, animatic), run each block, then export it or send it to the Timeline.
 sidebar:
   order: 2
 ---
@@ -21,8 +21,12 @@ Magic is in the rail after **Create**. The board fills the page's height; its la
 - **Tools**: **Snap**, **Insert** or **Overwrite**, **+ Lane**, the side panel toggle, **Play**, **Run board** with
   its estimate (such as **· ≈ 1:35**), **Stop runs (N)** while anything is queued or running, and the zoom group
   (zoom out, a slider, zoom in, the span in view, **Fit**).
+- **Strip**: one line over the lanes with each stage's count: **Script › Breakdown › Look › Sheets › Storyboard ›
+  Animatic › Shots**. The next stage to do is ringed; click one to go there.
+- **Look**: the board's [Look book](#look-book), with its colours.
 - **Assets row**: the board's characters, props and places, above the ruler.
-- **Lanes**: **Storyboard**, **Shots**, **Voice**, **Music**, **Sound**, and lanes you add and name yourself.
+- **Lanes**: **Script** (always first), **Storyboard**, **Shots**, **Voice**, **Music**, **Sound**, and lanes you add
+  and name yourself.
 - **Side panel**: the selected block's inputs, model, length, joins, ties and effects, with **Open** and **Run**.
 - **Player**: floats small at the bottom right of the window. Drag it, resize it or shrink it to a bar. Press **⛶**
   or **F** for full screen; **Esc** comes back.
@@ -35,7 +39,7 @@ To zoom, use ⌘ + the mouse wheel or pinch on a trackpad; it zooms at the point
 **Fit** (⇧Z) shows the whole board.
 
 **Play** (or Space) plays the board from the playhead and turns into **Pause**. It plays the shots; where no shot
-covers the time yet, it plays the storyboard frames as a rough cut.
+covers the time yet, it shows the storyboard.
 
 Each board is yours alone. In the boards list, type to search (press **/** to start, **Esc** to clear); older boards
 are found too.
@@ -143,8 +147,7 @@ Shots are made at the board's size. Frames, stills and views are made at about 1
 shape, unless a block sets its own size.
 
 **Generate** shows the estimated GPU time, such as **≈ 1:50**, before you press it. **Seed** can make several takes
-at once, such as **42 · 2 seeds**. The Prompt, Line and Lyrics boxes keep one height and scroll; **Expand** opens
-them big.
+at once, such as **42 · 2 seeds**. Text boxes show 3 lines and scroll; **Expand** opens them big.
 
 ## Blocks, takes and status
 
@@ -239,60 +242,127 @@ in the list that can run.
 
 ![The warnings list: failed and out-of-date blocks with their fixes, and Run all](/screens/magic-warnings.jpg)
 
+## Pre-production
+
+A board follows a film's order. Each stage feeds the next:
+
+1. **[Script](#script-and-breakdown)**: scenes on the Script lane.
+2. **[Breakdown](#script-and-breakdown)**: each scene's cast, props and place.
+3. **[Look book](#look-book)**: the film's style, colours and mood pictures.
+4. **[Sheets](#sheets)**: one picture per character, prop and place.
+5. **[Storyboard](#storyboard-panels)**: frames of timed panels.
+6. **[Animatic](#animatic)**: play the panels with the sound.
+7. **Shots**, made from the panels.
+
+![A board in pre-production: the strip, three scenes, frames of panels, shots and a line](/screens/magic-preprod.jpg)
+
+The [Assistant](#with-the-assistant) works the same order and looks at each stage before the next.
+
+## Script and breakdown
+
+The **Script** lane holds **scenes**, each over the frames it covers. Scenes never run and never go to the Timeline.
+
+- **Import script…** (the lane's menu): paste a script or upload a `.txt` or `.fountain` file. Each heading (`INT.`,
+  `EXT.`…) becomes a scene, about a minute a page.
+- **Add scene**: click an empty spot on the lane.
+- Open a scene to edit its **Heading** and **Script**. Dialogue reads `MARA: Not again.`
+
+**Breakdown** is the scene's **Cast**, **Props** and **Place**: its assets. **Break down** asks the Assistant to find
+them, add the missing ones and set them. **Make frames** puts one frame over the scene, a panel per action line.
+
+![A scene: its heading and script, and its breakdown with Break down and Make frames](/screens/magic-scene.jpg)
+
+## Look book
+
+The **Look** chip opens the board's Look, added to every picture and shot it runs:
+
+- **Mood**: 1 to 6 pictures. One is the **Key** (click a picture to make it so); only the key is sent to a model.
+- **Colours**: up to 5, each with a name, filled from the pictures. Edit them as you like.
+- **Style**: words for medium, lens, light and grain, up to 400 characters, such as "35 mm film, low-key light, wet
+  streets, soft grain".
+
+**From Looks** copies a saved Look. A change puts every block it reaches out of date; **Run them** runs them again.
+
+![The Look: five mood pictures, five named colours and the style words](/screens/magic-look.jpg)
+
+![Mood pictures for a rainy night film](/screens/look-mood.jpg)
+
+### A block's own Look
+
+A frame, image or video block's **Look** is **Board** (the default), **Own** or **Off**. **Own** starts as a copy of
+the board's, for a dream, a flashback or another time of day; it shows a dot in the block's header. A scene can have
+its own Look too; it reaches the blocks under it.
+
 ## Assets and @ picks
 
 Assets are the board's own characters, props and places. They live in the **Assets row** and belong to this board.
 
 - **+ Asset** makes one. **Import** copies a take or an Element from your Gallery into the board. Later changes in the
   Gallery don't reach the board.
-- Open an asset to see its sheet of views, its voice, a note, and where it is used. Click a view to open it full
-  screen; the arrow keys step through the sheet and **Esc** closes it.
 - A character's voice is the voice its lines and dialogue speak in. The [Assistant](#with-the-assistant) can design
   one from the character's note.
 
 Type `@` in a prompt to pick an asset or another block's picture, such as `@mara` or `@Shot 1 · last frame`. An
 asset's handle has no spaces, such as `@red-umbrella`.
 
-Only the chain from asset to frame to first frame keeps a character looking the same from shot to shot.
+### Sheets
 
-### Make views
+A sheet is one 2K picture of an asset from every angle the film needs. It is the asset's reference everywhere, never
+a shot's first or last frame.
 
-1. Open the asset.
-2. Pick the views to make. The missing ones are on: Front, Side, Back and Full figure for a character, for example.
-   **Add a view** names your own, such as "Smiling" (up to 6 at a time).
-3. Check the line under **Make**, such as **768 × 1024 · Turbo · int8**. Click it to change the width, height,
-   variant and precision for this batch; the board keeps your choice in this browser.
-4. Press **Make n**.
+| Asset | Sheet |
+|---|---|
+| Character | **Turnaround**, 2048 × 2048: full body front, left, right and back, and three close-ups. |
+| Prop | **Prop sheet**, 2048 × 2048: four views, its key detail, and its size beside a person. |
+| Place | **Place sheet**, the board's shape at 2048: wide, reverse angle, the key area and a floor plan. |
 
-Views run on Qwen Image on Turbo unless you pick another image model. A character's views are 3:4, a prop's 1:1 and
-a place's the board's shape, at about 1K. Characters and props are made on a plain white background; places keep
-theirs.
+1. Open the asset. The sheet sits on the left; click it or **↗** for full screen.
+2. For a prop or place, type its **Detail** if you like, such as "the brass clasp".
+3. Press **Make sheet** (about 3 minutes on Qwen Image Turbo).
 
-Views follow the sheet's first picture. Turn on **No reference** beside **Make** to make them from their prompts
-only.
+A sheet made again uses the last one as its reference, so the face stays. **Add a view** makes one named picture
+beside it, such as "Front" for a first frame or "smiling". **No reference** makes the next one from its words only.
 
-![An asset's Make views: the views to make, Add a view, and the size, variant and precision line](/screens/magic-views.jpg)
+![A character's Turnaround: four full-body views and three close-ups](/screens/sheet-character.jpg)
 
-## Storyboard frames
+![A prop sheet: four views, the clasp close up, and the case beside a person for size](/screens/sheet-prop.jpg)
 
-A frame is a quick picture to plan a shot. Open it to set:
+## Storyboard panels
 
-- The style: **Film** (the default: the film's own look), or **Sketch**, **Rough** or **Full**.
-- **Who and where**: the assets in it.
-- **Framing** (Wide, Medium, Close, Over the shoulder), **Angle** (Eye level, Low, High) and **Move** (Still, Push in,
-  Pan, Follow).
-- **What happens**, its **Length** and its **Line**.
-- The **Model** and **Variant** that draw it, and the **Shot model** that will make its shot.
+A frame on the Storyboard lane is a row of timed **panels**, about one per 1.5 s (at most 9). Each panel has an
+**Action**, and if needed a **Line** and a **Camera**; a new Camera is a cut.
 
-Each row of takes says its style, count and variant, such as **Film · 2 · Turbo**. **Redraw** makes a new take; you
-can also drop your own image. **Generate from board** makes the shot under the frame on the Shots lane and runs it.
-When you change the frame later, its shot shows **Out of date**.
+1. Open the frame. Pick **Film** or **Sketch**.
+2. Write each panel's action, line and camera. **+ Panel** splits the picked one; drag or type its **Length**.
+3. Press **Draw** (about 20 s a panel). **⟳** redraws one panel.
 
-**Rough cut** plays the frames in order with their lines.
+Each panel draws only the assets its words name, from one cell of their sheets, with the Look.
 
-![A storyboard frame: its takes by style, framing, angle and move, the line, and Generate from board](/screens/magic-storyboard.jpg)
+![A frame of six panels: the picked panel big, each panel's action, camera and line, and Draw](/screens/magic-panels.jpg)
 
-Storyboard frames and assets stay on the board; they never go to the Timeline.
+| Film | Sketch |
+|---|---|
+| ![A Film panel: Mara on a train at night](/screens/panel-film.jpg) | ![The same panel as a pencil sketch](/screens/panel-sketch.jpg) |
+
+**Film** works with every shot model; **Sketch** only with MiniMax H3 References.
+
+### Animatic
+
+**Animatic** (in the frame, or **Space** on a frame) plays the panels in time with the board's voice, music and sound,
+the lines as captions. Nothing is rendered.
+
+![The animatic: a panel with its line as a caption, the panel strip, and Film or Sketch](/screens/magic-animatic.jpg)
+
+### Shots from panels
+
+**Generate from board** makes the shot under the frame. Its **Mode** picks the model:
+
+- **References** (MiniMax H3 References, the default): the assets' sheets, every panel, and the Look's key, at most
+  9 pictures. The prompt is timed from the panels.
+- **First and last frame** (MiniMax H3): the first and last panels; the ones between become words.
+- **Keyframes** (LTX-2.5): each Film panel at its time.
+
+A redrawn or retimed panel puts its shot out of date. Storyboard frames, scenes and assets never go to the Timeline.
 
 ## Voice, music and sound
 

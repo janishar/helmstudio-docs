@@ -46,7 +46,8 @@ Each section is a card; **Edit** opens one at a time, and **Cancel**, **Save** o
 
 Tools and skills are turned on and off only here. The [Plugins](#plugins) tab adds and removes them.
 
-**Chat window, tokens** is the model's real limit (60000 until set; each model keeps its own). Past 70% the oldest
+**Chat window, tokens** is the model's real limit; each model keeps its own. Until set: 1M for Claude and other API
+providers, 256k for Qwen3.8 27B or a local server, 60000 for others. Past 90% the oldest
 half of a chat folds once into a short summary, so plans and decisions stay. A smaller window costs less per answer.
 
 **Prompt cache** lists each model with its **Calls** and **Cache hits**: the share of prompt tokens the provider read

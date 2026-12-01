@@ -96,17 +96,17 @@ the story: she gets on the last train."
 On every Magic board it reads its **Magic director** skill once per chat ("Using skill: Magic director"). It works in
 this order:
 
-1. **The plan.** A style line, the characters, props and places, and the beats with their lengths, plus the board's
-   size and frame rate. It shows the plan and waits for your OK before any GPU time.
-2. **The board.** It makes the board, the assets and the lanes. Assets live in the Assets row, never on a lane.
-3. **Views.** It makes each asset's views, all at once (one answer can start up to 12 steps).
-4. **Voices.** For a character who speaks, it designs a voice from the character's note and plays you a line. When
-   you like one, it keeps it as the character's voice: its card's **Yes** is your tick that you have the right to use
-   this voice.
-5. **Frames**, in the film's own style, drafted on Turbo.
-6. **Shots** from the frames you like.
-7. **Sound**: lines, music and sound, tied to their shots.
-8. **Review**, then **Send to Timeline** when you say so.
+1. **The plan.** The scenes, the characters, props and places, and the board's size and frame rate. It shows the plan
+   and waits for your OK before any GPU time.
+2. **Script and breakdown.** Scenes on the Script lane, then each scene's cast, props and place, adding missing
+   assets. Style words it finds in a note move to the Look, after it asks.
+3. **Look book.** Style words, colours and mood pictures.
+4. **Sheets.** Each asset's sheet. It looks at each one and remakes what is off.
+5. **Voices.** For a character who speaks, it designs a voice and plays you a line. Its card's **Yes** is your tick
+   that you have the right to use this voice.
+6. **Storyboard.** Frames of panels timed to the lines and the music. It looks at each panel and redraws what is off.
+7. **Animatic.** It asks you to play it before any shot.
+8. **Shots** from the panels, then **sound**, a review, and **Send to Timeline** when you say so.
 
 ### What it asks first
 
@@ -117,7 +117,7 @@ this order:
 - **History** marks its edits **by Assistant**, with a summary such as "Added 3 shots and Frame 4; moved Line 2".
   **Undo** takes one back, as for your own edits.
 - **Runs and your limit.** Runs within your **Ask before runs over N GPU min** limit start at once; so do storyboard
-  frames. Above the limit, or without an estimate, a card asks first, such as "Run 3 shots, about 6 min?". Make views
+  frames. Above the limit, or without an estimate, a card asks first, such as "Run 3 shots, about 6 min?". Sheets
   and voice designs follow the same rule. With [Auto mode](#auto-mode) on, its Magic runs count toward the hourly
   caps.
 - **Restore and Send ask.** Restoring an older revision, and **Send to Timeline**, show a card first. The send card
@@ -316,7 +316,7 @@ skills and tools on in [Hub › Assistant](/studio/hub/#assistant). See [Skills]
 
 ## How it keeps long chats
 
-Each model has a chat window: how much of the chat it can read at once. When a chat fills about 70% of it, the oldest
+Each model has a chat window: how much of the chat it can read at once. When a chat fills about 90% of it, the oldest
 half folds once into a short summary that keeps plans, decisions, names and `@handles`. The summary stays at the top
 of the chat for the model until the next fold.
 
@@ -335,3 +335,6 @@ downscaled pictures of the takes you hand it, and of those it looks at, go too. 
 never leave.
 
 The admin also sets per-user caps, the Auto caps, and which tools and skills it may use.
+
+The chip under the message box shows the model. Click it for **Model**, **Thinking**, **Context** (how full the chat
+window is, such as **157k / 1M**) and **Cache** (the last call's cache hits).
