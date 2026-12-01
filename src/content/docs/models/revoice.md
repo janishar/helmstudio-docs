@@ -16,7 +16,7 @@ Revoice uses three models together, downloaded as one **Revoice** pack on [Model
 - **Download:** about 4.3 GB in all. Accept the licences before the download. The first Revoice also fetches
   Seed-VC's code once.
 - **Runtime:** a Mac (Apple Silicon), about 4.5 to 7 GB of memory. Not tested on NVIDIA yet.
-- **Takes:** up to 120 s and 8 speakers.
+- **Takes:** up to 10 minutes and 8 speakers.
 
 ## Known limit
 

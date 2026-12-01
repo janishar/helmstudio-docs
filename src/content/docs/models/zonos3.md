@@ -41,7 +41,7 @@ fine control of emotion, energy, whispering and pace.
 | Guidance | 1 to 5 | 2 | How closely it keeps to the voice. 1 is off; high values strain. |
 | Seed | -1 or a number | -1 | -1 is random. |
 
-A take holds at most 900 characters, about 60 seconds. Longer text is split on sentences and joined.
+A take holds at most 9,000 characters, about 10 minutes. It is spoken a few sentences at a time and joined.
 
 The languages are: en-US, en-GB, fr, de, es, it, pt-BR, ja, zh, ko, ar, bn, bg, cs, da, nl, fi, ka, el, gu, he, hi,
 hu, id, kn, ms, ml, mr, no, or, pl, pa, ro, ru, sk, sv, tl, ta, te, th, tr, uk, ur and vi.

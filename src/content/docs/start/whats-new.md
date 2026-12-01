@@ -48,6 +48,11 @@ Gone, replaced by the above: Make views, a frame's single picture and its styles
 - **The Assistant** works a board in the film's order, drafts each sheet's boxes, and shows its model, thinking,
   context and cache on a chip. Long chats fold at 90%. See [On a Magic board](/studio/assistant/#on-a-magic-board).
 - **Your Claude subscription** counts each prompt once, so its daily cap lasts longer.
+- **Longer takes**: Listen hears up to 10 minutes of audio (a video stays at 2), [Revoice](/studio/revoice-upscale/)
+  takes up to 10 minutes, and [Qwen3-TTS](/models/qwen3-tts/) and [ZONOS3](/models/zonos3/) speak up to about
+  10 minutes (9,000 characters).
+- **m4a** uploads work in every audio input.
+- **Fixed**: studio starts on a fresh install with no plugins folder.
 - The Assistant and [helm mcp](/mcp/tools/) can do all of the above.
 
 ## Known limits in 0.1.0-alpha.10
@@ -57,6 +62,7 @@ Gone, replaced by the above: Make views, a frame's single picture and its styles
 - A sheet's boxes can't be dragged yet; set their size in fractions.
 - A sheet may come out with the wrong count of boxes: **Layout off**, then **Redraw**.
 - A box isn't picked by time of day, and close-up camera words can lose to a full-body box.
+- Listen on 10 minutes of audio and 10-minute voice-overs are not timed on the Mac yet.
 - The rest are as in 0.1.0-alpha.9.
 
 ## Earlier releases

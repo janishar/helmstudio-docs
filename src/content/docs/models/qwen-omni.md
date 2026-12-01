@@ -9,7 +9,7 @@ Qwen Omni is the model behind the Assistant's **listen** step. Ask it one questi
 as "Does the music end abruptly?" or "Is the line clear?". It hears the sound, watches the picture, and answers in
 words. Qwen3-ASR 1.7B writes down the speech beside it.
 
-- **Media:** a video or audio take in, text out. Up to the first 120 s of a take.
+- **Media:** a video or audio take in, text out. Up to the first 10 minutes of an audio take, or 2 minutes of a video.
 - **Runtime:** MLX, on a Mac.
 - **Licence:** Qwen3-Omni under the Apache License 2.0. The smaller Qwen2.5-Omni 3B is under the Qwen Research License
   Agreement (accept it before the download).

@@ -238,8 +238,8 @@ is 26 s" or "Cue A stops abruptly at 22 s".
 
 **Listen.** Ask "Does the music fit the picture?" or "Is Mara's line clear?". The Assistant asks a local model that
 hears the sound and watches the picture: [Qwen Omni](/models/qwen-omni/), the 30B model, or the smaller 3B one when
-the 30B can't run. It gets a transcript of the speech too. A line says which model answered. It listens to up to the
-first 120 s of a take. Listening needs no card: it is a short run on your own machine.
+the 30B can't run. It gets a transcript of the speech too. A line says which model answered. It hears up to the first
+10 minutes of an audio take, or 2 minutes of a video. Listening needs no card: it is a short run on your own machine.
 
 When no listen model can run, the Assistant does not offer to listen, and says why if you ask.
 

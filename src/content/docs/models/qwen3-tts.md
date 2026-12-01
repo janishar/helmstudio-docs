@@ -51,7 +51,7 @@ new voice from a description.
 | Variation | 0.1 to 1.2 | 0.3 | Low keeps the voice steady; high is livelier and drifts. |
 | Seed | -1 or a number | -1 | -1 is random. |
 
-A take holds at most 900 characters, about 60 seconds. Longer text is split on sentences and joined.
+A take holds at most 9,000 characters, about 10 minutes. It is spoken a few sentences at a time and joined.
 
 ## Presets
 
