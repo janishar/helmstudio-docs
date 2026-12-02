@@ -19,7 +19,7 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `get_workflow` | Read | One workflow and its node schemas: params, types, ranges and defaults. |
 | `plan_run` | Read | What a run would cost before it starts: the host, its planned memory, or why it cannot run. |
 | `run_workflow` | Write | Starts a run and returns at once. At most 4 of this server's runs wait or run at a time. |
-| `wait_run` | Read | Waits for a run to end, up to 10 minutes, with progress. Returns its take ids; `out_dir` also saves the files. |
+| `wait_run` | Read | Waits for a run to end, up to 10 minutes, with progress. Returns its take ids; `out_dir` also saves the files; `format` saves audio as `mp3` or `wav`. |
 | `cancel_run` | Write | Cancels a queued or running run. |
 | `delete_run` | Destructive | Deletes a finished run. Its takes stay in the gallery. Cannot be undone. |
 | `delete_session` | Destructive | Deletes a session with nothing running. Its takes stay. Cannot be undone. |

@@ -52,6 +52,8 @@ Gone, replaced by the above: Make views, a frame's single picture and its styles
   takes up to 10 minutes, and [Qwen3-TTS](/models/qwen3-tts/) and [ZONOS3](/models/zonos3/) speak up to about
   10 minutes (9,000 characters).
 - **m4a** uploads work in every audio input.
+- **MP3 or WAV**: every audio take's **Export file** asks which, in the Gallery, Create, Magic, the Timeline and batch
+  review.
 - **ACE-Step 1.5 XL sft**: a richer ACE-Step model for final takes, 50 steps with **Guidance**, about 2.5 times XL
   turbo's time. Music, Repaint, Cover and Extend all run on it. See [ACE-Step 1.5](/models/ace-step/).
 - **Fixed**: studio starts on a fresh install with no plugins folder.

@@ -91,7 +91,7 @@ strip.
 | **Revoice…** | Gives a video's or audio's speakers new voices. See [Revoice](/studio/revoice-upscale/#revoice). |
 | **Upscale…** | Makes a video bigger. See [Upscale](/studio/revoice-upscale/#upscale). |
 | **Edit** | Crops, trims, resizes and more, and saves the result as a new take. Shows while [Media tools](/plugins/media-tools/) is on. See [Edit a take](#edit-a-take). |
-| **Export file** | Downloads the file. |
+| **Export file** | Downloads the file. On an audio take, pick **MP3** (320 kbps) or **WAV** (16-bit). |
 | **Delete** | Removes the take from the Gallery and Create. This cannot be undone. |
 
 ## Edit a take
