@@ -16,7 +16,7 @@ or off for everyone.
 
 Everything about the Assistant, set here for everyone.
 
-![Hub › Assistant: the Assistant's model, its tools and skills with their switches, Auto mode caps, Context and Memory](/screens/admin-agents.jpg)
+![Hub › Assistant: the model and its Your Claude subscription switches, the tools and skills with their switches, Auto mode caps, Context and Memory](/screens/admin-agents.jpg)
 
 ### Set it up
 
