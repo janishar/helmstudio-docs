@@ -9,22 +9,23 @@ Magic is a board of lanes in time. Each block on a lane is one generation: a sto
 line, a music cue or a sound. You add blocks where they belong, run them, pick the takes you like, and play the
 board. When it plays right, **Export** makes an MP4, and **Send to Timeline** makes a new sequence to keep cutting.
 
-![A Magic board: the Assets row, then Storyboard, Shots, Voice, Music and Sound lanes, the side panel and the floating player](/screens/magic-board.jpg)
+![A Magic board: the top bar, the tools, the Assets row, then Storyboard, Shots, Voice, Music and Sound lanes, the side panel and the floating player](/screens/magic-board.jpg)
 
 ## The page
 
 Magic is in the rail after **Create**. The board fills the page's height; its lanes scroll inside it.
 
-- **Top bar**: the board's name (open it to switch boards, search them or make a new one), its size and frame rate
-  (click them to change the [canvas](#change-the-size-or-frame-rate)), **Snapshots**, **History**, **Sends**, the **Undo** and **Redo** icons, **Export**, and the **Send to
-  Timeline** icon beside it.
-- **Tools**: **Snap**, **Insert** or **Overwrite**, **+ Lane**, the side panel toggle, **Play**, **Run board** with
+- **Top bar**: the board's name (open it to switch boards, search them or make a new one), its size, frame rate and
+  length (click it to change the [canvas](#change-the-size-or-frame-rate)), **Snapshots**, **History**, **Sends**, the
+  **Undo** and **Redo** icons, the **Send to Timeline** icon, and **Export**.
+- **Strip**: under the top bar once the board has scenes, assets or frames, each stage with its count: **Script ›
+  Breakdown › Look › Sheets › Storyboard › Animatic › Shots**. The next stage to do is ringed; click one to go there.
+- **Tools**: **Snap**, **Insert** or **Overwrite**, **+ Lane**, **Look** (the board's [Look book](#look-book), with its
+  colours), the side panel toggle, **Play**, **Run board** with
   its estimate (such as **· ≈ 1:35**), **Stop runs (N)** while anything is queued or running, and the zoom group
   (zoom out, a slider, zoom in, the span in view, **Fit**).
-- **Strip**: one line over the lanes with each stage's count: **Script › Breakdown › Look › Sheets › Storyboard ›
-  Animatic › Shots**. The next stage to do is ringed; click one to go there.
-- **Look**: the board's [Look book](#look-book), with its colours.
-- **Assets row**: the board's characters, props and places, above the ruler.
+- **Assets row**: the board's characters, props, places and freeform assets, above the ruler. Click one to light up
+  where it is used; double-click to open it.
 - **Lanes**: **Script** (always first), **Storyboard**, **Shots**, **Voice**, **Music**, **Sound**, and lanes you add
   and name yourself.
 - **Side panel**: the selected block's inputs, model, length, joins, ties and effects, with **Open** and **Run**.
@@ -92,7 +93,8 @@ the size it was made at, such as **848 × 480**. Its menu has **Run again at 108
 3. Pick the length: **5 s** (the default), **10 s** or **Custom**. In a gap, **Fill gap** fits it to the gap.
 4. Pick **Insert** (the blocks after it move along) or **Overwrite** (it covers what is there).
 5. Pick where it starts from, if it can: for example **Start from Shot 2 · last frame** or **Make from Frame 3**.
-6. Press **Next**, fill the request, then press **Run**, or close it to keep the block as a draft.
+6. Press **Next**, fill the request, then press **Generate**. A **Dialogue** or **Board frame** goes in as a draft
+   with **Add**; open it to fill it.
 
 ![Add at a point: the kinds, the length, Insert or Overwrite, and From Gallery](/screens/magic-add.jpg)
 
@@ -315,8 +317,11 @@ its own Look too; it reaches the blocks under it.
 
 Assets are the board's own characters, props, places and freeform things. They live in the **Assets row** and belong to this board.
 
-- **+ Asset** makes one. **Import** copies a take or an Element from your Gallery into the board. Later changes in the
+- **+ Asset** makes one: a **Character**, **Prop**, **Place** or **Freeform**. **Import** copies a take or an Element from your Gallery into the board. Later changes in the
   Gallery don't reach the board.
+- Open an asset: its sheet and pictures on the left (**↗** for full screen); on the right the **Boxes**, **Make
+  sheet**, **Add a view**, **From Gallery**, **A file**, **Voice**, **Note** and **Used in**, with the blocks that use
+  it lit on a small board.
 - A character's voice is the voice its lines and dialogue speak in. The [Assistant](#with-the-assistant) can design
   one from the character's note.
 
@@ -394,6 +399,10 @@ A frame on the Storyboard lane is a row of timed **panels**, about one per 1.5 s
 1. Open the frame. Pick **Film** or **Sketch**.
 2. Write each panel's action, line and camera. **+ Panel** splits the picked one; drag or type its **Length**.
 3. Press **Draw** (about 20 s a panel). **⟳** redraws one panel.
+
+On the right: **Who and where** (the assets in it), **What happens**, the **Model**, the **Shot model**, the picked
+panel's fields, and **Generate from board**. Click the big panel or **↗** for full screen; the arrow keys step through
+the drawn panels.
 
 Each panel draws only the assets its words name, from one cell of their sheets, with the Look.
 
