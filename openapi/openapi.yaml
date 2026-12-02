@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: helmstudio API
-  version: 1.126.0
+  version: 1.131.0
   description: The HTTP API of helmstudio, served through its gateway. See the API overview for authentication, errors and live updates.
 servers:
   - url: http://localhost:8300
@@ -1553,7 +1553,7 @@ paths:
         - Takes and uploads
       operationId: studioListen
       summary: "Listen: ask the local model that hears a question about one video or audio take"
-      description: "One interactive run of the listen workflow that can run now in the take's session, else the caller's newest: its listen node gets `source` {take_id}, `question` and `transcript` (default true). The run's `answer` is the answer, `resolved.texts[\"listen.transcript\"]` the speech written down (absent without speech or when not asked); model answers and why. 404 for a take that is unknown, another user's, deleted or not ready. 409 in plain words why no listen workflow can run now, `open Create once first: listening needs a session`, or the open-runs cap. 422 `question must be 1-500 characters`, `take <id> is image; listen hears video and audio takes (look_at sees images)`, or a take longer than 120 s (as any media input)."
+      description: "One interactive run of the listen workflow that can run now in the take's session, else the caller's newest: its listen node gets `source` {take_id}, `question` and `transcript` (default true). The run's `answer` is the answer, `resolved.texts[\"listen.transcript\"]` the speech written down (absent without speech or when not asked); model answers and why. 404 for a take that is unknown, another user's, deleted or not ready. 409 in plain words why no listen workflow can run now, `open Create once first: listening needs a session`, or the open-runs cap. 422 `question must be 1-500 characters`, `take <id> is image; listen hears video and audio takes (look_at sees images)`, or a take too long."
       parameters:
         - $ref: "#/components/parameters/TakeId"
       requestBody:
@@ -1623,7 +1623,7 @@ paths:
         - Takes and uploads
       operationId: studioFindSpeakers
       summary: "Revoice: find the speakers in one video or audio take (the scan run, no card: seconds of GPU)"
-      description: "One interactive run of the scan workflow that can run now (`revoice-scan` first, else the fake `echo-revoice-scan`) in the take's session, else the caller's newest; the answer is kept as the take's scan for the separator. A scan for the same separator and speakers hint that is ready or still running is answered as it is (202, nothing sent). 404 as GET. 409 in plain words why no scan can run now (`Can't find speakers: no runner that can revoice is on; start the Mac's runner and ask again.`, `Can't find speakers: Revoice is not on this Mac; download it in Models and ask again.`, else `Can't find speakers now: <reason>.`), `open Create once first: Revoice needs a session`, or the open-runs cap. 422 `take <id> is image; Revoice changes the voices of video and audio takes`, `No sound in this take`, a take longer than 120 s, `max_speakers must be 0-8`."
+      description: "One interactive run of the scan workflow that can run now (`revoice-scan` first, else the fake `echo-revoice-scan`) in the take's session, else the caller's newest; the answer is kept as the take's scan for the separator. A scan for the same separator and speakers hint that is ready or still running is answered as it is (202, nothing sent). 404 as GET. 409 in plain words why no scan can run now (`Can't find speakers: no runner that can revoice is on; start the Mac's runner and ask again.`, `Can't find speakers: Revoice is not on this Mac; download it in Models and ask again.`, else `Can't find speakers now: <reason>.`), `open Create once first: Revoice needs a session`, or the open-runs cap. 422 `take <id> is image; Revoice changes the voices of video and audio takes`, `No sound in this take`, a take longer than 600 s, `max_speakers must be 0-8`."
       parameters:
         - $ref: "#/components/parameters/TakeId"
         - name: board_id
@@ -1667,7 +1667,7 @@ paths:
         - Takes and uploads
       operationId: studioRevoice
       summary: "Revoice: give each speaker of a scanned take another voice (a run whose take is the revoiced take)"
-      description: "Needs the take's scan for the separator ready. Studio expands the speakers into the revoice workflow's `spans` rows (each span of a speaker with a target, plus each other sound given to one, with that speaker's target clip), resolves a voice to its clip, and runs `revoice` (a video take; `revoice-audio` for an audio take; the fakes `echo-revoice`, `echo-revoice-audio`) in the take's session, else the caller's newest. The run's take is a run's take (`made_with`, `parents`: the take, then each target take); its report is `resolved.texts[\"revoice.report\"]` (RevoiceReport as JSON). 404 as GET; 409 `find the speakers first` (no ready scan), no workflow that can run now (as the scan's words with `revoice`), the session, the open-runs cap; 422 `Nothing to change` (every speaker keeps, no other sound given, background at 0 dB), `unknown speaker <id>`, `<name>'s voice has no clip: pick one of <name>'s lines, or save a take as <name>'s voice`, `voice <id> not found`, `take <id> not found` (a target), `a voice from a take needs your OK that you have the right to use it` (a take target without `consent`), `the spans of <a> and <b> overlap`, `a span must be inside the take` (one that starts past the end; an end past it is held to the take), `at most 64 spans`, `at most 8 speakers`."
+      description: "Needs the take's scan for the separator ready. Studio expands the speakers into the revoice workflow's `spans` rows (each span of a speaker with a target, plus each other sound given to one, with that speaker's target clip), resolves a voice to its clip, and runs `revoice` (a video take; `revoice-audio` for an audio take; the fakes `echo-revoice`, `echo-revoice-audio`) in the take's session, else the caller's newest. The run's take is a run's take (`made_with`, `parents`: the take, then each target take); its report is `resolved.texts[\"revoice.report\"]` (RevoiceReport as JSON). 404 as GET; 409 `find the speakers first` (no ready scan), no workflow that can run now (as the scan's words with `revoice`), the session, the open-runs cap; 422 `Nothing to change` (every speaker keeps, no other sound given, background at 0 dB), `unknown speaker <id>`, `<name>'s voice has no clip: pick one of <name>'s lines, or save a take as <name>'s voice`, `voice <id> not found`, `take <id> not found` (a target), `a voice from a take needs your OK that you have the right to use it` (a take target without `consent`), `the spans of <a> and <b> overlap`, `a span must be inside the take` (one that starts past the end; an end past it is held to the take), `at most 512 spans`, `at most 8 speakers`."
       parameters:
         - $ref: "#/components/parameters/TakeId"
       requestBody:
@@ -4755,6 +4755,44 @@ paths:
           $ref: "#/components/responses/Unprocessable"
         "503":
           $ref: "#/components/responses/Unavailable"
+  /v1/studio/takes/{take_id}/file:
+    post:
+      tags:
+        - Takes and uploads
+      operationId: studioTakeFile
+      summary: An audio take's file as MP3 or WAV, for a download
+      description: "`take_id` is an audio take (kind audio). The format as stored (a WAV take as wav, an MP3 upload as mp3): 200 with the take's own signed `url`. Else a media job (kind `audio`) converts it (MP3: 320 kbps CBR, LAME; WAV: 16-bit PCM; the sample rate and channels kept): 202 with the job while it is queued or running, then 200 with the converted file's signed `url` (kept: asking again answers it). Idempotent per (take, format): asking again answers the open job or the converted file; a failed or cancelled job is replaced. `name` is the file name to save as: the take's title (else its id) with `/ \\ : * ? \" < > |` and control characters as `-`, then `.mp3` or `.wav`. 404 for a take unknown, another user's or deleted; 422 `take <id> is not audio`; 409 `no live host can export (ffmpeg)`, and the open media jobs limit."
+      parameters:
+        - $ref: "#/components/parameters/TakeId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TakeFileRequest"
+      responses:
+        "200":
+          description: The file
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TakeFile"
+        "202":
+          description: The job that converts it
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TakeFile"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /v1/studio/magic/boards:
     get:
       tags:
@@ -5151,7 +5189,7 @@ paths:
         - Other
       operationId: studioMagicKinds
       summary: Per kind, its shared fields and the models that serve it (what each fills, the greyed reasons, its Advanced)
-      description: Every kind is listed; Music and Sound carry `off` until their packs declare `standard` blocks. its style and framing are words of its prompt).
+      description: Every kind is listed; Music and Sound carry `off` until their packs declare `standard` blocks.
       responses:
         "200":
           description: The kinds
@@ -5352,7 +5390,7 @@ paths:
         - Other
       operationId: studioMakeMagicViews
       summary: "Make views: one run of an image model per named view of an asset, in the board's session"
-      description: "Each view (\"Front\", \"Side\") is a run of `model` (an image model GET /v1/studio/magic/kinds lists; absent: the first) with the asset's name, note and the view in words, its first sheet take as the reference when it has one; each take joins the asset's `sheet` named in `views` as a studio revision (undo skips it). 202 with the board and the runs. 409 when `revision` is not the current one, or for a view of the asset still queued or running (`Front is already being made`); 422 for an asset not on the board (`unknown asset a1`), a sheet that would pass 50, a model on no host, or the run's own refusal (`Front: …`)."
+      description: "Each view (\"Front\", \"Side\") is a run of `model` (an image model GET /v1/studio/magic/kinds lists; absent: the first) with the asset's name, note and the view in words, its first sheet take as the reference when it has one; each take joins the asset's `sheet` named in `views` as a studio revision (undo skips it). sheet picture when it has one. 202 with the board and the runs. 409 when `revision` is not the current one, or for a view of the asset still queued or running (`Front is already being made`); 422 for an asset not on the board (`unknown asset a1`), a sheet that would pass 50, a model on no host, or the run's own refusal (`Front: …`)."
       parameters:
         - $ref: "#/components/parameters/MagicBoardId"
         - name: asset_id
@@ -5382,6 +5420,127 @@ paths:
           $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/magic/boards/{board_id}/assets/{asset_id}/sheet-draft:
+    get:
+      tags:
+        - Other
+      operationId: studioDraftMagicSheet
+      summary: An asset's sheet drafted from its note and the scenes it is in; nothing is stored
+      description: "The layout from the note (a character: a horse `wide`, a fairy `flying`, a snake `serpent`, a mouse `tiny`, else `tall`; a prop `prop`, a place `place`), then a box per pose, state or angle its scenes ask for (running, open, in a hand, night), each with its `scene` (\"Scene 2\"), in the last row; no scenes: the layout's default. The asset dialog shows it before Make sheet; Apply is the `asset` op's `spec`. 404 for an asset not on the board (`unknown asset a9`); 422 for a freeform asset."
+      parameters:
+        - $ref: "#/components/parameters/MagicBoardId"
+        - name: asset_id
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/MagicId"
+          description: A character, prop or place of the board
+      responses:
+        "200":
+          description: The drafted spec
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MagicSheetSpec"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/magic/sheet-layouts:
+    get:
+      tags:
+        - Other
+      operationId: studioListMagicSheetLayouts
+      summary: The caller's saved sheet layouts, by kind, then name
+      responses:
+        "200":
+          description: The layouts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MagicSheetLayoutList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+    post:
+      tags:
+        - Other
+      operationId: studioCreateMagicSheetLayout
+      summary: "Save as layout: a spec kept under a name for the next assets of its kind"
+      description: "The kind is the spec's layout's (tall, wide, flying, serpent, tiny: character). The spec is snapped and checked as the `asset` op's (422 `spec: …`); `found`, `layout_off` and each box's `scene` are dropped. 409 `Name taken` for a name the caller has for that kind (any case)."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MagicSheetLayoutCreate"
+      responses:
+        "201":
+          description: Saved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MagicSheetLayout"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/magic/sheet-layouts/{layout_id}:
+    patch:
+      tags:
+        - Other
+      operationId: studioPatchMagicSheetLayout
+      summary: Rename a saved layout (409 `Name taken`)
+      parameters:
+        - $ref: "#/components/parameters/MagicSheetLayoutId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MagicSheetLayoutPatch"
+      responses:
+        "200":
+          description: The layout
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MagicSheetLayout"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+    delete:
+      tags:
+        - Other
+      operationId: studioDeleteMagicSheetLayout
+      summary: Delete a saved layout (assets already using its boxes keep them)
+      parameters:
+        - $ref: "#/components/parameters/MagicSheetLayoutId"
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
         "503":
           $ref: "#/components/responses/Unavailable"
   /v1/studio/magic/boards/{board_id}/assets/{asset_id}/voice/design:
@@ -6300,6 +6459,13 @@ components:
       schema:
         type: string
       description: A board snapshot's UUID (malformed = 404)
+    MagicSheetLayoutId:
+      name: layout_id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: A saved sheet layout's UUID (malformed = 404)
     MagicSendId:
       name: send_id
       in: path
@@ -6613,6 +6779,34 @@ components:
         take_id:
           type: string
           format: uuid
+        crop:
+          $ref: "#/components/schemas/ImageCrop"
+    ImageCrop:
+      type: object
+      description: "Else 422 `<path>: crop must lie inside the image`); the runner cuts it after decoding"
+      required:
+        - x
+        - y
+        - w
+        - h
+      additionalProperties: false
+      properties:
+        x:
+          type: number
+          minimum: 0
+          maximum: 1
+        y:
+          type: number
+          minimum: 0
+          maximum: 1
+        w:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1
+        h:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1
     LoraRef:
       type: object
       description: "A Lora value (a rows item field of ref kind `Lora`): a LoRA the caller can use, by id; never a path, key or URL. Studio checks it when it creates the run."
@@ -6742,6 +6936,9 @@ components:
         max_s:
           type: number
           description: "Media only: the longest it reads in seconds (the take, or out - in with trim)"
+        max_s_audio:
+          type: number
+          description: "Media with max_s only: the longest an audio take reads in seconds (at least max_s); a video take, its sound included, keeps max_s (Listen: 600 audio, 120 video)"
         max_frames:
           type: integer
           minimum: 1
@@ -6807,6 +7004,16 @@ components:
             minLength: 1
             maxLength: 80
           description: "Enum or int with `values`: value (as text) → its line under the value in the param's menu (MiniMax H3's LoRA: `none` → `the model as it is`); absent = none"
+        sets:
+          type: object
+          maxProperties: 32
+          additionalProperties:
+            type: object
+            minProperties: 1
+            maxProperties: 8
+            additionalProperties:
+              $ref: "#/components/schemas/ParamValue"
+          description: "Enum only: value → {another param of the same node: value} that picking it sets too (MiniMax H3's LoRA: `turbo` → {steps: 8}, `turbo4` → {steps: 4}); the user may change them after. A run whose inputs (or a Magic block's Advanced) name the param but not them gets them; absent = none"
         fps:
           type: string
           description: "Frames only: the name of the same node's int or float param holding frames per second"
@@ -6898,6 +7105,52 @@ components:
           description: "Rows only: the prompt's name for item n, with `{n}` from 1"
           examples:
             - <image{n}>
+        wording:
+          type: object
+          additionalProperties: false
+          description: "(alpha.10), rows with a mention only (a mention is required with it): the model's own prompt wording around its tags. Each a template; absent keys add no line"
+          properties:
+            style:
+              type: string
+              enum:
+                - image
+                - subject
+            role:
+              type: string
+              minLength: 1
+              maxLength: 400
+            role_view:
+              type: string
+              minLength: 1
+              maxLength: 400
+            role_cell:
+              type: string
+              minLength: 1
+              maxLength: 400
+            once:
+              type: string
+              minLength: 1
+              maxLength: 400
+            place:
+              type: string
+              minLength: 1
+              maxLength: 400
+            material:
+              type: string
+              minLength: 1
+              maxLength: 400
+            single:
+              type: string
+              minLength: 1
+              maxLength: 400
+            look:
+              type: string
+              minLength: 1
+              maxLength: 400
+            panel:
+              type: string
+              minLength: 1
+              maxLength: 400
     NodeSchema:
       type: object
       required:
@@ -10401,7 +10654,7 @@ components:
         stack_id:
           type: string
           format: uuid
-          description: "The stack it belongs to, set when it is stored: its first parent's when it is a version of that parent (an edit, an upscale, a revoice, a view; never a reference, an export or a baked clip) of its kind, else that of its run's first take of its kind (seeds), else its own id"
+          description: "The stack it belongs to, set when it is stored: its first parent's when it is a version of that parent (an edit, an upscale, a revoice, a view; never a reference, an export or a baked clip) of its kind, else for a Magic board's run (not Make views) that of the earliest live take of its kind of the same board, block and panel (stack by block), else that of its run's first take of its kind (seeds), else its own id"
         stack:
           $ref: "#/components/schemas/TakeStack"
           description: "Only on the items of GET /v1/studio/takes with `stack=true` (absent otherwise): the stack this cover stands for"
@@ -10833,6 +11086,12 @@ components:
             - string
             - "null"
           description: The host that ran it (the run's host at the attempt that stored it)
+        sent:
+          type: array
+          maxItems: 64
+          items:
+            $ref: "#/components/schemas/MadeWithSent"
+          description: Absent or empty = none
         render_s:
           type: number
           minimum: 0
@@ -10864,6 +11123,42 @@ components:
                   examples:
                     - int8
             - type: "null"
+    MadeWithSent:
+      type: object
+      required:
+        - path
+        - take_id
+        - tag
+      additionalProperties: false
+      properties:
+        path:
+          type: string
+          examples:
+            - encode.refs[2].image
+            - first.image
+          description: "Where it went: `<node>.<param>` or `<node>.<param>[<row from 1>].<field>`"
+        take_id:
+          type: string
+          format: uuid
+        tag:
+          type: string
+          minLength: 1
+          examples:
+            - <Picture 2>
+            - <image3>
+            - First
+            - Last
+            - At 1.5 s
+          description: "How the prompt names it: a rows param's `mention` for its row (`<Picture 2>`); a first or last frame `First` / `Last`; a timed row `At 1.5 s`; else the param's label (or name)"
+        crop:
+          $ref: "#/components/schemas/ImageCrop"
+          description: The part it read (a sheet's cell)
+        cell:
+          type: string
+          minLength: 1
+          examples:
+            - Mara · back view
+          description: "A Magic sheet cell only: `<asset> · <view>` as the run named it"
     MadeWithPipeline:
       type: object
       required:
@@ -16103,6 +16398,14 @@ components:
                 model:
                   type: string
                   description: The model it answers with (`deepseek-chat`)
+                thinking:
+                  type: string
+                  maxLength: 24
+                  description: The model's thinking level as `thinks` resolves it (`high`; `on` when it always thinks); absent when it does not think
+                window:
+                  type: integer
+                  minimum: 1
+                  description: "The model's chat window in tokens (AssistantSettings.window_tokens for this provider and model; until set the model's own: Claude 1000000, a server's reported one): the chip's Context"
             - type: "null"
         web_search:
           type:
@@ -16158,6 +16461,22 @@ components:
         auto:
           type: boolean
           description: "The chat's Auto switch (starts off): safe steps run without asking"
+        usage:
+          type: object
+          required:
+            - prompt_tokens
+            - hit_tokens
+          additionalProperties: false
+          description: "The chat's last model call: its prompt tokens and the cache hits its reply reported (null: none reported); absent before its first call"
+          properties:
+            prompt_tokens:
+              type: integer
+              minimum: 0
+            hit_tokens:
+              type:
+                - integer
+                - "null"
+              minimum: 0
         title:
           type: string
           maxLength: 120
@@ -16658,8 +16977,6 @@ components:
           type: integer
           minimum: 8000
           maximum: 1000000
-          default: 60000
-          description: "The chat window of `provider` and `model` (each model keeps its own; 60000 until set): past 70% of it the oldest half of a chat folds into a running summary"
     AssistantCacheStats:
       type: object
       required:
@@ -20097,6 +20414,7 @@ components:
         - frame
         - mux
         - bake
+        - audio
       description: "Mux: Save with the video (POST /v1/studio/takes/{take_id}/mux)"
     MediaJobStatus:
       type: string
@@ -20166,6 +20484,12 @@ components:
             - "null"
           format: uuid
           description: "Bake only (absent otherwise): the Magic send it bakes for"
+        format:
+          type: string
+          enum:
+            - mp3
+            - wav
+          description: "Audio only (absent otherwise): the file it makes of `source_take_id`"
         upscale:
           type: object
           required:
@@ -20297,6 +20621,46 @@ components:
         - job
       additionalProperties: false
       properties:
+        job:
+          $ref: "#/components/schemas/MediaJob"
+    TakeFileRequest:
+      type: object
+      description: The format to download an audio take as
+      required:
+        - format
+      additionalProperties: false
+      properties:
+        format:
+          type: string
+          enum:
+            - mp3
+            - wav
+    TakeFile:
+      type: object
+      description: "Exactly one of `url` (200: the file) or `job` (202: the conversion, kind audio; ask again for the url once it succeeded)"
+      required:
+        - format
+        - name
+      additionalProperties: false
+      oneOf:
+        - required:
+            - url
+        - required:
+            - job
+      properties:
+        format:
+          type: string
+          enum:
+            - mp3
+            - wav
+        name:
+          type: string
+          minLength: 5
+          maxLength: 260
+          description: "The file name to save as: `<title>.mp3` or `<title>.wav`"
+        url:
+          type: string
+          description: The signed link of the file (relative to the API)
         job:
           $ref: "#/components/schemas/MediaJob"
     TakeFrame:
@@ -20623,6 +20987,8 @@ components:
         - voice
         - music
         - sound
+        - scene
+      description: "Scene: a Script lane's scene, never run"
     MagicRole:
       type: string
       enum:
@@ -20632,6 +20998,7 @@ components:
         - music
         - sound
         - free
+        - script
       description: What a lane is for; it only picks the kind Add offers first (any kind goes on any lane)
     MagicTransitionKind:
       type: string
@@ -20768,12 +21135,17 @@ components:
                 - last
                 - take
                 - turn
+                - panel
               description: "`turn`: the take of line `turn` of a dialogue block"
             turn:
               type: integer
               minimum: 0
               maximum: 99
               description: "With part turn only: the dialogue line, 0-based (the first line is 0, as MagicBlockRun.turn and MagicStatus.turns)"
+            panel:
+              type: string
+              pattern: ^p[0-9]{1,3}$
+              description: "With part panel only: the panel's id (MagicPanel.id)"
     MagicRequest:
       type: object
       required:
@@ -20812,14 +21184,6 @@ components:
         voice:
           $ref: "#/components/schemas/MagicId"
           description: "A voice block's voice: an asset id"
-        style:
-          type: string
-          enum:
-            - film
-            - sketch
-            - rough
-            - full
-          description: A storyboard frame's style
         from:
           $ref: "#/components/schemas/MagicId"
           description: A sound made from this shot's video
@@ -20874,31 +21238,6 @@ components:
         advanced:
           type: object
           description: The model's own params, `<node>.<param>` → value as a run's inputs (the shared fields win)
-        framing:
-          type: object
-          additionalProperties: false
-          description: A storyboard frame's shot size and angle (words of its prompt) and the move of the shot made from it
-          properties:
-            size:
-              type: string
-              enum:
-                - wide
-                - medium
-                - close
-                - over_shoulder
-            angle:
-              type: string
-              enum:
-                - eye
-                - low
-                - high
-            move:
-              type: string
-              enum:
-                - still
-                - push_in
-                - pan
-                - follow
         shot_model:
           type: string
           maxLength: 80
@@ -20910,6 +21249,76 @@ components:
         loop:
           type: boolean
           description: "A sound block: its take repeats to fill the block when played and sent (one clip after another); not one of its inputs"
+        look_book:
+          oneOf:
+            - type: boolean
+            - $ref: "#/components/schemas/MagicLookBook"
+          description: "A frame, image or video block: false leaves the Look out of its runs (the dialog's Look switch: Off); a Look: its own (Own), in place of the board's for its runs, same limits; absent: the board's, or the own Look of the scene over its start. A scene takes only a Look: it reaches the frames and shots under it that have none of their own"
+        panels:
+          type: array
+          minItems: 1
+          maxItems: 9
+          items:
+            $ref: "#/components/schemas/MagicPanel"
+          description: "A frame only (another kind: 422 `blocks[<i>]: request.panels are a frame's`): its beats in order, filling it. Studio fills them after every edit: a frame with none gets one per about 1.5 s (1 to 6, even, the remainder on the last), a panel with no id the first unused p<n>, lengths that don't add up to the frame (a block resize, a trim) are scaled, each at least a frame, the remainder on the last"
+        look:
+          type: string
+          enum:
+            - film
+            - sketch
+          description: "A frame only: the panel set the lane and the dialog show and Draw makes; absent: film."
+        heading:
+          type: string
+          maxLength: 120
+          description: "A scene only: its heading"
+        text:
+          type: string
+          maxLength: 8000
+          description: "A scene only: its screenplay lines, action as plain lines, dialogue as `MARA: Not again.`"
+        panels_look:
+          type: string
+          enum:
+            - film
+            - sketch
+          description: "A video block made from a frame only: the panel set its run sends; absent: film. Sketch needs MiniMax H3 References (another model: the run's reason `Sketch panels need References: pick Film or MiniMax H3 References`)"
+    MagicPanel:
+      type: object
+      required:
+        - length
+      additionalProperties: false
+      description: "One beat of a frame: its length, what we see, what is said and the camera (empty: the same shot goes on; filled: a cut, a new [Shot N]); its take per look"
+      properties:
+        id:
+          type: string
+          pattern: ^p[0-9]{1,3}$
+          description: "Unique in its frame; absent in an edit: studio makes the first unused p<n>; kept across edits, so a moved panel keeps its takes and runs"
+        length:
+          type: integer
+          minimum: 1
+          description: Board frames; the panels fill the frame
+        action:
+          type: string
+          maxLength: 500
+          description: What we see, one beat
+        line:
+          type: string
+          maxLength: 500
+          description: "What is said, the speaker first: `Mara: Every night, the same bus.`"
+        camera:
+          type: string
+          maxLength: 120
+          description: "Size, angle, move in words: `Close, low, push in`; empty: the same shot goes on"
+        takes:
+          type: object
+          additionalProperties: false
+          description: "The take it shows per look: a run of the panel sets its look's when it lands (the newest); a block op may pick another"
+          properties:
+            film:
+              type: string
+              format: uuid
+            sketch:
+              type: string
+              format: uuid
     MagicEffect:
       type: object
       required:
@@ -21086,7 +21495,7 @@ components:
         - name
         - sheet
       additionalProperties: false
-      description: The board's own character, prop or place (Import copies a take or an Element in; never a link)
+      description: The board's own character, prop, place or freeform asset (Import copies a take or an Element in; never a link)
       properties:
         id:
           $ref: "#/components/schemas/MagicId"
@@ -21096,6 +21505,8 @@ components:
             - character
             - prop
             - place
+            - freeform
+          description: "Also freeform: no sheet, its own pictures"
         handle:
           type: string
           minLength: 1
@@ -21129,7 +21540,195 @@ components:
             type: string
             minLength: 1
             maxLength: 40
-          description: Names of sheet takes by take id ("Front", "Side"); only takes on its sheet
+          description: Names of sheet takes by take id ("Front", "Side"); only takes on its sheet.
+        spec:
+          $ref: "#/components/schemas/MagicSheetSpec"
+          description: "The boxes of its next sheet (the `asset` op sets it, never `found` or `layout_off`); absent: its kind's default"
+        specs:
+          type: object
+          maxProperties: 50
+          additionalProperties:
+            $ref: "#/components/schemas/MagicSheetSpec"
+          description: "Studio's: each sheet take's spec as drawn, with `found` or `layout_off`, by take id (only takes on its sheet); a sheet take without one reads as its kind's default spec"
+    MagicSheetBox:
+      type: object
+      required:
+        - name
+        - tags
+        - pose
+        - x
+        - y
+        - w
+        - h
+      additionalProperties: false
+      description: "One box of a sheet: a pose or view of the asset, its place and size as fractions of the picture"
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
+          description: Unique in its spec, any case ("Running, side"); a cut panel's input is named "<asset> · <name>"
+        tags:
+          type: array
+          maxItems: 8
+          uniqueItems: true
+          items:
+            type: string
+            pattern: ^[a-z][a-z0-9 -]{0,23}$
+          description: "What picks it from a panel's words: front, side, back, top, close-up, reverse, wide, or any word (running, open); `main` the default pick and `face` the face kept with a character's pick (one box each at most; absent: the first box)"
+        pose:
+          type: string
+          maxLength: 300
+          description: 'Its words in the prompt ("mid-stride, side on, arms pumping"); empty: its name'
+        scene:
+          type: string
+          minLength: 1
+          maxLength: 40
+          description: The scene it was drafted for ("Scene 2")
+        x:
+          type: number
+          minimum: 0
+          maximum: 1
+        y:
+          type: number
+          minimum: 0
+          maximum: 1
+        w:
+          type: number
+          minimum: 0.23
+          maximum: 1
+          description: "Of its row: a quarter, a third, a half, two thirds, three quarters or the whole (studio snaps a value within 0.02 of one and stores the exact fraction: 0.3333333333333333; anything else is 422)"
+        h:
+          type: number
+          minimum: 0.23
+          maximum: 1
+          description: Its row's height, the same steps
+    MagicSheetRect:
+      type: object
+      required:
+        - x
+        - y
+        - w
+        - h
+      additionalProperties: false
+      description: A box as found on a drawn sheet, fractions of the picture
+      properties:
+        x:
+          type: number
+          minimum: 0
+          maximum: 1
+        y:
+          type: number
+          minimum: 0
+          maximum: 1
+        w:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1
+        h:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1
+    MagicSheetSpec:
+      type: object
+      required:
+        - layout
+        - boxes
+      additionalProperties: false
+      description: "A sheet's spec: boxes in rows, top to bottom, each left to right; a row's boxes are one height and fill the width, the rows fill the height (studio snaps and orders them, x and y from the rows; 422 otherwise)"
+      properties:
+        layout:
+          type: string
+          enum:
+            - tall
+            - wide
+            - flying
+            - serpent
+            - tiny
+            - prop
+            - place
+          description: "The layout it started from: a character tall, wide, flying, serpent or tiny; a prop prop; a place place"
+        boxes:
+          type: array
+          minItems: 1
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/MagicSheetBox"
+        found:
+          type: array
+          minItems: 1
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/MagicSheetRect"
+          description: "Studio's, on a drawn sheet: each box where it was really drawn (by box, in order); a frame's cut is this box"
+        layout_off:
+          type: boolean
+          description: "Studio's, on a drawn sheet: true when the panels found did not match the boxes (count or sizes); its panels send the whole picture, the app offers Redraw"
+    MagicSheetLayout:
+      type: object
+      required:
+        - id
+        - name
+        - kind
+        - spec
+        - made_at
+      additionalProperties: false
+      description: A saved sheet layout
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
+          description: Unique per kind for its owner, any case
+        kind:
+          type: string
+          enum:
+            - character
+            - prop
+            - place
+          description: Its spec's layout's kind
+        spec:
+          $ref: "#/components/schemas/MagicSheetSpec"
+          description: Snapped and checked; no `found`, `layout_off` or box `scene`
+        made_at:
+          type: string
+          format: date-time
+    MagicSheetLayoutList:
+      type: object
+      required:
+        - layouts
+      additionalProperties: false
+      properties:
+        layouts:
+          type: array
+          items:
+            $ref: "#/components/schemas/MagicSheetLayout"
+    MagicSheetLayoutCreate:
+      type: object
+      required:
+        - name
+        - spec
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
+        spec:
+          $ref: "#/components/schemas/MagicSheetSpec"
+    MagicSheetLayoutPatch:
+      type: object
+      required:
+        - name
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
     MagicAssetNew:
       type: object
       required:
@@ -21147,6 +21746,7 @@ components:
             - character
             - prop
             - place
+            - freeform
         handle:
           type: string
           pattern: ^[a-z](?:[a-z0-9_-]{0,38}[a-z0-9])?$
@@ -21226,6 +21826,54 @@ components:
         ducking:
           $ref: "#/components/schemas/Ducking"
           description: "The board's Duck music (absent: on, -12; a new board stores it on); Play applies it, Send puts it on the sequence"
+        look_book:
+          $ref: "#/components/schemas/MagicLookBook"
+          description: "The board's Look (absent: none; the look_book op sets or clears it)"
+    MagicColour:
+      type: object
+      required:
+        - hex
+        - name
+      additionalProperties: false
+      properties:
+        hex:
+          type: string
+          pattern: ^#[0-9a-f]{6}$
+        name:
+          type: string
+          minLength: 1
+          maxLength: 24
+          description: What prompts say ("rust", "deep navy")
+    MagicLookBook:
+      type: object
+      required:
+        - words
+        - palette
+        - pictures
+      additionalProperties: false
+      description: "The board's Look: style words, 5 colours and mood pictures, put on every picture and shot run by the table there"
+      properties:
+        words:
+          type: string
+          maxLength: 400
+          description: Medium, era, lens, light, grain; no people, no story
+        palette:
+          type: array
+          maxItems: 5
+          items:
+            $ref: "#/components/schemas/MagicColour"
+        pictures:
+          type: array
+          maxItems: 6
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+          description: "Mood pictures: your image takes"
+        key:
+          type: string
+          format: uuid
+          description: "One of pictures: the only one sent to a model; absent: the first"
     MagicBoard:
       type: object
       required:
@@ -21762,6 +22410,7 @@ components:
                     - character
                     - prop
                     - place
+                    - freeform
                 name:
                   type: string
                   maxLength: 80
@@ -21786,6 +22435,11 @@ components:
                     type: string
                     minLength: 1
                     maxLength: 40
+                spec:
+                  oneOf:
+                    - $ref: "#/components/schemas/MagicSheetSpec"
+                    - type: "null"
+                  description: The boxes of its next sheet, snapped and checked (`found` and `layout_off` dropped; a layout of another kind or boxes that don't tile is the edit's 422); null takes it off
         - type: object
           required:
             - op
@@ -21842,6 +22496,19 @@ components:
                 - $ref: "#/components/schemas/MagicDraft"
                 - type: "null"
               description: The board's Draft, then upscale; null turns it off
+        - type: object
+          required:
+            - op
+            - set
+          additionalProperties: false
+          description: "The board's Look book, whole (null clears it); refused: `A look book keeps at most 6 pictures.`, `Pick the key from its pictures.`, `A colour is #rrggbb.`"
+          properties:
+            op:
+              const: look_book
+            set:
+              oneOf:
+                - $ref: "#/components/schemas/MagicLookBook"
+                - type: "null"
     MagicIds:
       type: array
       minItems: 1
@@ -22348,6 +23015,30 @@ components:
         steps:
           const: 2
           description: With `step`
+        panels:
+          type: array
+          description: "A frame only: each panel's own status in the frame's look, in its panels' order (the frame's is running when one is, failed when one failed with no take, draft when none has a take, out of date when one is out of date or has no take, else done); a panel is out of date when the run that made its take ran on other inputs (its words, the frame's words and picks, the look, the Look book's parts; not its length)"
+          items:
+            type: object
+            required:
+              - id
+              - status
+            additionalProperties: false
+            properties:
+              id:
+                type: string
+              status:
+                $ref: "#/components/schemas/MagicStatusName"
+              progress:
+                type: integer
+                minimum: 0
+                maximum: 100
+              error:
+                type: string
+              take:
+                type: string
+                format: uuid
+                description: The take it shows in the look
         turns:
           type: array
           description: "A dialogue only: each turn's own status, in the turns' order (the block's is running when one is, failed when one failed with no take, draft when none has a take, out of date when one is out of date or has no take, else done)"
@@ -22508,9 +23199,10 @@ components:
           enum:
             - film
             - sketch
-            - rough
-            - full
-          description: A board frame's style when it ran
+          description: A frame's panel run's look (film or sketch)
+        panel:
+          type: string
+          description: A frame's run of this panel (MagicPanel.id); a run follows its panel by id (moved, it keeps it)
         variant:
           type: string
           description: "The model variant it ran on, its title as the registry names it (`Turbo`; the id when no runner publishes the model); absent: its workflow has no model node"
@@ -22673,7 +23365,6 @@ components:
       type: object
       required:
         - revision
-        - views
       additionalProperties: false
       properties:
         revision:
@@ -22682,18 +23373,26 @@ components:
           description: The board's current revision
         views:
           type: array
-          minItems: 1
+          minItems: 0
           maxItems: 6
           uniqueItems: true
           items:
             type: string
             minLength: 1
             maxLength: 40
-          description: The views to make, one run each ("Front", "Side", "Back")
+          description: The views to make, one run each ("Front", "smiling")
+        detail:
+          type: string
+          maxLength: 120
+          description: "A prop's key detail or a place's key area for its sheet (\"the brass clasp\"); absent: the model picks; ignored on a character and on named views"
+        first:
+          type: boolean
+          default: true
+          description: A sheet's take goes first on the asset's sheet (its picture for @ picks and references); false appends it. Named views are always appended
         model:
           type: string
           maxLength: 80
-          description: "An image model's workflow id; absent: the image kind's first real one (Echo, env fake, only when nothing else is on a host); the size is studio's: 1K, a character 3:4, a prop 1:1, a place the board's shape"
+          description: "An image model's workflow id; absent: the image kind's first real one (Echo, env fake, only when nothing else is on a host); the size is studio's: a named view 1K (a character 3:4, a prop 1:1, a place the board's shape)"
         width:
           type: integer
           minimum: 16
@@ -22712,6 +23411,33 @@ components:
           type: boolean
           default: true
           description: False runs every view from its prompt only, without the asset's first sheet picture as the reference; the sheet is unchanged
+        spec:
+          $ref: "#/components/schemas/MagicSheetSpec"
+          description: "The sheet's boxes (snapped and checked; `found` and `layout_off` ignored); absent: `layout`'s, else the asset's `spec`, else its kind's default. The prompt says the grid in words. 422 with `layout` too, on a freeform asset (`A freeform asset has no sheet.`), with no sheet among the views (`spec and layout are for a sheet`) or a spec that breaks the rules (`spec: …`)"
+        layout:
+          type: string
+          enum:
+            - tall
+            - wide
+            - flying
+            - serpent
+            - tiny
+            - prop
+            - place
+          description: The sheet starts from this layout's default boxes; 422 for a layout of another kind (`layout must be one of …`)
+        saved_layout:
+          type: string
+          minLength: 1
+          maxLength: 40
+          description: "A saved layout's id or name (any case) of the asset's kind: its spec, as `spec`. 422 with `spec` or `layout` too (`saved_layout takes no spec or layout`) or none of that name (`no saved layout Wings for a character`)"
+        prompts:
+          type: array
+          maxItems: 6
+          items:
+            type: string
+            minLength: 1
+            maxLength: 4000
+          description: "A freeform asset only (422 on another kind): what each picture shows, by its index in `views` (absent or [] views: one picture named `Main`); a picture past the list takes the asset's note; neither is 422 `Main needs a prompt`. More prompts than pictures is 422 `prompts are at most one per view`. A freeform picture is 2K in the board's shape by default; `width` and `height` still win"
     MagicViewsStarted:
       type: object
       required:
@@ -22745,7 +23471,7 @@ components:
           description: <node>.<param>
         param:
           $ref: "#/components/schemas/ParamSchema"
-          description: Its schema; `default` is the workflow's own value
+          description: Its schema
     MagicModel:
       type: object
       required:
@@ -22894,6 +23620,11 @@ components:
           type: array
           items:
             $ref: "#/components/schemas/MagicKindInfo"
+        sheet_layouts:
+          type: array
+          items:
+            $ref: "#/components/schemas/MagicSheetLayout"
+          description: The caller's saved sheet layouts (Make views' `saved_layout`)
     MagicSettings:
       type: object
       required:
@@ -22908,7 +23639,7 @@ components:
     MagicPick:
       type: object
       additionalProperties: false
-      description: "Which blocks: `blocks` (in this order), or a `lane`'s, or (`stale`) every block that is not done; exactly one."
+      description: "Which blocks: `blocks` (in this order), or a `lane`'s, or (`stale`) every block that is not done, or `panels`; exactly one. a lane's or stale leave scenes out."
       properties:
         blocks:
           type: array
@@ -22922,6 +23653,30 @@ components:
         stale:
           type: boolean
           const: true
+        panels:
+          $ref: "#/components/schemas/MagicPanelPicks"
+        look:
+          type: string
+          enum:
+            - film
+            - sketch
+          description: "The look frames draw in (absent: each frame's own)"
+    MagicPanelPicks:
+      type: array
+      minItems: 1
+      maxItems: 200
+      description: "Frames to draw (Draw: its panels with no current take in the look, else, all current, every one) or one panel of a frame each (Redraw); a block that is not a frame 422 `<name> is not a frame: pick it in blocks`, an unknown panel 422 `<name> has no panel p9`, a panel being drawn 409 `Frame 1's panel 2 is already being drawn`"
+      items:
+        type: object
+        required:
+          - block
+        additionalProperties: false
+        properties:
+          block:
+            $ref: "#/components/schemas/MagicId"
+          panel:
+            type: string
+            pattern: ^p[0-9]{1,3}$
     MagicRunCreate:
       type: object
       required:
@@ -22945,6 +23700,13 @@ components:
         stale:
           type: boolean
           const: true
+        panels:
+          $ref: "#/components/schemas/MagicPanelPicks"
+        look:
+          type: string
+          enum:
+            - film
+            - sketch
     MagicRunStarted:
       type: object
       required:
@@ -23186,6 +23948,76 @@ components:
         rate:
           type: number
           description: "With speed fill and a shown take: take ÷ block seconds, before the 0.25-4 hold"
+        panels:
+          type: array
+          description: "A frame only: its panels in order with their times on the board, words, takes per look and status in the frame's look"
+          items:
+            type: object
+            required:
+              - id
+              - n
+              - length
+              - at_s
+              - end_s
+              - takes
+              - status
+            properties:
+              id:
+                type: string
+              n:
+                type: integer
+                minimum: 1
+              length:
+                type: integer
+                minimum: 1
+              at_s:
+                type: number
+              end_s:
+                type: number
+              action:
+                type: string
+              line:
+                type: string
+              camera:
+                type: string
+              takes:
+                type: object
+                properties:
+                  film:
+                    type: string
+                    format: uuid
+                  sketch:
+                    type: string
+                    format: uuid
+              status:
+                $ref: "#/components/schemas/MagicStatusName"
+        reads:
+          type: object
+          required:
+            - prompt
+            - refs
+          description: "A shot made from a frame, and a picture or shot with no take yet: what its model will read (one not from a frame: its tags as made_with.sent's, `what` its cell's or asset's name): the prompt (its own, else built from the panels) and each picture's tag and what it is (`<Picture 3>` · `Panel 2 · Film`; LTX: `At 1.5 s`; `First`, `Last`; the Look's key last); `why` when it can't run yet"
+          properties:
+            prompt:
+              type: string
+            refs:
+              type: array
+              items:
+                type: object
+                required:
+                  - tag
+                  - what
+                properties:
+                  tag:
+                    type: string
+                  what:
+                    type: string
+                  take_id:
+                    type: string
+                    format: uuid
+                    description: Absent while it has none (a panel not drawn yet)
+            why:
+              type: string
     MagicAgentView:
       type: object
       required:
@@ -23309,6 +24141,7 @@ components:
                   - character
                   - prop
                   - place
+                  - freeform
               handle:
                 type: string
               name:
@@ -23336,6 +24169,9 @@ components:
                 type: array
                 items:
                   $ref: "#/components/schemas/MagicId"
+              spec:
+                $ref: "#/components/schemas/MagicSheetSpec"
+                description: "The boxes of its next sheet (absent: its kind's default)"
         ducking:
           $ref: "#/components/schemas/Ducking"
           description: "The board's Duck music as it plays (absent in the doc: on, -12)"
@@ -23343,6 +24179,9 @@ components:
           type: array
           items:
             type: string
+        look_book:
+          $ref: "#/components/schemas/MagicLookBook"
+          description: The board's Look, when it has one
     SigninRequest:
       type: object
       required:
