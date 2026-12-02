@@ -9,7 +9,7 @@ Magic is a board of lanes in time. Each block on a lane is one generation: a sto
 line, a music cue or a sound. You add blocks where they belong, run them, pick the takes you like, and play the
 board. When it plays right, **Export** makes an MP4, and **Send to Timeline** makes a new sequence to keep cutting.
 
-![A Magic board: the top bar with its size and History, the strip, the tools with Look, the Assets row, then Script, Storyboard, Shots, Voice, Music and Sound lanes, the side panel and the floating player](/screens/magic-board.jpg)
+![A Magic board: the top bar with its size and History, the strip, the tools with Look, the Assets row, then Script, Storyboard, Shots, Music and Sound lanes, the side panel and the floating player](/screens/magic-board.jpg)
 
 ## The page
 
