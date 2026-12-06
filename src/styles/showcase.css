@@ -70,6 +70,7 @@ p { margin: 0; }
 .hero-shot { width: 100%; margin-top: 12px; position: relative; }
 /* the Assistant stage */
 .stage { margin-top: 96px; padding-block: 72px; background: var(--s1); border-block: 1px solid var(--ln); }
+.stage + .stage { margin-top: 0; border-top: 0; }
 .stage-head { display: grid; gap: 16px; max-width: 46rem; }
 .stage-head h2 { font-size: clamp(2.2rem, 5vw, 3.8rem); line-height: 1.02; font-weight: 800; }
 .stage-head p { color: var(--t2); font-size: 1.1rem; }
