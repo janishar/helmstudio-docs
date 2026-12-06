@@ -64,7 +64,7 @@ import Win from '../components/Win.astro';
       <li><b>Add a block</b><span>Click a lane at a time. Pick a shot, still, line, dialogue, music cue, sound or storyboard frame: 5 s, 10 s or Custom.</span></li>
       <li><b>Fill the request</b><span>The same fields for every model of a kind. A field the model can't use is greyed, with the reason.</span></li>
       <li><b>Run and pin</b><span>Run a block, a lane or the board, with the GPU time shown first. Pin the take to use.</span></li>
-      <li><b>Export or send</b><span>Export makes an MP4. Send to Timeline makes a new sequence; the board stays unchanged.</span></li>
+      <li><b>Export or send</b><span>Export opens the Export dialog with presets. Send to Timeline makes the board's sequence once, then opens it.</span></li>
     </ol>
     <div class="duo">
       <Win src="magic-add" caption="Add · kind, length, Insert or Overwrite, and Make from a frame" alt="Add at a point on a Magic board: the kinds, Length, Place and Make from The beam, then the request with Generate" />
@@ -139,8 +139,8 @@ import Win from '../components/Win.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">Export and send</p>
-        <h3>Export an MP4, or send to the Timeline.</h3>
-        <p>Export sends the board, bakes its joins and renders the MP4. Send to Timeline makes a new sequence: shots on the picture track; lines, music and sound on audio tracks, linked to their shots.</p>
+        <h3>Export with presets, or send to the Timeline.</h3>
+        <p>Export opens the Export dialog on the board's sequence: presets for YouTube 1080p and 4K, Reel 9:16 and ProRes master; H.264, H.265 or ProRes, in .mp4 or .mov. Send to Timeline makes the board's sequence once, then opens it: shots on the picture track; lines, music and sound on audio tracks, linked to their shots.</p>
         <ul>
           <li>Scenes, storyboard and assets stay on the board</li>
           <li>Sends lists each send: open it, or restore the board to that revision</li>
