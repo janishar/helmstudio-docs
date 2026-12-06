@@ -9,6 +9,8 @@ A code shot is a video drawn by code, not by a video model. A writer model (the 
 small web page that draws each frame, then your Mac renders it frame by frame into a video take. Text is crisp, a map
 is a map, and the same page always draws the same film.
 
+Rendering runs on a Mac for now: Windows and Linux hosts can't render code shots yet. 3D styles need a GPU host.
+
 ![Create with Code: the Cutline style card and quick thumbs, its options and Text, the Logo and Music inputs, the prompt, and Generate with its render time and tokens](/screens/code-shots-create.jpg)
 
 ## When to use one
