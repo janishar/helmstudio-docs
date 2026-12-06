@@ -139,7 +139,7 @@ import Win from '../components/Win.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">Export and send</p>
-        <h3>Export with presets, or send to the Timeline.</h3>
+        <h3>Send to the Timeline, or export.</h3>
         <p>Export opens the Export dialog on the board's sequence: presets for YouTube 1080p and 4K, Reel 9:16 and ProRes master; H.264, H.265 or ProRes, in .mp4 or .mov. Send to Timeline makes the board's sequence once, then opens it: shots on the picture track; lines, music and sound on audio tracks, linked to their shots.</p>
         <ul>
           <li>Scenes, storyboard and assets stay on the board</li>
@@ -149,7 +149,22 @@ import Win from '../components/Win.astro';
       </div>
       <Win src="magic-send" alt="Send to Timeline: the new sequence's name, what goes on which track, the joins, shots with no take, and the Sends list" />
     </article>
-  </section>
+     <article class="room flip">
+      <div class="copy">
+        <p class="eyebrow">Export</p>
+        <h3>One Export dialog with presets.</h3>
+        <p>The same dialog on the Timeline and on Magic: Match sequence, YouTube 1080p, YouTube 4K, Reel 9:16 or ProRes master, then change any setting.</p>
+        <ul>
+          <li>H.264, H.265 or ProRes 422 HQ, in .mp4 or .mov</li>
+          <li>Size, frame rate, quality, audio, range and host</li>
+          <li>Stream copy when the clips allow; up to 2 hours</li>
+        </ul>
+        <a href="/studio/timeline/#export">Export settings →</a>
+      </div>
+      <Win src="timeline-export" alt="The Export dialog: the file name, five presets with YouTube 1080p picked, seven chips, and the plan" />
+    </article>
+
+ </section>
 
   <section class="band" aria-labelledby="kinds-h">
     <div class="copy" style="max-width:46rem">
