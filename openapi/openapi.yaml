@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: helmstudio API
-  version: 1.131.0
+  version: 1.143.0
   description: The HTTP API of helmstudio, served through its gateway. See the API overview for authentication, errors and live updates.
 servers:
   - url: http://localhost:8300
@@ -1148,6 +1148,118 @@ paths:
           $ref: "#/components/responses/Conflict"
         "503":
           $ref: "#/components/responses/Unavailable"
+  /v1/studio/runs/{run_id}/code:
+    post:
+      tags:
+        - Runs and events
+      operationId: studioCodeGo
+      summary: Render or Fix a code shot waiting at its stills, Retry a failed render, Fix a failed shot
+      description: "Only while `Run.code.step` is `wait`: `render` packs the bundle and renders it; `fix` runs one more round with `note`, then waits again (after 3 rounds: 409 `Render only`). 409 `Not waiting` otherwise; 404 for another user's run or a run that is not a code shot. `retry`: only a code shot that failed at step `render` (else 409 `Not a failed render`): queued again as its next attempt, the chunks already stored kept. `fix` on a code shot that failed while it was written and kept its page (`Run.code.kept`: `Token budget spent`, from phase 5 a `Page error: …` too) makes a new shot from that page with `note` as its change."
+      parameters:
+        - $ref: "#/components/parameters/RunId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CodeGo"
+      responses:
+        "202":
+          description: Sent
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Run"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+  /v1/studio/code/shots:
+    post:
+      tags:
+        - Other
+      operationId: studioCodeShot
+      description: "The style must be on (`Style is off: Plugins`); its options, texts and inputs are checked against it; the run is held while it is written (`Run.code`). The workflow is `code-shot` (the fake `echo-code` only where no `code-shot` is published: the test stack). answers the RunPlan (with `code`) and makes nothing. The run's session is `session_id`, else the caller's newest (409 `open Create once first: a code shot needs a session` when none)."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CodeShot"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunPlan"
+        "202":
+          description: The held run
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Run"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/code/styles:
+    get:
+      tags:
+        - Other
+      operationId: studioCodeStyles
+      summary: The code shot styles that are on
+      description: "Every user. The styles of every code-styles pack an admin has on (the built-in pack is on from its first scan): the built-in pack first, then the added ones by name, each pack's styles in its own order; `packs` in that order; `recent` the styles of the caller's own last code takes."
+      responses:
+        "200":
+          description: The styles
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CodeStyleList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+  /v1/studio/code/styles/{pack}/{name}/guide:
+    get:
+      tags:
+        - Other
+      operationId: studioCodeStyleGuide
+      summary: "(alpha.11 row 18): a style's guide (its GUIDE.md), the picker's Open guide"
+      description: Every user for a pack that is on; an admin also for a pack that is off. 404 `No style <pack>/<name>` otherwise (unknown, off for a user, or a pack that can't be read).
+      parameters:
+        - name: pack
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-z][a-z0-9-]{0,22}$
+        - name: name
+          in: path
+          required: true
+          schema:
+            type: string
+            pattern: ^[a-z][a-z0-9-]{0,30}$
+      responses:
+        "200":
+          description: The guide
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CodeStyleGuide"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
   /v1/studio/queue:
     get:
       tags:
@@ -1230,7 +1342,7 @@ paths:
         - Takes and uploads
       operationId: studioListTakes
       summary: The caller's gallery, newest first (or by `order`), filtered and paginated
-      description: "Every take of the caller that is not deleted and (for an upload or an import) completed, newest first (`created_at`, then `id`). Filters combine with AND. `q`: every whitespace-separated word must occur, case-insensitively, in the a leading `@` of the word is ignored there), the workflow title or id (`made_with.workflow_title`, `workflow_id`) or the model id (`made_with.model.id`, which names its family). A `session_id` or `batch_id` that is unknown or another user's just matches nothing. A malformed filter value or cursor is 422. first, each part newest first), `name` (the title, case-insensitively, then newest first). A cursor belongs to its order: one from another order is 422. `stack`; a cursor belongs to its `stack` too. `source=magic`."
+      description: "Every take of the caller that is not deleted and (for an upload or an import) completed, newest first (`created_at`, then `id`). Filters combine with AND. `q`: every whitespace-separated word must occur, case-insensitively, in the a leading `@` of the word is ignored there), the workflow title or id (`made_with.workflow_title`, `workflow_id`) or the model id (`made_with.model.id`, which names its family). A `session_id` or `batch_id` that is unknown or another user's just matches nothing. A malformed filter value or cursor is 422. first, each part newest first), `name` (the title, case-insensitively, then newest first). A cursor belongs to its order: one from another order is 422. `stack`; a cursor belongs to its `stack` too. `source=magic`. whose titles match once their version or take marker is removed, and `name_key` lists one name group's members exactly."
       parameters:
         - name: kind
           in: query
@@ -1313,6 +1425,23 @@ paths:
             type: boolean
             default: false
           description: "True = one item per stack: its cover, with `stack.count` the members that match"
+        - name: group
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - none
+              - name
+            default: none
+          description: "`name` = one item per **name group** — takes of one kind whose titles match once a media file extension and their trailing version, take or copy markers are removed (`_v2`, ` v3`, `_final`, ` - copy`, `copy 2`, `(1)`, `(copy)`, `take 2`; a bare digit run is a name), spaces and case ignored — its cover with `stack.count` and `stack.name`; `none` (default) groups nothing. Sent instead of `stack`"
+        - name: name_key
+          in: query
+          required: false
+          schema:
+            type: string
+            maxLength: 200
+          description: Only the takes whose title stacks on this name — one name stack's members, listed exactly, no near matches (the value is a member's `stack.name`; the rule normalises both sides); sent when a name stack is opened, with its `kind`
         - name: stack_id
           in: query
           required: false
@@ -1679,6 +1808,66 @@ paths:
       responses:
         "202":
           description: The revoice run, queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Run"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/takes/{take_id}/code:
+    get:
+      tags:
+        - Takes and uploads
+      operationId: studioTakeCode
+      summary: A code shot's bundle (Download code)
+      description: The take's manifest and its bundle zip signed for 10 min. 404 for another user's take; 422 `Not a code shot`.
+      parameters:
+        - $ref: "#/components/parameters/TakeId"
+      responses:
+        "200":
+          description: The bundle
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TakeCodeBundle"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+  /v1/studio/takes/{take_id}/code-edit:
+    post:
+      tags:
+        - Takes and uploads
+      operationId: studioTakeCodeEdit
+      summary: Edit a code shot, or re-render it from its own code
+      description: "A new held code shot from the take's bundle, in the take's session; its take joins the take's stack. With `change` the writer edits the page first (the style must be on: `Style is off: Plugins`; the Assistant's model); without it the page is only re-rendered (no writer, 0 tokens; allowed with the style off). Options, texts, size, fps and length are the take's unless given (options checked against the manifest's `options_schema`; with `change`, against the style on now, the take's options it no longer has dropped). nothing. 404 for another user's take; 422 `Not a code shot`. Change… there, at the block's settings."
+      parameters:
+        - $ref: "#/components/parameters/TakeId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CodeEdit"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunPlan"
+        "202":
+          description: The held run
           content:
             application/json:
               schema:
@@ -4176,7 +4365,7 @@ paths:
         - Timelines
       operationId: studioAddTimelineClips
       summary: '"Add to timeline": append takes in order (no revision needed)'
-      description: "Applies the `add` edit to the current revision (so a gallery action never holds a revision) and stores revision + 1. V1 (default): a video take whole (`in` 0, `out` its length), an image take held 3 s. An audio track (`track: A2`…): a video take's sound or an audio take, whole, at the track's end. 422 `take_ids[2]: take <id> not found`, `take_ids[1]: take <id> has no sound` (on an audio track), `take_ids[1]: an image cannot go on an audio track`, `take_ids[1]: an audio take goes on an audio track` (on V1), `unknown track A4`, or a rule (`TimelineError`, e.g. `too_many_clips`)."
+      description: "Applies the `add` edit to the current revision (so a gallery action never holds a revision) and stores revision + 1. V1 (default): a video take whole (`in` 0, `out` its length), an image take held 3 s. An audio track (`track: A2`…): a video take's sound or an audio take, whole, at the track's end. 422 `take_ids[2]: take <id> not found`, `take_ids[1]: take <name> has no sound; put it on V1 or use a take with sound` (on an audio track), `take_ids[1]: take <name> is an image; put it on V1`, `take_ids[1]: take <name> has no picture; put it on an audio track` (on V1), `unknown track A4`, or a rule (`TimelineError`, e.g. `too_many_clips`). names the take — its title in quotes when it has one, else its id — and says what to do."
       parameters:
         - $ref: "#/components/parameters/TimelineId"
       requestBody:
@@ -4585,6 +4774,8 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
         "503":
           $ref: "#/components/responses/Unavailable"
   /v1/studio/timelines/{timeline_id}/export:
@@ -4592,8 +4783,8 @@ paths:
       tags:
         - Timelines
       operationId: studioExportTimeline
-      summary: Export the sequence to an MP4 take (a queued media job)
-      description: "Plans the stated revision (it must be the current one: 409 stale), builds the ffmpeg arguments and sends 409 when the sequence is already running`, or `revision`. 422 `host <h> cannot export` for a named host with no media env. MediaJob.upscale); a clip the upscale refuses is 422 `Shot <n>: <why>` (409 for no runner or no Upscale model)."
+      summary: Export the sequence to a video take
+      description: "Plans the stated revision (it must be the current one: 409 stale), builds the ffmpeg arguments and sends 409 when the sequence is already running`, or `revision`. 422 `host <h> cannot export` for a named host with no media env. MediaJob.upscale); a clip the upscale refuses is 422 `Shot <n>: <why>` (409 for no runner or no Upscale model). the sequence, at least one frame`, `host <h> cannot export HEVC` (or `ProRes`); 409 blocked `no live host can export HEVC` (or `ProRes`)."
       parameters:
         - $ref: "#/components/parameters/TimelineId"
       requestBody:
@@ -5354,6 +5545,49 @@ paths:
           $ref: "#/components/responses/Unprocessable"
         "503":
           $ref: "#/components/responses/Unavailable"
+  /v1/studio/magic/boards/{board_id}/blocks/{block}/code-edit:
+    post:
+      tags:
+        - Other
+      operationId: studioMagicCodeEdit
+      summary: Change… a Code shot's take (one line for the writer); the new take joins the block
+      description: "The writer edits the bundle of `take` (absent: the shown take) as POST …/takes/{take_id}/code-edit does with `change`, at the block's current options, texts, size, fps and length; the run is held in the board's session and indexed to the block, so its take joins the block (its parent the old take). 404 an unknown board or block (another user's); 409 the block is running; 422 `Not a code shot`, `<name> has no take yet`, `<name> is turned off`, `take: not one of <name>'s takes`, and the take route's 422s."
+      parameters:
+        - $ref: "#/components/parameters/MagicBoardId"
+        - name: block
+          in: path
+          required: true
+          schema:
+            $ref: "#/components/schemas/MagicId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MagicCodeEdit"
+      responses:
+        "200":
+          description: OK
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RunPlan"
+        "202":
+          description: Started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MagicRunStarted"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /v1/studio/magic/boards/{board_id}/plan:
     post:
       tags:
@@ -5622,8 +5856,8 @@ paths:
       tags:
         - Other
       operationId: studioSendMagicBoard
-      summary: Send the board to the Timeline as a new sequence (a dry run answers what goes)
-      description: "Always a new sequence, built from the board at `revision`: the first Shots lane on V1, voice, music and sound on audio tracks linked to their shots, cut and dissolve as the Timeline's, fade, wipe and lane fades baked (and effects into their shot's clip), a morph as its own clip. Without bakes: 201 with the send and its sequence; with bakes: 202 with the send `baking` and its media jobs (kind `bake`), the sequence made when the last one succeeds. 409 `You have 100 sequences; delete some first.` (the Timeline's), 409 when `revision` is not the current one, 409 `no live host can export (ffmpeg)` when bakes are needed and no env can run them, 409 `This board is still sending; wait for it.`; 422 `Nothing to send: add a shot with a take first.`"
+      summary: "Send the board to the Timeline as a new sequence (a dry run answers what goes; 1.141: an unchanged board's send again)"
+      description: "A new sequence, built from the board at `revision`: the first Shots lane on V1, voice, music and sound on audio tracks linked to their shots, cut and dissolve as the Timeline's, fade, wipe and lane fades baked (and effects into their shot's clip), a morph as its own clip. with its sequence still there, or baking) is answered again, 200, never a second sequence; `reused: true`, a dry run too (that send, never the 409 below). Without bakes: 201 with the send and its sequence; with bakes: 202 with the send `baking` and its media jobs (kind `bake`), the sequence made when the last one succeeds. 409 `You have 100 sequences; delete some first.` (the Timeline's), 409 when `revision` is not the current one, 409 `no live host can export (ffmpeg)` when bakes are needed and no env can run them, 409 `This board is still sending; wait for it.`; 422 `Nothing to send: add a shot with a take first.`"
       parameters:
         - $ref: "#/components/parameters/MagicBoardId"
       requestBody:
@@ -6879,13 +7113,38 @@ components:
         - $ref: "#/components/schemas/MediaRef"
         - $ref: "#/components/schemas/SpanValue"
         - $ref: "#/components/schemas/VoiceRef"
+        - $ref: "#/components/schemas/OptionsValue"
         - type: array
           maxItems: 100
           items:
             $ref: "#/components/schemas/RowItem"
+    OptionsValue:
+      type: object
+      maxProperties: 12
+      propertyNames:
+        pattern: ^[a-z][a-z0-9_]{0,63}$
+        not:
+          enum:
+            - take_id
+            - key
+            - url
+            - in
+            - out
+            - start
+            - end
+            - voice_id
+            - lora_id
+            - crop
+            - item_id
+      additionalProperties:
+        type:
+          - string
+          - number
+          - boolean
+      description: "An `options` param's value (a name is never one of a take, range, voice or LoRA value's fields): a style's option names to scalars; {} = every option at its default"
     ParamSchema:
       type: object
-      description: "One form field. `int`/`float`/`seed`: `min`/`max` bound the value, `step` is the increment; `string`/`text` (multi-line): `min`/`max` bound the length; `enum`: one of `enum`; `bool`: a switch. `seed`: an int where null or -1 means random: the runner picks one and reports it (`Run.resolved.seed`, `RunOutput.seed`). `when`: a visibility expression over the graph (`model.variant != 'turbo'`), carried through, not evaluated yet. `image`: one take (`ImageRef`), default null; a run needs one. `rows` (the rows editor): an ordered list of `RowItem`, default `[]`; `min`/`max` bound the count, `item` names each item's fields (a ref kind, `Image` or `Lora`, required in every item, or a param schema), `mention` is how the prompt refers to item n from 1 (`<image{n}>`: the rows editor labels item n with it; the prompt is sent as typed). `frames`: a frame count on the family's frame grid, `min + k × step` up to `max` (LTX: 9 + 8k up to 321); `fps` names the same node's frame-rate param; the UI renders it as the Duration slider (one notch per `step`, labelled `<frames> frames · <frames / fps> s`); a value off the grid is 422 (`<node>.<param>: <v> is not on the frame grid <min> + <step>k up to <max>`). The size picker (aspect + megapixels) is drawn for a node whose output is `Canvas` from its `width` and `height` int params: `step` is the grid, `min` / `max` the bounds. an `int` may declare `values` (the only allowed values: a choice, one value a read-only readout) and `values_by`; a float item field may declare `position: seconds` (a keyframe's time on the clip). a run needs one) of the kinds in `accepts`; with `trim` the value may carry `in` / `out` (the UI draws the take's poster or waveform with a trim control and its duration); `grid` (a video's sides must be multiples of it), `max_s` (the longest it reads) and `max_frames` (the most frames of a video it reads) bound it. `span`: a time range `{start, end}` (`SpanValue`, default null; a run needs one) on the workflow's one `media` param that accepts video; the UI draws it as a range control over that take's poster or waveform and duration. slider show \"Auto\" with a switch; the model picks it) and a `text` param `tags` (the lyrics tag chips Create inserts at the caret as `[tag]`). item one video or audio take, `MediaRef`, required in every item; the rows editor draws the take's poster or a sound tile with its trim control); `min_s` (media) is the shortest it reads; `max_total_s` (rows with one media field) the most seconds the items read together; `not_with` (rows) names optional inputs of the node: while one is wired the rows stay empty (mentions add none, \"Use in…\" skips them). a run needs one) of the sources in `accepts`; the UI draws the voice picker. It takes no wire; rows item field (a dialogue's `lines`: each line's speaker, required in every item). dialogue script (`@handle: text` or `@handle (style): text` per line, an empty line a longer pause) that studio expands at create time into the same node's rows param `lines` (items `{voice, text, style, pause_s}`, each voice the element's `voice_id`); the composer draws it as the script editor with each line's speaker."
+      description: "One form field. `int`/`float`/`seed`: `min`/`max` bound the value, `step` is the increment; `string`/`text` (multi-line): `min`/`max` bound the length; `enum`: one of `enum`; `bool`: a switch. `seed`: an int where null or -1 means random: the runner picks one and reports it (`Run.resolved.seed`, `RunOutput.seed`). `when`: a visibility expression over the graph (`model.variant != 'turbo'`), carried through, not evaluated yet. `image`: one take (`ImageRef`), default null; a run needs one. `rows` (the rows editor): an ordered list of `RowItem`, default `[]`; `min`/`max` bound the count, `item` names each item's fields (a ref kind, `Image` or `Lora`, required in every item, or a param schema), `mention` is how the prompt refers to item n from 1 (`<image{n}>`: the rows editor labels item n with it; the prompt is sent as typed). `frames`: a frame count on the family's frame grid, `min + k × step` up to `max` (LTX: 9 + 8k up to 321); `fps` names the same node's frame-rate param; the UI renders it as the Duration slider (one notch per `step`, labelled `<frames> frames · <frames / fps> s`); a value off the grid is 422 (`<node>.<param>: <v> is not on the frame grid <min> + <step>k up to <max>`). The size picker (aspect + megapixels) is drawn for a node whose output is `Canvas` from its `width` and `height` int params: `step` is the grid, `min` / `max` the bounds. an `int` may declare `values` (the only allowed values: a choice, one value a read-only readout) and `values_by`; a float item field may declare `position: seconds` (a keyframe's time on the clip). a run needs one) of the kinds in `accepts`; with `trim` the value may carry `in` / `out` (the UI draws the take's poster or waveform with a trim control and its duration); `grid` (a video's sides must be multiples of it), `max_s` (the longest it reads) and `max_frames` (the most frames of a video it reads) bound it. `span`: a time range `{start, end}` (`SpanValue`, default null; a run needs one) on the workflow's one `media` param that accepts video; the UI draws it as a range control over that take's poster or waveform and duration. slider show \"Auto\" with a switch; the model picks it) and a `text` param `tags` (the lyrics tag chips Create inserts at the caret as `[tag]`). item one video or audio take, `MediaRef`, required in every item; the rows editor draws the take's poster or a sound tile with its trim control); `min_s` (media) is the shortest it reads; `max_total_s` (rows with one media field) the most seconds the items read together; `not_with` (rows) names optional inputs of the node: while one is wired the rows stay empty (mentions add none, \"Use in…\" skips them). a run needs one) of the sources in `accepts`; the UI draws the voice picker. It takes no wire; rows item field (a dialogue's `lines`: each line's speaker, required in every item). dialogue script (`@handle: text` or `@handle (style): text` per line, an empty line a longer pause) that studio expands at create time into the same node's rows param `lines` (items `{voice, text, style, pause_s}`, each voice the element's `voice_id`); the composer draws it as the script editor with each line's speaker. `{}`), checked against the style's options; it takes no wire."
       required:
         - name
         - type
@@ -6909,6 +7168,7 @@ components:
             - media
             - span
             - voice
+            - options
         script:
           type: boolean
           const: true
@@ -9026,6 +9286,25 @@ components:
             timeline_id:
               type: string
               format: uuid
+    MagicCodeEdit:
+      type: object
+      required:
+        - change
+      additionalProperties: false
+      description: POST …/magic/boards/{board_id}/blocks/{block}/code-edit
+      properties:
+        take:
+          type: string
+          format: uuid
+          description: "One of the block's takes; absent: the shown one"
+        change:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: One line for the writer
+        plan:
+          type: boolean
+          description: Answer the RunPlan (with code) and make nothing
     MagicUpscale:
       type: object
       additionalProperties: false
@@ -9643,6 +9922,53 @@ components:
             - string
             - "null"
           description: Why no host is eligible (the text the run would fail with, `no live host for env mlx`); null when one is
+        code:
+          $ref: "#/components/schemas/RunPlanCode"
+    RunPlanCode:
+      type: object
+      required:
+        - write_s
+        - render_s
+        - tokens
+        - budget
+        - workers
+        - peak_gb
+        - fits
+      additionalProperties: false
+      description: A code shot's cost. The Generate key shows `≈ <write_s + sound_s + render_s> · <tokens>`, or `render ≈ <render_s> · <tokens>` once render_s is over 600
+      properties:
+        write_s:
+          type: integer
+          minimum: 0
+          description: "Writing and stills (0: a re-render)"
+        render_s:
+          type: integer
+          minimum: 0
+        tokens:
+          type: integer
+          minimum: 0
+          description: The guess, in and out
+        budget:
+          type: integer
+          minimum: 0
+          description: "The shot's cap: 300k up to 60 s, rising in a straight line to 1M at 20 min"
+        workers:
+          type: integer
+          minimum: 0
+          maximum: 16
+          description: "Render workers on the host it would use (0: none)"
+        peak_gb:
+          type: number
+          minimum: 0
+        fits:
+          type:
+            - string
+            - "null"
+          description: Why it cannot run (`No render runner`, `Over 20 min`, `3D needs a GPU host`); null when it can
+        sound_s:
+          type: integer
+          minimum: 0
+          description: The key's total adds it
     LookId:
       type: string
       pattern: ^([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}|[a-z0-9][a-z0-9_-]{0,63}/[a-z0-9][a-z0-9-]{0,63})$
@@ -9681,6 +10007,39 @@ components:
           type: number
           minimum: 0
           description: Estimated seconds until the run finishes
+        chunk:
+          type: object
+          required:
+            - k
+            - of
+          properties:
+            k:
+              type: integer
+              minimum: 1
+            of:
+              type: integer
+              minimum: 1
+              maximum: 64
+          description: "A chunked render (a code shot): the chunk k of `of` this step belongs to"
+        chunks_done:
+          type: array
+          maxItems: 64
+          items:
+            type: object
+            required:
+              - k
+              - key
+              - sha256
+            properties:
+              k:
+                type: integer
+                minimum: 1
+              key:
+                type: string
+              sha256:
+                type: string
+                pattern: ^[0-9a-f]{64}$
+          description: Every chunk stored so far (a resumed run's kept ones included); a retry renders only the others
     RunOutput:
       type: object
       required:
@@ -9905,6 +10264,142 @@ components:
                 type: number
                 minimum: 0
                 description: "Its resident size: what reloading it costs"
+        code:
+          $ref: "#/components/schemas/RunCode"
+          description: A code shot's run only
+    RunCode:
+      type: object
+      required:
+        - step
+        - round
+        - style
+        - tokens_in
+        - tokens_out
+        - budget
+        - writer
+      additionalProperties: false
+      description: "Where a code shot is. `write`, `preview`, `fix`, `wait` and `sound` are held (status queued, no host, no position: the dispatcher never releases it); `render` is a normal run of env code"
+      properties:
+        step:
+          type: string
+          enum:
+            - write
+            - preview
+            - fix
+            - wait
+            - sound
+            - render
+          description: "Wait: Stills first, waiting for Render or Fix (POST …/runs/{run_id}/code); sound: its music and effects runs work (runs of the same session), then it renders"
+        sound:
+          $ref: "#/components/schemas/CodeSound"
+        round:
+          type: integer
+          minimum: 0
+          maximum: 3
+          description: Fix rounds done; after 3 only Render
+        segment:
+          type: integer
+          minimum: 1
+          maximum: 20
+          description: "Shots over 60 s: the segment being written"
+        segments:
+          type: integer
+          minimum: 1
+          maximum: 20
+        stills:
+          type: array
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/CodeStill"
+          description: The latest round's stills
+        style:
+          $ref: "#/components/schemas/CodeStyleRef"
+        tokens_in:
+          type: integer
+          minimum: 0
+        tokens_out:
+          type: integer
+          minimum: 0
+        budget:
+          type: integer
+          minimum: 0
+          description: The shot's token budget
+        writer:
+          oneOf:
+            - $ref: "#/components/schemas/CodeWriter"
+            - type: "null"
+          description: "Null: a re-render (no writer)"
+        note:
+          type: string
+          maxLength: 300
+          description: What the writer does now
+        chunks:
+          type: object
+          required:
+            - done
+            - of
+          additionalProperties: false
+          properties:
+            done:
+              type: integer
+              minimum: 0
+            of:
+              type: integer
+              minimum: 1
+              maximum: 64
+          description: "Step render: chunks stored / planned"
+        sound_runs:
+          type: array
+          maxItems: 7
+          items:
+            type: string
+            format: uuid
+        kept:
+          type: boolean
+          description: "From phase 5 a page error too): {action: fix, note} makes a new shot from it; absent otherwise"
+    CodeStill:
+      type: object
+      required:
+        - t
+        - url
+      additionalProperties: false
+      properties:
+        t:
+          type: number
+          minimum: 0
+          description: Seconds into the shot
+        url:
+          $ref: "#/components/schemas/SignedUrl"
+    CodeStyleRef:
+      type: object
+      required:
+        - pack
+        - name
+        - version
+      additionalProperties: false
+      properties:
+        pack:
+          type: string
+          pattern: ^[a-z][a-z0-9-]{0,22}$
+        name:
+          type: string
+          pattern: ^[a-z][a-z0-9-]{0,30}$
+        version:
+          type: string
+          maxLength: 40
+    CodeWriter:
+      type: object
+      required:
+        - provider
+        - model
+      additionalProperties: false
+      properties:
+        provider:
+          type: string
+          maxLength: 80
+        model:
+          type: string
+          maxLength: 200
     RunAnswer:
       type: object
       required:
@@ -10691,6 +11186,420 @@ components:
           minLength: 1
           maxLength: 200
           description: "Only in `GET /v1/studio/takes/{take_id}` asked by the Assistant or helm mcp (X-Helm-Client mcp): why a video or audio take has no facts yet, in plain words: being measured (asked on demand, not done within 20 s) or no runner is on to measure them; absent otherwise"
+        code:
+          $ref: "#/components/schemas/TakeCode"
+          description: "A code shot's take only (absent otherwise): Made with's style, writer and tokens; the Code mark"
+    TakeCode:
+      type: object
+      required:
+        - style
+        - dim
+        - writer
+        - tokens
+        - run_id
+      additionalProperties: false
+      properties:
+        style:
+          $ref: "#/components/schemas/CodeStyleRef"
+        title:
+          type: string
+          maxLength: 40
+          description: The style's title when its pack is still there
+        dim:
+          type: string
+          enum:
+            - 2d
+            - 3d
+        writer:
+          oneOf:
+            - $ref: "#/components/schemas/CodeWriter"
+            - type: "null"
+          description: "Null: a re-render"
+        tokens:
+          type: integer
+          minimum: 0
+          description: In and out
+        run_id:
+          type: string
+          format: uuid
+          description: The run that wrote its bundle (Download code, Edit)
+        sound:
+          $ref: "#/components/schemas/CodeSound"
+    CodeSound:
+      type: string
+      enum:
+        - off
+        - music
+        - music_effects
+    TakeCodeBundle:
+      type: object
+      required:
+        - manifest
+        - url
+      additionalProperties: false
+      description: GET /v1/studio/takes/{take_id}/code
+      properties:
+        manifest:
+          type: object
+        url:
+          $ref: "#/components/schemas/SignedUrl"
+          description: The bundle zip, signed for 10 min
+    CodeStyle:
+      type: object
+      required:
+        - pack
+        - name
+        - version
+        - title
+        - dim
+        - for
+        - thumb_url
+        - options
+        - inputs
+        - texts
+      additionalProperties: false
+      description: A style of a code-styles pack that is on
+      properties:
+        pack:
+          type: string
+        name:
+          type: string
+        version:
+          type: string
+        title:
+          type: string
+          maxLength: 40
+        dim:
+          type: string
+          enum:
+            - 2d
+            - 3d
+        for:
+          type: string
+          maxLength: 120
+          description: What it is for, one line
+        thumb_url:
+          $ref: "#/components/schemas/SignedUrl"
+          description: Its thumb (16:9 WebP, 480 px)
+        loop_url:
+          $ref: "#/components/schemas/SignedUrl"
+          description: "Alpha.11 row 18: its 3 s loop: the picker plays it on the ringed tile; absent: the still thumb"
+        options:
+          type: array
+          maxItems: 12
+          items:
+            $ref: "#/components/schemas/ParamSchema"
+          description: Enum, int, float and bool params (type, label, default, min, max, option_help, sets, rules), in order
+        inputs:
+          type: array
+          maxItems: 6
+          items:
+            type: object
+            required:
+              - name
+              - label
+              - accepts
+              - optional
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+              label:
+                type: string
+                maxLength: 40
+              accepts:
+                type: string
+                enum:
+                  - image
+                  - audio
+                  - video
+              optional:
+                type: boolean
+        texts:
+          type: array
+          maxItems: 6
+          items:
+            type: object
+            required:
+              - name
+              - label
+              - max
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+              label:
+                type: string
+                maxLength: 40
+              max:
+                type: integer
+                minimum: 1
+                maximum: 2000
+              rows:
+                type: integer
+                minimum: 1
+                maximum: 200
+                description: "A list of lines (credits): at most this many"
+        stills_first:
+          type: boolean
+          description: "Absent: on for 3d and shots over 20 s"
+        sound:
+          type: array
+          maxItems: 2
+          items:
+            type: string
+            enum:
+              - music
+              - effects
+    CodeStyleList:
+      type: object
+      required:
+        - styles
+        - packs
+        - recent
+      additionalProperties: false
+      properties:
+        styles:
+          type: array
+          maxItems: 64
+          items:
+            $ref: "#/components/schemas/CodeStyle"
+          description: The built-in pack first, then the added ones by name; each pack's styles in its own order
+        packs:
+          type: array
+          maxItems: 16
+          description: "Alpha.11 row 18: the packs of `styles` in the same order (the picker's sections)"
+          items:
+            type: object
+            required:
+              - name
+              - title
+              - version
+              - origin
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9-]{0,22}$
+              title:
+                type: string
+                maxLength: 60
+              version:
+                type: string
+                maxLength: 40
+              origin:
+                type: string
+                enum:
+                  - built_in
+                  - yours
+                description: "Yours: added by an admin (~/.helm/plugins), the picker's \"added\""
+        recent:
+          type: array
+          maxItems: 3
+          uniqueItems: true
+          items:
+            type: string
+            pattern: ^[a-z][a-z0-9-]{0,22}/[a-z][a-z0-9-]{0,30}$
+          description: "Alpha.11 row 18: `<pack>/<name>` of the styles of the caller's own last code takes (Take.code.style, takes not deleted), newest first, only styles in `styles`; empty before a first code take"
+    CodeStyleGuide:
+      type: object
+      required:
+        - pack
+        - name
+        - title
+        - text
+      additionalProperties: false
+      description: "(alpha.11 row 18): GET /v1/studio/code/styles/{pack}/{name}/guide"
+      properties:
+        pack:
+          type: string
+        name:
+          type: string
+        title:
+          type: string
+          maxLength: 40
+        text:
+          type: string
+          maxLength: 65536
+          description: Its GUIDE.md (Markdown)
+    CodeGo:
+      type: object
+      required:
+        - action
+      additionalProperties: false
+      description: POST /v1/studio/runs/{run_id}/code
+      properties:
+        action:
+          type: string
+          enum:
+            - render
+            - fix
+            - retry
+          description: "Retry: a code shot that failed while it rendered goes back in line as its next attempt and draws only the chunks it has not stored"
+        note:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: "Fix: the change, one line (required)"
+      allOf:
+        - if:
+            properties:
+              action:
+                const: fix
+          then:
+            required:
+              - note
+    CodeShot:
+      type: object
+      required:
+        - style
+        - prompt
+      additionalProperties: false
+      description: POST /v1/studio/code/shots
+      properties:
+        style:
+          type: string
+          pattern: ^([a-z][a-z0-9-]{0,22}/)?[a-z][a-z0-9-]{0,30}(@[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)?$
+          description: "A style that is on: `<name>`, `<pack>/<name>` or `<pack>/<name>@<version>` (GET /v1/studio/code/styles); a bare name must name one style"
+        prompt:
+          type: string
+          minLength: 1
+          maxLength: 8000
+          description: What the shot shows
+        options:
+          $ref: "#/components/schemas/OptionsValue"
+        texts:
+          type: object
+          maxProperties: 6
+          propertyNames:
+            pattern: ^[a-z][a-z0-9_]{0,31}$
+          additionalProperties:
+            oneOf:
+              - type: string
+                maxLength: 2000
+              - type: array
+                maxItems: 200
+                items:
+                  type: string
+                  maxLength: 200
+          description: "The style's text fields: a string, or rows (credits) as lines"
+        inputs:
+          type: object
+          maxProperties: 6
+          propertyNames:
+            pattern: ^[a-z][a-z0-9_]{0,31}$
+          additionalProperties:
+            type: string
+            format: uuid
+          description: "The style's inputs: name → one of your takes (image, audio or video, as the input accepts)"
+        width:
+          type: integer
+          minimum: 320
+          maximum: 3840
+          multipleOf: 2
+          description: Default 1920; before, one of six sizes
+        height:
+          type: integer
+          minimum: 320
+          maximum: 3840
+          multipleOf: 2
+          description: Default 1080
+        fps:
+          type: integer
+          enum:
+            - 24
+            - 25
+            - 30
+            - 60
+          description: Default 24
+        length_s:
+          type: number
+          minimum: 2
+          maximum: 1200
+          description: "Absent: the length of the first of the style's video inputs given (Free's Under; held to 2-1200 s; alpha.11 row 20), else 10"
+        stills_first:
+          type: boolean
+          description: "Wait at the stills for Render or Fix; absent: the style's default, else on for 3D and shots over 20 s"
+        sound:
+          $ref: "#/components/schemas/CodeSound"
+          description: "Absent: off"
+        writer:
+          $ref: "#/components/schemas/CodeWriter"
+          description: "Absent: the Assistant's model"
+        seed:
+          type: integer
+          minimum: 0
+          maximum: 4294967295
+          description: "Absent: random"
+        session_id:
+          type: string
+          format: uuid
+          description: "Absent: your newest session"
+        plan:
+          type: boolean
+          description: Answer the RunPlan (with code) and make nothing
+    CodeEdit:
+      type: object
+      additionalProperties: false
+      description: POST /v1/studio/takes/{take_id}/code-edit; every field absent re-renders the take as it was
+      properties:
+        change:
+          type: string
+          minLength: 1
+          maxLength: 2000
+          description: "One line for the writer; absent: re-render from the take's code (no writer, 0 tokens)"
+        options:
+          $ref: "#/components/schemas/OptionsValue"
+          description: "Option name → value over the take's, checked against its manifest's options_schema (with change: the style on now; the take's options it no longer has dropped)"
+        texts:
+          type: object
+          maxProperties: 6
+          propertyNames:
+            pattern: ^[a-z][a-z0-9_]{0,31}$
+          additionalProperties:
+            oneOf:
+              - type: string
+                maxLength: 2000
+              - type: array
+                maxItems: 200
+                items:
+                  type: string
+                  maxLength: 200
+          description: Text name → value over the take's (a string, or rows as lines)
+        width:
+          type: integer
+          minimum: 320
+          maximum: 3840
+          multipleOf: 2
+          description: "Absent: the take's"
+        height:
+          type: integer
+          minimum: 320
+          maximum: 3840
+          multipleOf: 2
+          description: "Absent: the take's"
+        fps:
+          type: integer
+          enum:
+            - 24
+            - 25
+            - 30
+            - 60
+          description: "Absent: the take's"
+        length_s:
+          type: number
+          minimum: 2
+          maximum: 1200
+          description: "Absent: the take's"
+        stills_first:
+          type: boolean
+          description: "With change only: wait at the stills; absent: on for 3D and shots over 20 s"
+        sound:
+          $ref: "#/components/schemas/CodeSound"
+          description: At the take's length its music and effects are used again
+        plan:
+          type: boolean
+          description: Answer the RunPlan (with code) and make nothing
     TakeStack:
       type: object
       description: A stack shown as one item.
@@ -10702,6 +11611,10 @@ components:
           type: integer
           minimum: 1
           description: Its members that match the list's filters, the cover included
+        name:
+          type: string
+          maxLength: 200
+          description: "With `group=name`: the shared name the group stacks on — its members' titles with their trailing version or take marker removed"
     TakePlace:
       type: object
       description: Where a take was made.
@@ -15137,7 +16050,8 @@ components:
             - model-provider
             - assistant-tools
             - skill
-          description: Skill
+            - code-styles
+          description: Skill; status on or off)
         description:
           type: string
           maxLength: 300
@@ -15299,6 +16213,40 @@ components:
           type: string
           maxLength: 120
           description: What it needs on its host, as its manifest says (`ffmpeg (brew install ffmpeg)`)
+        licence:
+          type: string
+          maxLength: 60
+          description: A code-styles pack's licence
+        styles:
+          type: array
+          maxItems: 24
+          description: A code-styles pack's styles in its order (absent while it can't be read)
+          items:
+            type: object
+            required:
+              - name
+              - title
+              - dim
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+                pattern: ^[a-z][a-z0-9-]{0,30}$
+              title:
+                type: string
+                maxLength: 40
+              dim:
+                type: string
+                enum:
+                  - 2d
+                  - 3d
+              for:
+                type: string
+                maxLength: 120
+                description: "Alpha.11 row 18: what it is for, one line (the picker's off-pack tiles)"
+              thumb_url:
+                $ref: "#/components/schemas/SignedUrl"
+                description: Its thumb (16:9 WebP, 480 px); absent when it could not be stored
         updated_at:
           type: string
           format: date-time
@@ -16392,6 +17340,9 @@ components:
                 title:
                   type: string
                   description: "`DeepSeek`"
+                name:
+                  type: string
+                  description: "The provider's name (its `name` on the Admin Providers screen): the chip's Cache matches the model's 30-day rate on GET /v1/studio/admin/assistant/cache with it"
                 remote:
                   type: boolean
                   description: "True: your messages leave this machine (the notice shows first)"
@@ -20223,6 +21174,204 @@ components:
           properties:
             model:
               $ref: "#/components/schemas/UpscaleModel"
+        settings:
+          $ref: "#/components/schemas/ExportSettings"
+    ExportSettings:
+      type: object
+      additionalProperties: false
+      description: The preset's values, then each field given. Absent on the request = the export as before 1.140 (the old bit rate, AAC 192 kb/s, no `output` rules)
+      properties:
+        preset:
+          type: string
+          enum:
+            - match
+            - youtube_1080p
+            - youtube_4k
+            - reel
+            - prores_master
+          description: "Absent = match. match: H.264, the sequence's size and rate, Auto, AAC 192 kb/s at the sequence's rate; youtube_1080p and youtube_4k: H.264, 1080p or 4k, the sequence's rate, Auto, AAC 384 kb/s 48 kHz; reel (a 9:16 sequence only): H.264, 1080p, 30 fps, Auto, AAC 256 kb/s 48 kHz; prores_master: ProRes 422 HQ, the sequence's size and rate, AAC 384 kb/s 48 kHz"
+        video:
+          type: string
+          enum:
+            - h264
+            - hevc
+            - prores
+          description: Prores = ProRes 422 HQ (prores_ks profile 3, 10-bit 4:2:2) in a .mov
+        container:
+          type: string
+          enum:
+            - mp4
+            - mov
+          description: "The file. Absent = mov for ProRes, else mp4 (a preset's). ProRes with mp4: 422 `ProRes needs .mov`"
+        size:
+          type: string
+          enum:
+            - sequence
+            - 720p
+            - 1080p
+            - 4k
+          description: The sequence's shape fitted in 1280 × 720, 1920 × 1080 or 3840 × 2160 (turned for a portrait sequence), each side rounded to even
+        fps:
+          type:
+            - integer
+            - "null"
+          enum:
+            - 24
+            - 25
+            - 30
+            - 60
+            - null
+          description: Null = the sequence's
+        quality:
+          type: string
+          enum:
+            - small
+            - auto
+            - high
+            - max
+          description: The Mb/s of the output's size class; ProRes has none (dropped)
+        audio:
+          type: object
+          additionalProperties: false
+          properties:
+            sample_rate:
+              type:
+                - integer
+                - "null"
+              enum:
+                - 44100
+                - 48000
+                - null
+              description: Null = the sequence's
+            kbps:
+              type: integer
+              enum:
+                - 128
+                - 192
+                - 256
+                - 384
+              description: AAC-LC stereo
+        range:
+          type:
+            - object
+            - "null"
+          additionalProperties: false
+          required:
+            - in
+            - out
+          description: "In–out: sequence seconds, snapped to its frames; at least one frame inside the sequence (else 422). null = Whole"
+          properties:
+            in:
+              type: number
+              minimum: 0
+            out:
+              type: number
+              exclusiveMinimum: 0
+        name:
+          type: string
+          maxLength: 200
+          description: The take's title, trimmed; blank = the sequence's name
+    ExportSettingsResolved:
+      type: object
+      additionalProperties: false
+      required:
+        - preset
+        - video
+        - container
+        - size
+        - fps
+        - quality
+        - audio
+        - range
+        - name
+      description: ExportSettings as studio resolved them; send it back with one field changed
+      properties:
+        preset:
+          type: string
+          enum:
+            - match
+            - youtube_1080p
+            - youtube_4k
+            - reel
+            - prores_master
+        video:
+          type: string
+          enum:
+            - h264
+            - hevc
+            - prores
+        container:
+          type: string
+          enum:
+            - mp4
+            - mov
+        size:
+          type: string
+          enum:
+            - sequence
+            - 720p
+            - 1080p
+            - 4k
+        fps:
+          type:
+            - integer
+            - "null"
+          enum:
+            - 24
+            - 25
+            - 30
+            - 60
+            - null
+        quality:
+          type:
+            - string
+            - "null"
+          enum:
+            - small
+            - auto
+            - high
+            - max
+            - null
+          description: Null for ProRes
+        audio:
+          type: object
+          additionalProperties: false
+          required:
+            - sample_rate
+            - kbps
+          properties:
+            sample_rate:
+              type: integer
+              enum:
+                - 44100
+                - 48000
+            kbps:
+              type: integer
+              enum:
+                - 128
+                - 192
+                - 256
+                - 384
+        range:
+          type:
+            - object
+            - "null"
+          additionalProperties: false
+          required:
+            - in
+            - out
+          properties:
+            in:
+              type: number
+              minimum: 0
+            out:
+              type: number
+              exclusiveMinimum: 0
+        name:
+          type:
+            - string
+            - "null"
+          maxLength: 200
     ExportReason:
       type: object
       required:
@@ -20233,6 +21382,7 @@ components:
         code:
           type: string
           enum:
+            - settings
             - gap
             - image
             - transition
@@ -20259,6 +21409,15 @@ components:
           oneOf:
             - $ref: "#/components/schemas/TimelineClipId"
             - type: "null"
+        setting:
+          type: string
+          enum:
+            - size
+            - video
+            - fps
+            - quality
+            - range
+          description: "Code settings only (absent otherwise): which one; message `3840 × 2160`, `HEVC` or `ProRes 422 HQ`, `30 fps, sequence 24`, `Quality High`, `In–out`"
         message:
           type: string
           examples:
@@ -20277,6 +21436,8 @@ components:
         - host
         - env
         - hardware
+        - encoder
+        - hosts
       properties:
         revision:
           type: integer
@@ -20304,7 +21465,9 @@ components:
             - container
             - video_codec
             - audio_codec
+            - audio_bitrate
             - video_bitrate
+          description: What the file will be
           properties:
             width:
               type: integer
@@ -20316,14 +21479,29 @@ components:
               type: integer
             container:
               type: string
-              const: mp4
+              enum:
+                - mp4
+                - mov
+              description: "Mov: ProRes"
             video_codec:
               type: string
-              const: h264
+              enum:
+                - h264
+                - hevc
+                - prores
+              description: Hevc and prores (ProRes 422 HQ)
             audio_codec:
               type: string
               const: aac
-              description: AAC-LC 192 kb/s stereo
+              description: AAC-LC stereo, 192 kb/s
+            audio_bitrate:
+              type: integer
+              enum:
+                - 128000
+                - 192000
+                - 256000
+                - 384000
+              description: "(always sent): bits per second"
             video_bitrate:
               type:
                 - integer
@@ -20332,9 +21510,55 @@ components:
         frames:
           type: integer
           minimum: 0
+          description: The sequence's frames
         duration_s:
           type: number
           minimum: 0
+          description: "With settings: the output's"
+        settings:
+          $ref: "#/components/schemas/ExportSettingsResolved"
+          description: Sent when the request had settings
+        encoder:
+          type:
+            - string
+            - "null"
+          enum:
+            - h264_videotoolbox
+            - h264_nvenc
+            - libx264
+            - hevc_videotoolbox
+            - hevc_nvenc
+            - libx265
+            - prores_ks
+            - null
+          description: "(always sent): the encoder the env that would run it uses for the codec (re-encode or a copy's fallback); null without a host"
+        hosts:
+          type: array
+          maxItems: 64
+          description: "(always sent): every live env that runs media jobs (Runs on), host then env, with its encoders (registry media.encoders, preferred first): a codec none of them has is greyed"
+          items:
+            type: object
+            required:
+              - host
+              - env
+              - encoders
+            properties:
+              host:
+                type: string
+              env:
+                type: string
+              encoders:
+                type: array
+                items:
+                  type: string
+                  enum:
+                    - h264_videotoolbox
+                    - h264_nvenc
+                    - libx264
+                    - hevc_videotoolbox
+                    - hevc_nvenc
+                    - libx265
+                    - prores_ks
         estimated_bytes:
           type: integer
           minimum: 0
@@ -20378,7 +21602,7 @@ components:
           type:
             - boolean
             - "null"
-          description: "True: a hardware encoder; false: software (libx264); null without a host"
+          description: "True: a hardware encoder; false: software; null without a host"
         below_canvas:
           type: array
           maxItems: 1000
@@ -20490,6 +21714,11 @@ components:
             - mp3
             - wav
           description: "Audio only (absent otherwise): the file it makes of `source_take_id`"
+        settings:
+          oneOf:
+            - $ref: "#/components/schemas/ExportSettingsResolved"
+            - type: "null"
+          description: "Export only (absent otherwise): the settings it was sent with; null for an export without them"
         upscale:
           type: object
           required:
@@ -21218,6 +22447,9 @@ components:
           minimum: 1
           maximum: 4
           description: How many runs one Generate makes (seeds seed, seed + 1, …)
+        code:
+          $ref: "#/components/schemas/MagicCode"
+          description: A Code shot only
         voice_id:
           type: string
           maxLength: 80
@@ -21281,6 +22513,44 @@ components:
             - film
             - sketch
           description: "A video block made from a frame only: the panel set its run sends; absent: film. Sketch needs MiniMax H3 References (another model: the run's reason `Sketch panels need References: pick Film or MiniMax H3 References`)"
+    MagicCode:
+      type: object
+      additionalProperties: false
+      description: A Code shot's style and what the style takes. The prompt and seed are the request's; the brief (scene, panels, cast and props, the Look) comes from the board
+      properties:
+        style:
+          type: string
+          pattern: ^[a-z][a-z0-9-]{0,22}/[a-z][a-z0-9-]{0,30}$
+          description: "`<pack>/<name>` of a style that is on (GET /v1/studio/code/styles); absent: the block cannot run (`Pick a style`). No version: a pack update keeps its takes current"
+        options:
+          $ref: "#/components/schemas/OptionsValue"
+          description: The style's option values, checked as CodeShot's at the run
+        texts:
+          type: object
+          maxProperties: 6
+          propertyNames:
+            pattern: ^[a-z][a-z0-9_]{0,31}$
+          additionalProperties:
+            oneOf:
+              - type: string
+                maxLength: 2000
+              - type: array
+                maxItems: 200
+                items:
+                  type: string
+                  maxLength: 200
+          description: The style's text fields, as CodeShot's
+        inputs:
+          type: object
+          maxProperties: 6
+          propertyNames:
+            pattern: ^[a-z][a-z0-9_]{0,31}$
+          additionalProperties:
+            $ref: "#/components/schemas/MagicRef"
+          description: The style's inputs as @ picks of this board, each resolved to its take at the run (an asset's picture, a block's first or last frame or take); its kind must be the input's
+        stills_first:
+          type: boolean
+          description: "Wait at the stills for Render or Fix; absent: off (a block waiting holds a writer)"
     MagicPanel:
       type: object
       required:
@@ -22951,7 +24221,11 @@ components:
           $ref: "#/components/schemas/MagicSendPlan"
         send:
           $ref: "#/components/schemas/MagicSend"
-          description: Absent on a dry run
+          description: Absent on a dry run, unless reused
+        reused:
+          type: boolean
+          const: true
+          description: "`send` is this revision's listed send, answered again (a dry run too); nothing made"
     MagicSendList:
       type: object
       required:
@@ -23015,6 +24289,10 @@ components:
         steps:
           const: 2
           description: With `step`
+        rerender:
+          type: boolean
+          const: true
+          description: "A Code shot only: out of date by its options, texts or length alone, or made at another canvas (`made_at`): Run re-renders its take from its code (0 tokens); absent: Run writes it again"
         panels:
           type: array
           description: "A frame only: each panel's own status in the frame's look, in its panels' order (the frame's is running when one is, failed when one failed with no take, draft when none has a take, out of date when one is out of date or has no take, else done); a panel is out of date when the run that made its take ran on other inputs (its words, the frame's words and picks, the look, the Look book's parts; not its length)"
@@ -23223,6 +24501,9 @@ components:
           type: boolean
           const: true
           description: The draft run of a Draft, then upscale pair (its take is the draft; absent otherwise)
+        code:
+          $ref: "#/components/schemas/RunCode"
+          description: "A Code shot's run only: its step (`wait`: at its stills), stills, tokens and chunks, as Run.code. Render, Fix and Retry are POST /v1/studio/runs/{run_id}/code"
         turn:
           type: integer
           minimum: 0
@@ -23486,7 +24767,11 @@ components:
           type: string
         name:
           type: string
-          description: The model's name (`standard.model`)
+          description: The model's name
+        code:
+          type: boolean
+          const: true
+          description: The code workflow (Code shots, always listed under video; fields prompt, length, size and seed; its styles from GET /v1/studio/code/styles); a block of it with no code runner gets its reason `No render runner` from the run
         title:
           type: string
           description: The workflow's title
@@ -23764,8 +25049,9 @@ components:
           enum:
             - yours
             - pack
+            - style
             - unknown
-          description: "Yours: your recent runs of that workflow on that host; pack: the pack's declared rate"
+          description: "Style: a Code shot's guess from its style; yours: your recent runs of that workflow on that host; pack: the pack's declared rate"
         host:
           type:
             - string
@@ -23783,6 +25069,9 @@ components:
         steps:
           const: 2
           description: "Draft, then upscale: `seconds` counts the draft run at its size and its upscale to the canvas (absent: one run)"
+        code:
+          $ref: "#/components/schemas/RunPlanCode"
+          description: "A Code shot: its cost (`seconds` = write_s + render_s, source `style`; a re-render: write_s 15 and 0 tokens)"
     MagicPlan:
       type: object
       required:
@@ -23816,6 +25105,18 @@ components:
               blocks:
                 type: integer
                 minimum: 0
+              tokens:
+                type: integer
+                minimum: 0
+                description: "Its Code shots' tokens (absent: none)"
+        tokens:
+          type: integer
+          minimum: 0
+          description: "The Code shots' tokens together (shown, never asked on; absent: none)"
+        writers_busy:
+          type: integer
+          minimum: 1
+          description: "Code shots past the free writer slots, which wait for a writer (`N wait for a writer`; absent: none)"
         seconds:
           type:
             - number
@@ -23991,12 +25292,33 @@ components:
                     format: uuid
               status:
                 $ref: "#/components/schemas/MagicStatusName"
+        code:
+          type: object
+          required:
+            - style
+            - run_id
+          additionalProperties: false
+          description: "A Code shot only: its style, its newest run (look at its step and stills with wait_run; code_shot_go renders or fixes it) and whether Run re-renders; its brief is `reads.prompt`"
+          properties:
+            style:
+              type:
+                - string
+                - "null"
+              description: "<pack>/<name>; null: none picked"
+            run_id:
+              type:
+                - string
+                - "null"
+              format: uuid
+            rerender:
+              type: boolean
+              const: true
         reads:
           type: object
           required:
             - prompt
             - refs
-          description: "A shot made from a frame, and a picture or shot with no take yet: what its model will read (one not from a frame: its tags as made_with.sent's, `what` its cell's or asset's name): the prompt (its own, else built from the panels) and each picture's tag and what it is (`<Picture 3>` · `Panel 2 · Film`; LTX: `At 1.5 s`; `First`, `Last`; the Look's key last); `why` when it can't run yet"
+          description: "A Code shot: its brief as the writer reads it (refs empty); LTX: `At 1.5 s`; `First`, `Last`; the Look's key last); `why` when it can't run yet"
           properties:
             prompt:
               type: string
