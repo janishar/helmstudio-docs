@@ -36,7 +36,7 @@ plugin is always added **Off**.
 
 Plugins are managed in [Hub](/studio/hub/), on the **Plugins** tab. Only admins see Hub.
 
-![Hub › Plugins: every plugin in a table with its kind, what it may do, its status and actions, and the selected plugin's details on the right](/screens/plugins.jpg)
+![Hub › Plugins: every plugin in a table with its kind, what it may do, its status and actions](/screens/plugins.jpg)
 
 The list shows each plugin with its **Kind**, what it **May do** and its **Status**. Click a row to open its side
 panel: its version, source and author, what it may do, any disclaimer, and, by kind, its tools, models, files or
