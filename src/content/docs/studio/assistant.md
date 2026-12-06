@@ -64,8 +64,12 @@ the same greying and reasons. Its replies are short: the result or the question 
 - **Pipelines**: turn a brief into a pipeline, test a judge, and start, pause, resume, retry or stop a batch.
 - **Magic**: build a board from a brief, change blocks, run them, compare and pin takes, and send the board to the
   Timeline. See [On a Magic board](#on-a-magic-board).
-- **Timeline**: place, trim, split and order clips, make shots and voice lines, re-render and export.
-- **Gallery**: find takes, filter, sort, star, rename and delete them.
+- **Timeline**: place, trim, split and order clips, make shots and voice lines, re-render, and export with a preset
+  or its own settings.
+- **Gallery**: find takes, filter, sort, star, rename and delete them, with a card for each delete (such as exports
+  it made by mistake).
+- **Code shots**: make and edit [code shots](/studio/code-shots/), with a style that fits or **Free**, on Create or on
+  a Magic board.
 - **Models**: explain variants, add-ons, licences and machines. For an admin, it prepares a download.
 
 It can also read how long each take took to render, to tell you what a change will cost in time.
@@ -122,7 +126,8 @@ this order:
   and voice designs follow the same rule. With [Auto mode](#auto-mode) on, its Magic runs count toward the hourly
   caps.
 - **Restore and Send ask.** Restoring an older revision, and **Send to Timeline**, show a card first. The send card
-  lists the clips, the joins it will bake, the time and any warnings.
+  lists the clips, the joins it will bake, the time and any warnings. A board unchanged since its last send gets no
+  card: it answers **Already sent** with that sequence.
 
 It can also select a block, open it, play the board, move the playhead, set a block's level and fades, add a
 crossfade, turn Duck music on or off, change the board's size, frame rate and fit, set a block's own fit and
@@ -338,4 +343,5 @@ never leave.
 The admin also sets per-user caps, the Auto caps, and which tools and skills it may use.
 
 The chip under the message box shows the model. Click it for **Model**, **Thinking**, **Context** (how full the chat
-window is, such as **157k / 1M**) and **Cache** (the last call's cache hits).
+window is, such as **157k / 1M**) and **Cache 30d** (the model's cache hit rate over 30 days, or the last call's
+when there is none).

@@ -17,7 +17,7 @@ Every plugin has these fields:
 | `name` | yes | The folder's name: lowercase letters, digits and `-`, starting with a letter, at most 23 characters. |
 | `title` | yes | The name people see, up to 60 characters. |
 | `version` | yes | A version such as `0.1.0` or `0.2.0-beta.1`. |
-| `kind` | yes | `skill`, `assistant-tools` or `model-provider`. |
+| `kind` | yes | `skill`, `assistant-tools`, `model-provider` or `code-styles` (a [style pack](/studio/code-shots/#make-your-own-style-pack)). |
 | `description` | yes | One or two sentences, up to 300 characters. |
 | `author` | yes | Who made it. |
 | `may_do` | yes | 1 to 8 short lines, in plain words, of what it may do. Shown as **May do**. |

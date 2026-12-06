@@ -1,0 +1,147 @@
+---
+import Showcase from '../layouts/Showcase.astro';
+import Win from '../components/Win.astro';
+---
+<Showcase title="Code shots · helmstudio" description="Films drawn by code: an AI writes a page, your Mac renders it frame by frame. Exact text, maps, titles, credits and explainers in 16 styles, and every re-render costs 0 tokens." image="code-shots-gallery" imageAlt="The 16 built-in code shot styles, from Cutline titles to Free">
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Code shots · new in 0.1.0-alpha.11</p>
+    <h1>Films drawn by code.<br><span class="grad">Every word exact.</span></h1>
+    <p class="lede">An AI writes a page that draws each frame; your Mac renders it into a video take. Titles, credits, maps, explainers and moving text, sharp and on time, in 16 styles. The same page always draws the same film, and a re-render costs no tokens.</p>
+    <div class="ctas">
+      <a class="btn primary" href="/studio/code-shots/">Read the Code shots guide →</a>
+      <a class="btn" href="/magic/">See Magic</a>
+    </div>
+    <figure class="hero-shot" style="margin-inline:0">
+      <div class="window"><div class="bar"><i></i><i></i><i></i></div>
+        <img src="/screens/code-shots-create.jpg" alt="Create with Code: the Cutline style card, its options and credits, the Logo and Music inputs, the prompt, and Generate with its render time and tokens">
+      </div>
+      <figcaption class="cap">North Pier titles · Cutline at 4K 60 fps, 20 min, music and effects</figcaption>
+    </figure>
+  </header>
+</div>
+
+<section class="stage" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="stage-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">Pick a style, say the shot, <span class="grad">check the stills.</span></h2>
+      <p>No video model needed. A writer model builds the page in the style you pick, shows you stills, and the Mac draws every frame.</p>
+    </div>
+    <ol class="flow">
+      <li><b>Pick a style</b><span>16 built in, from paper titles to 3D space. Hover a tile to see it move.</span></li>
+      <li><b>Say the shot</b><span>What the viewer sees and when. Names you type are what appears on screen.</span></li>
+      <li><b>Check the stills</b><span>Six stills first. Render, or Fix with one line, up to 3 times.</span></li>
+      <li><b>Render</b><span>Frame by frame on your Mac, up to 20 min at 4K 60 fps, with music and effects.</span></li>
+    </ol>
+    <div class="duo">
+      <Win src="code-shots-styles" caption="The style browser · search, 2D or 3D, Recent, then each pack" alt="The style browser: Search styles, All, 2D and 3D, Recent, then the helmstudio pack's tiles with their 2D or 3D tag" />
+      <Win src="code-shots-magic-stills" caption="Stills first · Fix with one line, or Render for 0 tokens" alt="Waiting at the stills: Routeworn, five stills, the change line, Fix with its token guess, Stop and Render at 0 tokens" />
+    </div>
+    <div class="chips" aria-label="What code shots do">
+      <span class="chip">Titles and credits</span>
+      <span class="chip">Maps and routes</span>
+      <span class="chip">Explainers and diagrams</span>
+      <span class="chip">Lyrics and quotes</span>
+      <span class="chip">Overlays on a clip</span>
+      <span class="chip">Fillers</span>
+      <span class="chip">Photos restyled, never drawn twice</span>
+      <span class="chip">Any even size to 4K</span>
+      <span class="chip">Up to 20 min</span>
+    </div>
+  </div>
+</section>
+
+<section class="stage" aria-labelledby="styles-h">
+  <div class="wrap">
+    <div class="stage-head">
+      <p class="eyebrow">16 styles</p>
+      <h2 id="styles-h">A look, <span class="grad">not a template.</span></h2>
+      <p>Each style is a guide and a starter page. The writer keeps the look and builds what you ask: a laptop reveal in Foldstage is a pop-up paper laptop. Nothing fits? Free designs the look from your prompt.</p>
+    </div>
+    <figure class="hero-shot" style="margin:40px 0 0">
+      <div class="window"><div class="bar"><i></i><i></i><i></i></div>
+        <img src="/screens/code-shots-gallery.jpg" alt="The 16 built-in styles: Cutline, Brushtale, Hand Crank, Foldstage, Tabletop, Lampshade, Leadlight, Gougework, Blackout, Facetland, Deepfield, Eightfold, Routeworn, Chalkline, Wordbeat and Free" loading="lazy">
+      </div>
+      <figcaption class="cap">Ink wash, shadow puppets, stained glass, woodcut, noir, low-poly, space, pixel art, maps, chalk and moving words</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="rooms" aria-label="What it does">
+    <article class="room">
+      <div class="copy">
+        <p class="eyebrow">Change it for free</p>
+        <h3>Re-render at 0 tokens.</h3>
+        <p>A code take keeps its page. New options, text, size, fps, length or sound re-render it without the writer. One Change line sends it back to the writer.</p>
+        <ul>
+          <li>Edit code shot…, Re-render… and Download code on any code take</li>
+          <li>The new take stacks on the old one</li>
+          <li>A failed render's Retry keeps the frames already drawn</li>
+        </ul>
+        <a href="/studio/code-shots/#edit-or-re-render">Edit or re-render →</a>
+      </div>
+      <Win src="code-shots-done" alt="A code take: the Code mark, Made with (style, writer, tokens, render, size, Edit… and Code), and its menu with Edit code shot…, Re-render… and Download code" />
+    </article>
+
+    <article class="room flip">
+      <div class="copy">
+        <p class="eyebrow">On a Magic board</p>
+        <h3>Titles and maps between your shots.</h3>
+        <p>A Code shot is a video block whose model is Code. Its brief comes from the board: the scene, the panels as timed beats, the cast and the Look.</p>
+        <ul>
+          <li>Add › Video › Code, or switch a shot's model</li>
+          <li>Badges for Writing, Stills, Rendering and Out of date</li>
+          <li>Only options, text, length or size changed: 0 tokens</li>
+        </ul>
+        <a href="/studio/code-shots/#on-a-magic-board">Code shots on Magic →</a>
+      </div>
+      <Win src="code-shots-magic-board" alt="A Magic board with Code shots: a title card and a map insert on Shots, B-roll Code shots writing, rendering, out of date and failed, and the side panel at its stills" />
+    </article>
+
+    <article class="room">
+      <div class="copy">
+        <p class="eyebrow">Edit with a line</p>
+        <h3>Tell the writer what to change.</h3>
+        <p>One Change line, such as "credits in white on black, end on the logo", and the writer edits the page it made. The key shows the time and tokens before you press it.</p>
+        <ul>
+          <li>Options, text, size, fps and length in the same dialog</li>
+          <li>Leave Change empty to re-render at 0 tokens</li>
+          <li>A "Sound:" line in the prompt sets the music</li>
+        </ul>
+        <a href="/studio/code-shots/#edit-or-re-render">Edit or re-render →</a>
+      </div>
+      <Win src="code-shots-edit" alt="Edit code shot: Change, Options, Text, size, fps and length chips, and Edit with its time and tokens" />
+    </article>
+  </section>
+
+  <section class="band" aria-labelledby="also-h">
+    <div class="copy" style="max-width:46rem">
+      <p class="eyebrow">Your way in</p>
+      <h3 id="also-h">Create, the Assistant, or an agent.</h3>
+      <p>Make one by hand in Create, ask the Assistant in a sentence, or call the same tools from helm mcp.</p>
+    </div>
+    <div class="specs">
+      <div class="spec"><small>Assistant</small><b>The Code shots skill</b><span>When a code shot beats a video model, which style, the prompt, stills, sound and cost.</span></div>
+      <div class="spec"><small>helm mcp</small><b>Five tools</b><span>code_styles, code_style_guide, make_code_shot, code_shot_go and edit_code_shot.</span></div>
+      <div class="spec"><small>Plugins</small><b>Your own styles</b><span>A style pack is a folder of guides and starter pages. Drop it in and turn it on.</span></div>
+    </div>
+    <div class="chips" aria-label="Also">
+      <span class="chip">Cost shown first: tokens and render time</span>
+      <span class="chip">Music and effects from your models</span>
+      <span class="chip">Stills first, up to 3 fixes</span>
+      <span class="chip">Renders on your Mac</span>
+      <span class="chip">Download the code</span>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="start-h">
+    <h2 id="start-h">Make your <span class="grad">first title card.</span></h2>
+    <div class="ctas">
+      <a class="btn primary" href="/studio/code-shots/">Read the Code shots guide →</a>
+      <a class="btn" href="/studio/code-shots/#make-your-own-style-pack">Make a style pack</a>
+    </div>
+  </section>
+</div>
+</Showcase>

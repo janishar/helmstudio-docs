@@ -1,12 +1,12 @@
 ---
 title: Timeline
-description: Cut takes into a sequence, direct new shots and voice lines in place, re-render, and export an MP4.
+description: Cut takes into a sequence, direct new shots and voice lines in place, re-render, and export a video with presets.
 sidebar:
   order: 6
 ---
 
 The Timeline is where takes become a film. You arrange clips in a sequence, cut them, generate new shots and voice
-lines where they belong, and export an MP4.
+lines where they belong, and export a video.
 
 ## Sequences
 
@@ -53,7 +53,8 @@ a workflow made shows a grey badge with its size (such as **1280 × 720**), and 
 
 - In the Gallery, choose **Add to timeline** on a take, or on several selected takes in order. They go to the
   sequence you opened last.
-- On the Timeline, choose **Add clips** and pick takes from the Gallery picker.
+- On the Timeline, choose **Browse gallery** under **Add clips**. With nothing selected it lists every kind: pictures
+  go to V1, sound to the first audio track. With a clip selected it lists what that clip's track takes.
 
 Images become clips with a duration you set. A clip whose take was deleted shows as offline and never breaks the
 sequence.
@@ -62,7 +63,10 @@ sequence.
 
 - **V1** holds the picture.
 - **A1** is V1's own sound, drawn under it, always in step with the picture.
-- Extra audio tracks hold music, voice lines and other sounds.
+- Extra audio tracks hold music, voice lines and other sounds. A clip there may run past the picture's end, such as
+  a music tail: the export cuts it at the end and fades it out. A clip can't start at or after the picture's end.
+
+An empty slot on V1 is striped grey with a dashed edge.
 
 The preview plays across cuts without rendering anything.
 
@@ -184,16 +188,46 @@ workflow, seed and inputs; each result becomes its slot's take.
 
 ## Export
 
-1. Press **Export**. The plan shows first:
-   - **Stream copy** when every clip matches the sequence's size, frame rate and codec and none is slowed or sped up.
-     It is fast and loses nothing.
-   - **Re-encode** otherwise, to H.264. On a Mac it uses VideoToolbox.
-   - Each picture is fitted by its fit, and slowed or sped-up clips are retimed.
-   - Shots smaller than the sequence show as a line such as **3 shots below canvas: 2, 4, 5**, with **Upscale them
-     first** (on). The export upscales them, puts the new takes on their clips, then exports.
-   - Sound is always re-encoded (AAC), so cuts stay in sync. Fades, crossfades and Duck music are applied.
-2. Start the export. You can leave the screen: the export keeps going.
-3. The MP4 lands in the Gallery as a take (**From Timeline**). Open it from the dialog when it is done.
+Press **Export** in the sequence bar. One screen, no scrolling:
+
+![The Export dialog: the file name, five presets with YouTube 1080p picked, seven chips, and the plan: Re-encode, 7:00 and about 440 MB, 2 shots not yuv420p and 3 dissolves](/screens/timeline-export.jpg)
+
+1. **Name**: the take's name, with the file type after it (**.mp4** or **.mov**).
+2. Pick a preset. It sets the chips:
+
+   | Preset | Video | Size | Frame rate | Audio |
+   |---|---|---|---|---|
+   | **Match sequence** | H.264 | Sequence | Sequence | Sequence's rate, 192 kb/s |
+   | **YouTube 1080p** | H.264 | 1080p | Sequence | 48 kHz, 384 kb/s |
+   | **YouTube 4K** | H.264 | 4K | Sequence | 48 kHz, 384 kb/s |
+   | **Reel 9:16** | H.264 | 1080p | 30 | 48 kHz, 256 kb/s |
+   | **ProRes master** | ProRes 422 HQ (.mov) | Sequence | Sequence | 48 kHz, 384 kb/s |
+
+   **Reel 9:16** is only for a 9:16 sequence. Your last preset is picked next time.
+3. Change any chip:
+   - **Video**: **H.264**, **H.265** or **ProRes 422 HQ**. H.264 and H.265 go in **.mp4** or **.mov**; ProRes is
+     **.mov** only. A codec no live host can encode is greyed (**no host**).
+   - **Size**: **Sequence**, **720p**, **1080p** or **4K**, keeping the sequence's shape.
+   - **Frame rate**: **Sequence**, **24**, **25**, **30** or **60**.
+   - **Quality**: **Small**, **Auto**, **High** or **Max**, each with its Mb/s. ProRes sets its own rate.
+   - **Audio**: AAC at **44.1** or **48 kHz**, and **128**, **192**, **256** or **384** kb/s.
+   - **Range**: **Whole**, or **In–out** between your marks (**I** and **O**).
+   - **Runs on**: **Auto** or a host, each with its encoder (such as VideoToolbox or NVENC).
+4. Read the plan under the chips:
+   - **Stream copy** when every clip already matches the output and none is slowed or sped up. It is fast and loses
+     nothing. **Match sequence** keeps it whenever the clips allow.
+   - **Re-encode** otherwise. **Settings** lists what you changed, such as **3840 × 2160 · H.265** or **30 fps,
+     sequence 24**. The other reasons are one line each, such as **139 shots 480 × 864 · canvas 720 × 1280**; click a
+     line for its shot numbers.
+   - The length and the file's estimated size.
+   - Shots smaller than the sequence show as an amber line with **Upscale them first** (on). The export upscales
+     them, puts the new takes on their clips, then exports.
+   - Each picture is fitted by its fit, slowed or sped-up clips are retimed, and fades, crossfades and Duck music are
+     applied. Sound is always re-encoded, so cuts stay in sync.
+5. Press **Export**. You can leave the screen: the export keeps going.
+
+The video lands in the Gallery as a take (**From Timeline**). Open it from the dialog when it is done. An export can
+be up to 2 hours long and about 32 GB.
 
 With [Media tools](/plugins/media-tools/) on, you can trim or re-sound an export in the Gallery, and the Assistant can
 look at its frames.

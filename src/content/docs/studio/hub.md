@@ -23,7 +23,7 @@ Everything about the Assistant, set here for everyone.
 Until the Assistant is set up, this tab opens straight on the setup form. It is one flow:
 
 1. **Who answers**: pick a card, such as **Your Claude subscription**, DeepSeek, Anthropic, OpenAI, a **Local server**
-   (Ollama or LM Studio) or a provider already saved in Providers. Remote ones are greyed while the deployment's
+   or a provider already saved in Providers. Remote ones are greyed while the deployment's
    remote switch is off.
 2. **Key**: for a remote provider, paste its API key. It is checked with the provider, saved on the server and never
    shown again. A saved provider or a local server needs none.
@@ -113,8 +113,8 @@ images, video or sound; those always run on your own hosts.
 
 There are two kinds:
 
-- **Local server**: any OpenAI-compatible server you run on a local or private address, such as Ollama, LM Studio or
-  llama-server. Set the **GPU host** it runs on and its **Memory, GB**; that host keeps the memory reserved.
+- **Local server**: any OpenAI-compatible server you run on a local or private address, such as Ollama, LM Studio,
+  llama-server, vLLM or Splash. Set the **GPU host** it runs on and its **Memory, GB**; that host keeps the memory reserved.
 - **Remote**: a hosted provider over https: DeepSeek, OpenAI, Anthropic, Google Gemini, OpenRouter, Groq or Mistral.
   Remote providers work only while the deployment's remote switch is on.
 
@@ -122,7 +122,9 @@ There are two kinds:
 
 The form sits beside the table. **Add provider** empties it.
 
-1. Pick a **Preset**. It fills the form; every field stays editable.
+1. Pick a **Preset**. It fills the form; every field stays editable. Under **Local**, **OpenAI-compatible** is for any
+   other server that lists its models: set its **Base URL** (port 8000 by default) and a key file only if it needs a
+   key.
 2. Set the **Title users see**, and check the **Base URL**.
 3. For a remote provider, paste the key under **API key** and press **Save key**. The key is checked with the
    provider, saved in a file on the server, and never shown again.

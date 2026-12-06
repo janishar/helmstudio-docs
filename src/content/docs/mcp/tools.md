@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-`helm mcp` offers 47 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
+`helm mcp` offers 52 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
 depending on your client. **Destructive** tools are marked so your client can ask before each call. See
 [Use helmstudio from Claude](/mcp/) to set it up.
 
@@ -28,7 +28,7 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 
 | Tool | Kind | What it does |
 |---|---|---|
-| `search_takes` | Read | Searches your gallery: words in the title, prompt, @elements, workflow or model. `stack_id` lists a stack's versions; `place` keeps one project, board or batch. |
+| `search_takes` | Read | Searches your gallery: words in the title, prompt, @elements, workflow or model. `stack_id` lists a stack's versions; `place` keeps one project, board or batch; `group: name` lists [name stacks](/studio/gallery/#name-stacks) and `name_key` one's takes. |
 | `list_places` | Read | Where your takes were made (Create projects, Magic boards, batches), with counts. |
 | `get_take` | Read | One take with a small thumbnail the agent can see (a video as a 12-frame picture), what was made from it, where it can be used, and the decisions about it. A video or audio take has its facts: length, loudness, peak, silence at the ends, an abrupt end and scene cuts. |
 | `listen` | Write | Asks the local listen model one question about a video or audio take's sound and picture, with a transcript. Says which model answered. See [Qwen Omni](/models/qwen-omni/). |
@@ -38,6 +38,18 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `upload` | Write | Uploads a local PNG, JPEG or WebP image as a take, to use as an input. |
 | `delete_take` | Destructive | Deletes a take from your gallery. Cannot be undone. |
 | `list_library` | Read | Your elements, looks, voices and LoRAs. With a pipeline id, that pipeline's memory. |
+
+## Code shots
+
+Videos drawn by code: titles, credits, maps, diagrams, fillers and overlays. See [Code shots](/studio/code-shots/).
+
+| Tool | Kind | What it does |
+|---|---|---|
+| `code_styles` | Read | The styles that are on, in the picker's order: each one's pack, what it is for, 2D or 3D, options, inputs and texts, and your recent styles. |
+| `code_style_guide` | Read | One style's guide: what it draws, its options and how to prompt it. |
+| `make_code_shot` | Write | Makes a code shot from a style (or `free`), a `prompt`, and the style's `options`, `texts` and `inputs`; `width`, `height` (any even size up to 3840 × 2160), `fps`, `length_s` and `sound` (`off`, `music`, `music_effects`). `stills_first` stops at the stills; `plan: true` returns the cost only. |
+| `code_shot_go` | Write | Answers a code shot waiting at its stills: `render`, or `fix` with a one-line `note` (up to 3 times). `retry` draws a failed render again. |
+| `edit_code_shot` | Write | A new take of a code shot: `change` (one line for the writer) and new options, texts, size, fps, length or sound. With no `change` it only re-renders, with no tokens. On a Magic board, give `board_id`, `block` and `change`. |
 
 ## Batches
 
@@ -61,7 +73,7 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `timeline_revisions` | Read | A sequence's history (the last 100 revisions: who, via what, which ops), or one revision. |
 | `restore_timeline` | Destructive | Brings back a kept revision as a new one. |
 | `add_to_timeline` | Write | Appends takes in order (V1, or A2 to A9 for sound). Without a timeline id, makes a new sequence. |
-| `export_timeline` | Write | Exports the current revision as an MP4 take. `out` waits and saves the file; `plan_only` returns only the plan. `upscale` upscales shots smaller than the sequence first. |
+| `export_timeline` | Write | Exports the current revision as a video take. `settings` takes a preset (`match`, `youtube_1080p`, `youtube_4k`, `reel` for a 9:16 sequence, `prores_master`) and any field to change: `video`, `container` (`mp4` or `mov`), `size`, `fps`, `quality`, `audio`, `range`, `name`. See [Export](/studio/timeline/#export). `out` waits and saves the file; `plan_only` returns only the plan. `upscale` upscales shots smaller than the sequence first. |
 
 ### Editing a sequence
 
@@ -91,7 +103,7 @@ write does what it says when it is called, and your client's own ask is the Yes.
 | `make_views` | Write | With no `views`, the asset's sheet: one 2K picture, first on its sheet. Named `views` ("Front", "smiling") make single 1K pictures beside it. `detail` names a prop's or place's key part; `reference: false` makes them from their words only. `layout` (tall, wide, flying, serpent, tiny, prop, place), `saved_layout` or `spec` (up to 12 boxes, each with a name, tags, pose and size in fractions) sets the sheet's boxes. For a freeform asset, `prompts` gives each picture's words, one per view. |
 | `design_voice` | Write | Designs a character's voice from words and starts one run saying a line. |
 | `save_voice` | Write | Keeps the take you picked as that voice's clip and sets it on the asset. Needs `consent: true`: you have the right to use this voice. |
-| `send_to_timeline` | Write | The board as a new sequence; the answer says what went and what it bakes. |
+| `send_to_timeline` | Write | The board as a new sequence; the answer says what went and what it bakes. A board unchanged since its last send answers that send (`reused`), and nothing new is made. |
 | `edit_board` | Destructive | Applies edits in order, all or nothing, as one undo step. A block's `gain_db` sets its level, `fade_in` and `fade_out` its fades; a `crossfade` join blends two sound blocks; a block's `fit` and `speed` set how its take fits and fills; `canvas` changes the board's size, frame rate and fit (and Draft, then upscale); `off` turns a block or lane off; `mute` and `detach` set a shot's own sound; `request.refs` sets MiniMax H3 References; `look_book` sets the board's Look; scenes go on the Script lane; a frame's `request.panels` sets its panels; `ducking` sets Duck music. |
 | `restore_board` | Destructive | Brings back a kept revision as a new one. |
 

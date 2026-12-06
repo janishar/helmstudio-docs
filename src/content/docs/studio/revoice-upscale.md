@@ -89,9 +89,9 @@ The shot shows **Draft**, then **Upscaling**, then the final take. The draft sta
 
 ### Upscale before Export
 
-When shots on a sequence are smaller than its size, Export shows them (such as **3 shots below canvas: 2, 4, 5**)
-with **Upscale them first**, on by default. The export then upscales those shots with SeedVR2 3B, puts the new takes
-on their clips (one Undo), and exports. Magic's **Export** always does this.
+When shots on a sequence are smaller than its size, Export shows them (such as **3 shots below canvas**; click it for
+their numbers) with **Upscale them first**, on by default. The export then upscales those shots with SeedVR2 3B, puts
+the new takes on their clips (one Undo), and exports. Magic's **Export** opens the same dialog.
 
 ## With the Assistant and helm mcp
 

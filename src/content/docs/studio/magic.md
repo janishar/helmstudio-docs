@@ -7,7 +7,7 @@ sidebar:
 
 Magic is a board of lanes in time. Each block on a lane is one generation: a storyboard frame, a shot, a still, a
 line, a music cue or a sound. You add blocks where they belong, run them, pick the takes you like, and play the
-board. When it plays right, **Export** makes an MP4, and **Send to Timeline** makes a new sequence to keep cutting.
+board. When it plays right, **Export** makes a video, and **Send to Timeline** opens it as a sequence to keep cutting.
 
 ![A Magic board: the top bar with its size and History, the strip, the tools with Look, the Assets row, then Script, Storyboard, Shots, Music and Sound lanes, the side panel and the floating player](/screens/magic-board.jpg)
 
@@ -102,6 +102,12 @@ To place a take you already have, press **From Gallery** in Add, or right-click 
 The take goes in at its own length.
 
 Any kind can go on any lane. A lane's role only sets the kind Add picks first.
+
+### Code shots
+
+A shot can be drawn by code: titles, credits, maps or an explainer. In Add, pick **Video**, then **Code**; set its
+style in the block's dialog. Its brief comes from the board: the scene, the panels, the cast and the Look. The block
+is marked `</>`, and **Re-render…** costs no tokens. See [Code shots](/studio/code-shots/).
 
 ## The request
 
@@ -525,14 +531,18 @@ with no estimate, asks first with the time, in a small popover on the button you
 
 ## Export
 
-**Export** makes an MP4 of the board in one step. It sends the board to a new sequence, waits for its joins to bake,
-then exports that sequence with the Timeline's own defaults. Shots smaller than the canvas are upscaled first. The button's line follows the steps (sending, baking,
-frame n of the total), and a note at the end has **Open in Timeline**, or says what went wrong.
+**Export** opens the Timeline's [Export dialog](/studio/timeline/#export) over the board, on the board's sequence: its
+presets, chips, plan and progress. If the board changed since its last send, it is sent first; the button's line
+follows (sending, baking). Your last preset is picked.
 
 ## Send to Timeline
 
-The **Send to Timeline** icon, beside Export, makes a **new sequence** to keep working on, named like **The Last Tide
-· send 3**. It never changes an existing sequence, and the board stays as it is.
+The **Send to Timeline** icon (a clapperboard), beside Export:
+
+- If the board hasn't changed since a send, it opens that sequence (**Open in Timeline**). Nothing new is made.
+- Otherwise it opens the send dialog, which makes a **new sequence**, named like **The Last Tide · send 3**.
+
+A send never changes an existing sequence, and the board stays as it is.
 
 ![Send to Timeline: what goes on which track, the joins, shots with no take, and the Sends list](/screens/magic-send.jpg)
 

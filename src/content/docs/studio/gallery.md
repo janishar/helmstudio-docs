@@ -27,7 +27,21 @@ seeds. Every take of one Magic panel or shot is one stack too. A video made from
 - The side panel's **Versions** strip shows the whole stack, oldest first.
 - Right-click an opened version for **Make cover**. Right-click a stack for **Open stack**, **Star all**, **Add all to
   timeline** or **Delete N takes…**.
-- **Stack** in the header turns stacks off to see every take on its own.
+- The header has two stack buttons: **Stack** (versions, as above) and **Stack names** (below). One is on at a time;
+  press the lit one to see every take on its own.
+
+### Name stacks
+
+**Stack names** (the tag button after **Stack**) stacks takes whose names nearly match, such as **shot_01**,
+**shot_01_v2**, **shot_01 v3** and **shot_01_final**. It is on by default.
+
+- Takes of one kind group when their names match without their endings: `_v2`, ` v3`, `_final`, ` - copy`, `copy 2`,
+  `(1)`, `take 2` and the file extension. Spaces and case don't count, and a name is cut at its first ` · `.
+- A plain number is part of the name: **IMG_0001** and **IMG_0002** stay apart.
+- The tile shows the newest take, **×N** and the shared name. Open it as any stack.
+- Right-click it for **Open stack** or **Names off**.
+
+![Name stacks: shot_01 ×5 and shot_02 ×2 stacked by name, with Stack names on in the header](/screens/gallery-name-stacks.jpg)
 
 ## Find takes
 
