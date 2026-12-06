@@ -1,11 +1,11 @@
 ---
 title: Timeline
-description: Cut takes into a sequence, direct new shots and voice lines in place, re-render, and export a video with presets.
+description: Edit takes into a sequence, generate and re-render shots and voice lines in place, and export a video with presets.
 sidebar:
   order: 6
 ---
 
-The Timeline is where takes become a film. You arrange clips in a sequence, cut them, generate new shots and voice
+The Timeline is the video editor. You arrange takes as clips in a sequence, cut them, generate new shots and voice
 lines where they belong, and export a video.
 
 ## Sequences

@@ -1,6 +1,6 @@
 ---
 title: The helm CLI
-description: Every command of helm, the helmstudio command-line client.
+description: "Every command of helm, the helmstudio command-line client: runs, batches, takes, timelines, workflows, library, hosts, admin and MCP."
 sidebar:
   order: 3
 ---

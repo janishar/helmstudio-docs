@@ -12,7 +12,7 @@ sidebar:
 
 ## Code shots
 
-Pick a style, write a prompt, get a film: titles, credits, maps, explainers, charts. See
+Videos drawn by code instead of a video model: titles, credits, maps, explainers and charts, in 16 styles. See
 [Code shots](/studio/code-shots/).
 
 - An AI writes the page, you check its stills (**Fix** or **Render**), then it renders frame by frame at any even

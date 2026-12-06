@@ -5,7 +5,7 @@ sidebar:
   order: 6
 ---
 
-ZONOS3 is a fast, small voice model, about 2 GB. It speaks 44 languages, clones a voice from a short clip, and gives
+ZONOS3 is a small, fast voice model of about 2 GB. It speaks 44 languages, clones a voice from a short clip, and gives
 fine control of emotion, energy, whispering and pace.
 
 - **Media:** audio (44.1 kHz)

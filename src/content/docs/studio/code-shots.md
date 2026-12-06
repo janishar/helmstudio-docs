@@ -1,13 +1,13 @@
 ---
 title: Code shots
-description: "Films drawn by code: an AI writes a page, your Mac renders it frame by frame. Exact text, maps, titles, credits and explainers in 16 styles, and re-renders cost 0 tokens."
+description: "Videos drawn by code: a model writes a web page and your Mac renders it frame by frame. Exact text, maps, titles, credits and explainers in 16 styles; re-renders use no tokens."
 sidebar:
   order: 2.5
 ---
 
 A code shot is a video drawn by code, not by a video model. A writer model (the Assistant's model by default) writes a
-small web page that draws each frame, then your Mac renders it frame by frame into a video take. Text is crisp, a map
-is a map, and the same page always draws the same film.
+small web page that draws each frame, then your Mac renders it frame by frame into a video take. Text is sharp and
+spelled exactly, and the same page always renders the same video.
 
 Rendering runs on a Mac for now: Windows and Linux hosts can't render code shots yet. 3D styles need a GPU host.
 

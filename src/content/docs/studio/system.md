@@ -1,6 +1,6 @@
 ---
 title: System
-description: Manage accounts, GPU hosts and API keys.
+description: Admin screen for user accounts, GPU hosts and API keys.
 sidebar:
   order: 9
 ---
@@ -50,7 +50,7 @@ To add a machine, see [Hosts](/start/hosts/).
 
 ## API keys
 
-Application keys let services and the `helm` command line talk to helmstudio. The tab lists **Active keys** with
+Application keys let services and the `helm` command line call helmstudio. The tab lists **Active keys** with
 their prefix, dates and last use, and **Revoked** ones.
 
 - **New key**: keys are made on the server, not in the browser. Copy the command shown (**Copy command**) and run it

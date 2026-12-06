@@ -1,6 +1,6 @@
 ---
 title: ACE-Step 1.5
-description: Fast songs and instrumentals from a style and lyrics, with BPM, key and a reference song, and Repaint, Cover and Extend for any music take.
+description: Fast songs and instrumentals from a style and lyrics, with BPM, key and a reference song; Repaint, Cover and Extend edit any music take.
 sidebar:
   order: 7
 ---
@@ -37,7 +37,7 @@ Each needs about 24 GB of memory for 30 s of song, and about 26 GB for 2 minutes
 about 16 s on a turbo and 36 s on XL sft; 2 minutes take about 2 min 9 s on XL sft. Use a turbo for drafts and XL sft
 for the final take.
 
-## The plan
+## Planner
 
 Before it composes, a planner (a small language model) rewrites your style and picks the length, BPM, key, time and
 language you left on **Auto**. What it picked shows in the settings. The planner is seeded, so the same seed repeats
@@ -76,7 +76,7 @@ Repaint, Cover and Extend keep the song's length (Extend adds to it).
 A song made with tagged lyrics carries its sections. They show over the waveform on Create and as markers on a
 [Magic](/studio/magic/) block; click one to play from there.
 
-## Good to know
+## Notes
 
 - The planner can drift from your words (genre, voice). Turn on **No rewrite** to keep them.
 - Vocals and lyrics are less clean than [MiniMax Music 3](/models/minimax-music3/)'s.

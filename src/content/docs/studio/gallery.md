@@ -1,6 +1,6 @@
 ---
 title: Gallery
-description: Every take you make lands in the Gallery, with how it was made. Find, star, rename, delete and reuse takes from here.
+description: Every take with the settings that made it. Find, stack, star, rename, upload, delete and reuse takes.
 sidebar:
   order: 5
 ---
@@ -8,7 +8,7 @@ sidebar:
 The Gallery holds every take you have made or uploaded. Each take keeps the settings and inputs that made it, so you
 can repeat it or build on it. Every image, video or sound input in helmstudio is picked from here.
 
-## The wall
+## Tiles
 
 Each tile shows the take, a short name, and where and when it was made (such as **Toy shop board · 14:02**). Hover a
 name for the full title. Marks at the bottom left say a take was **Upscaled**, **Edited** or **Revoiced**. Hover a

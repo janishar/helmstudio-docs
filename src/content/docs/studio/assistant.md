@@ -1,12 +1,12 @@
 ---
 title: Assistant
-description: The in-app Assistant works every screen for you, asks before anything costly, sees your images, keeps your film's shot list, and can run safe steps by itself in Auto mode.
+description: A chat that operates every screen of the app, asks before costly actions, reads images, keeps a film's shot list, and runs safe steps on its own in Auto mode.
 sidebar:
   order: 10
 ---
 
-The Assistant is a chat that works the app for you. Say what you want in plain words; it does it on screen, where
-you can see each step.
+The Assistant is a chat that operates the app for you. Describe what you want in plain words; it carries out each
+step on screen, where you can watch it.
 
 ## Open it
 
@@ -53,7 +53,7 @@ while a chip shows. When a page opens a side form (for example Edit or Add), a d
 
 ## What it can do
 
-It works every screen. Every right-click menu item, toolbar button and shortcut is also something it can press, with
+It operates every screen. Every right-click menu item, toolbar button and shortcut is also something it can press, with
 the same greying and reasons. Its replies are short: the result or the question first.
 
 - **Anywhere**: take you to any screen with the right thing open, explain what is on screen, and answer "how do I…".
@@ -158,7 +158,7 @@ board since it read it, the change says so, and the Assistant reads the board ag
 
 ![Pick-one cards in an answer: three options as cards, the recommended one marked, the picked one checked](/screens/assistant-answers.jpg)
 
-## Hand it takes and images
+## Attach takes and images
 
 - **@**: type `@` in the message box to pick from a list: **Skills** first, then **Elements**, **Takes** (newest
   first) and **Uploads**. Keep typing to search. A take goes in as a chip.
@@ -175,7 +175,7 @@ check it against your ask. For sound, see [Watch and listen](#watch-and-listen).
 When the model is text-only, the chat says once "This model can't see images; it will use Look at." It then uses
 [Look at](#look-at-takes) instead.
 
-## It asks before costly actions
+## Confirmation before costly actions
 
 Anything that uses the GPU, deletes something, or sends data out of the machine stops at a card. The card says what
 will happen, for example the model, machine, size and estimated time for a run, or "This can't be undone." for a
@@ -217,7 +217,7 @@ The caps are per user, per hour. The admin sets them in [Hub › Assistant](/stu
 
 Turning Auto off during an answer takes effect at its next step.
 
-## It checks its work
+## Checking its work
 
 After a change it reads the screen back and looks at a frame, then adds a line to the chat:
 
@@ -258,7 +258,7 @@ original, with **Undo**, so it needs no **Yes** card.
 It can also pull frames from a video to look at it: at times you name, evenly spaced, or at each scene change, up to 8
 at a time with their timecodes. Ask "Where are the cuts in my export?". This makes no take.
 
-## How it knows the models
+## Model guides
 
 Each model ships with a guide for the Assistant. For every model you have downloaded, it always has a short card: what
 the model is good and weak at, and when to pick it over another. So "make a fast draft" or "which model for a close
@@ -268,7 +268,7 @@ When it works with a model, it reads that model's full guide first, and a line s
 so. A guide also holds named settings, such as **Quick look** or **Low memory** for LTX-2.5, which it applies
 exactly.
 
-## Steer it, or stop it
+## Steer or stop it
 
 You do not have to wait for it to finish. While it works, the message box reads **Steer the answer…**: type and press
 **Enter** to steer the answer it is giving now. Your message waits at the bottom of the chat until the Assistant
@@ -316,11 +316,11 @@ guessing.
 
 ## Skills
 
-Skills teach the Assistant a craft, such as animation or cinematic film-making. The Assistant reads one when your ask
+Skills are guides for a task, such as animation or cinematic film-making. The Assistant reads one when your ask
 fits, and a line "Using skill: …" says so. To make it use one, type `@` and pick it from **Skills**. An admin turns
 skills and tools on in [Hub › Assistant](/studio/hub/#assistant). See [Skills](/plugins/skills/).
 
-## How it keeps long chats
+## Long chats
 
 Each model has a chat window: how much of the chat it can read at once. When a chat fills about 90% of it, the oldest
 half folds once into a short summary that keeps plans, decisions, names and `@handles`. The summary stays at the top
@@ -330,7 +330,7 @@ The start of each request stays the same from call to call, so providers that ca
 OpenAI) read most of it from their cache: answers come faster and cost less. The admin sets each model's chat window
 and sees the cache hit rate in [Hub › Assistant](/studio/hub/#what-you-can-set).
 
-## Which model powers it
+## Its model
 
 The Assistant runs on a text model your admin picks in [Hub › Assistant](/studio/hub/#set-it-up), from the
 providers in [Hub › Providers](/studio/hub/#providers). It can be a local server on your own network or a

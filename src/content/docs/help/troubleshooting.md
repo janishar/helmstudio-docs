@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Common problems with the stack, the runners, models and the Mac app, and how to fix them.
+description: Fixes for common problems with the stack, runners, models, downloads, the Assistant, the Mac app and MCP.
 sidebar:
   order: 1
 ---

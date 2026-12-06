@@ -6,7 +6,7 @@ import '@fontsource-variable/jetbrains-mono';
 import '../styles/showcase.css';
 import AlphaBanner from '../components/AlphaBanner.astro';
 interface Props { title: string; description: string; image?: string; imageAlt?: string }
-const { title, description, image = 'assistant-create', imageAlt = "helmstudio's Create screen with the Assistant beside it" } = Astro.props;
+const { title, description, image = 'assistant-create', imageAlt = "Create in helmstudio with the Assistant drawer open" } = Astro.props;
 ---
 <!doctype html>
 <html lang="en">
@@ -85,7 +85,7 @@ const { title, description, image = 'assistant-create', imageAlt = "helmstudio's
   <div class="wrap">
     <footer>
       <span>helmstudio · Apache-2.0 · <a href="/start/introduction/" style="color:inherit">Docs</a></span>
-      <span>Every picture on these screens was made with helmstudio (Qwen Image Turbo on an NVIDIA host).</span>
+      <span>Every take in these screens was made with helmstudio.</span>
     </footer>
   </div>
 </body>

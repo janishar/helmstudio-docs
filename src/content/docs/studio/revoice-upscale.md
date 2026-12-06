@@ -1,11 +1,12 @@
 ---
 title: Revoice and Upscale
-description: Give a video's speakers new voices with their timing kept, or make a video bigger with SeedVR2. Both make a new take beside the original. Mac only for now.
+description: Revoice replaces the speakers' voices in a take with their timing kept; Upscale enlarges a video with SeedVR2. Each makes a new take. Mac only for now.
 sidebar:
   order: 5.5
 ---
 
-Both work on a video take (Revoice also on an audio take) from the Gallery, a Magic shot or a Timeline clip. Each
+Revoice gives each speaker in a take a new voice. Upscale makes a video take bigger. Both work on a video take
+(Revoice also on an audio take) from the Gallery, a Magic shot or a Timeline clip. Each
 makes a **new take** next to the original; the original never changes. Both run on the Mac only for now.
 
 ## Revoice

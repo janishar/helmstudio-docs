@@ -1,6 +1,6 @@
 ---
 title: Revoice models
-description: The models behind Revoice. They split the dialogue from the background, find who speaks when, and change each voice while keeping its timing.
+description: The three models behind Revoice, which split dialogue from background, find who speaks when, and change each voice with its timing kept.
 sidebar:
   order: 14
 ---

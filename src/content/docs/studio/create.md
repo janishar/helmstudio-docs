@@ -1,6 +1,6 @@
 ---
 title: Create
-description: Make one image, clip, voice line, song or sound at a time, keep every take, and build on the ones you like.
+description: Generate an image, clip, voice line, song or sound with any workflow; every take is kept for reuse.
 sidebar:
   order: 1
 ---

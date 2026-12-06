@@ -1,11 +1,11 @@
 ---
 title: Skills
-description: Skills teach the Assistant a craft, such as making a short film. Use the built-in ones or drop in your own.
+description: Skills are guides the Assistant reads for a task, such as making a short film. The built-in skills, and how to add your own.
 sidebar:
   order: 4
 ---
 
-A skill is a plugin of kind **Skill**: a guide the [Assistant](/studio/assistant/) reads to learn a craft, with an
+A skill is a plugin of kind **Skill**: a guide the [Assistant](/studio/assistant/) reads for a task, with an
 order of work, templates and suggested settings. A skill is text only. It never runs anything itself; the Assistant
 still works through its own tools and asks as it always does.
 

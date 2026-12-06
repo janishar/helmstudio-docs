@@ -9,7 +9,7 @@ export default defineConfig({
   integrations: [
     starlight({
       title: 'helmstudio',
-      description: 'A local-first studio for images, video and sound on your own Mac and NVIDIA machines.',
+      description: 'A self-hosted studio that makes images, video and sound with open models on your own Macs and NVIDIA machines.',
       logo: { dark: './src/assets/logo-dark.svg', light: './src/assets/logo-light.svg', replacesTitle: true },
       favicon: '/favicon.svg',
       head: [
@@ -42,8 +42,8 @@ export default defineConfig({
         { label: 'Magic', link: '/magic/' },
         { label: 'Code shots', link: '/code-shots/' },
         { label: 'Tour', link: '/tour/' },
-        { label: 'Start here', items: [{ autogenerate: { directory: 'start' } }] },
-        { label: 'Using the studio', items: [{ autogenerate: { directory: 'studio' } }] },
+        { label: 'Get started', items: [{ autogenerate: { directory: 'start' } }] },
+        { label: 'Studio', items: [{ autogenerate: { directory: 'studio' } }] },
         { label: 'Models', items: [{ autogenerate: { directory: 'models' } }] },
         { label: 'Agents and MCP', items: [{ autogenerate: { directory: 'mcp' } }] },
         { label: 'Plugins', items: [{ autogenerate: { directory: 'plugins' } }] },

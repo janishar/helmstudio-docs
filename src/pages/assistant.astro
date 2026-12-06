@@ -2,12 +2,12 @@
 import Showcase from '../layouts/Showcase.astro';
 import Win from '../components/Win.astro';
 ---
-<Showcase title="Assistant · helmstudio" description="helmstudio's Assistant works every screen with you: it sets up Create, builds Magic boards, places shots on the Timeline, and asks before anything that uses the GPU.">
+<Showcase title="Assistant · helmstudio" description="helmstudio's Assistant operates every screen: it sets up Create, builds Magic boards, places shots on the Timeline, and asks before GPU runs and deletes.">
 <div class="wrap">
   <header class="hero">
     <p class="eyebrow">The Assistant</p>
-    <h1>Tell it the shot.<br><span class="grad">Watch it set up.</span></h1>
-    <p class="lede">A co-director in a drawer on every screen. It sees what you see, works the same controls you do, and stops to ask before anything that uses the GPU, downloads weights or deletes work.</p>
+    <h1>Describe the shot.<br><span class="grad">The Assistant sets it up.</span></h1>
+    <p class="lede">A chat drawer on every screen. It reads the screen you are on, uses the same controls you do, and asks before GPU runs, deletes and anything sent off the machine. Auto mode runs safe steps without asking.</p>
     <div class="ctas">
       <a class="btn primary" href="/studio/assistant/">Read the Assistant guide →</a>
       <a class="btn" href="/start/install/">Install helmstudio</a>
@@ -16,7 +16,7 @@ import Win from '../components/Win.astro';
       <div class="window"><div class="bar"><i></i><i></i><i></i></div>
         <video src="/screens/assistant-scroll.mp4" poster="/screens/assistant-scroll.jpg" width="2240" height="1292" autoplay muted loop playsinline preload="metadata" aria-label="A real session in helmstudio: the Assistant plans a short film, makes the fisherman's character sheet, saves the look and makes keyframe 1, while the first clip plays on the stage"></video>
       </div>
-      <figcaption class="cap">A real session · one sentence became a film plan, a character sheet, a saved look and the first keyframe</figcaption>
+      <figcaption class="cap">Recorded session · one request: a film plan, a character sheet, a saved look and keyframe 1</figcaption>
     </figure>
   </header>
 </div>
@@ -25,21 +25,21 @@ import Win from '../components/Win.astro';
   <div class="wrap">
     <div class="stage-head">
       <p class="eyebrow">How it works</p>
-      <h2 id="how-h">You say it. <span class="grad">It does it on screen.</span></h2>
-      <p>Each step shows as a line the moment it starts, and ticks when it is done, with Undo where the screen can undo it. Anything costly waits for your click.</p>
+      <h2 id="how-h">Every step <span class="grad">shown on screen.</span></h2>
+      <p>Each step shows as a line when it starts and a tick when it is done, with Undo where the screen supports it. GPU runs wait for your click.</p>
     </div>
     <ol class="flow">
-      <li><b>Ask</b><span>"Make a rainy London evening still of @mara, cinematic." Hand it takes with @ or drop an image.</span></li>
-      <li><b>It does the work</b><span>Opens the right screen, picks the model, writes the prompt, sets the look. Each change can be undone.</span></li>
-      <li><b>It asks first</b><span>A card shows the model, size, seeds, the host and the time. Its button is your click.</span></li>
-      <li><b>Steer it live</b><span>Type while it works. Your words are read at its next step, and it changes course.</span></li>
+      <li><b>Ask</b><span>"Make a rainy London evening still of @mara, cinematic." Add takes with @, or attach an image.</span></li>
+      <li><b>It sets up</b><span>Opens the screen, picks the model, writes the prompt, sets the look. Undo on each change.</span></li>
+      <li><b>It asks first</b><span>A card shows the model, size, seeds, host and estimated time. Its button presses the screen's own.</span></li>
+      <li><b>Steer</b><span>Type while it works. It reads your message at its next step.</span></li>
     </ol>
     <div style="margin-top:40px">
-      <Win src="assistant-create" caption="Create · ringed controls are the ones it just changed" alt="Create with the Assistant drawer: the elements, prompt, model and lighting it changed are ringed, and a card asks before generating 4 images" />
+      <Win src="assistant-create" caption="Create · the controls it changed are ringed" alt="Create with the Assistant drawer: the elements, prompt, model and lighting it changed are ringed, and a card asks before generating 4 images" />
     </div>
     <div class="duo">
-      <Win src="assistant-steer" caption="Steer while it answers · Enter adds your words, Stop ends it" alt="Steering: the box stays open while it works; messages wait for the next step; then it switches to Qwen Image Turbo at 16:9" />
-      <Win src="assistant-timeline" caption="Timeline · from a written scene to new shots, each placed with Undo" alt="Timeline with the Assistant: it looked at four takes, named the sharpest, then placed three new shots from a written scene" />
+      <Win src="assistant-steer" caption="Steering · Enter queues a message for its next step; Stop ends the answer" alt="Steering: the box stays open while it works; messages wait for the next step; then it switches to Qwen Image Turbo at 16:9" />
+      <Win src="assistant-timeline" caption="Timeline · it names the sharpest of 4 takes, then places 3 shots from a written scene" alt="Timeline with the Assistant: it looked at four takes, named the sharpest, then placed three new shots from a written scene" />
     </div>
   </div>
 </section>
@@ -49,12 +49,12 @@ import Win from '../components/Win.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">On a Magic board</p>
-        <h3>From a brief to a board, plan first.</h3>
-        <p>On Magic it works as a director. It writes a plan of the style, the cast, the places and the beats, and waits for your OK. Then views, voices, frames, shots and sound, each change drawn on the board for you to apply.</p>
+        <h3>Builds a board from a brief.</h3>
+        <p>It writes a plan of the scenes, cast, places, size and frame rate, and waits for your OK. Then it makes sheets, voices, storyboard frames, shots and sound. Each change is drawn on the board for you to apply.</p>
         <ul>
           <li>New blocks dashed green, moved or changed ones dashed blue</li>
-          <li>History marks its edits "by Assistant", and Undo takes them back</li>
-          <li>Runs above your GPU-minute limit ask with the estimate; Stop can stop its runs too</li>
+          <li>History marks its edits "by Assistant"; Undo reverts them</li>
+          <li>Runs above your GPU-minute limit ask first; Stop can end its runs</li>
         </ul>
         <a href="/studio/assistant/#on-a-magic-board">The Assistant on Magic →</a>
       </div>
@@ -63,13 +63,13 @@ import Win from '../components/Win.astro';
 
     <article class="room flip">
       <div class="copy">
-        <p class="eyebrow">It sees and hears your takes</p>
-        <h3>Answers you can click.</h3>
-        <p>Takes, elements and voices show as chips and players, never as ids. When its model sees images, it looks at your takes itself, and at what it just made. A video comes as 12 frames with their times, every sound with its exact length and loudness, and a local model listens when it needs to hear.</p>
+        <p class="eyebrow">Images and audio</p>
+        <h3>Takes, players and cards in its answers.</h3>
+        <p>Takes, elements and voices show as chips and players, not ids. A model that sees images looks at your takes and at what it made; a video goes as 12 timed frames. Audio takes come with measured length and loudness, and a local model can listen to them.</p>
         <ul>
-          <li>Open and Use in… under every take it shows</li>
-          <li>Choices as cards, the recommended one marked</li>
-          <li>Look at runs on your own machines for a text-only model</li>
+          <li>Open and Use in… under each take it shows</li>
+          <li>Choices as cards, the recommended one marked Best next</li>
+          <li>Look at, on your machines, for a text-only model</li>
         </ul>
         <a href="/studio/assistant/#reading-its-answers">Reading its answers →</a>
       </div>
@@ -79,11 +79,11 @@ import Win from '../components/Win.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">Memory</p>
-        <h3>It keeps your film's shot list.</h3>
-        <p>Plan a film once. The shot list, with each shot's line and the take you picked, is in Memory, so "make shot 3" works in a new chat too.</p>
+        <h3>Keeps your film's shot list.</h3>
+        <p>When you plan a film, Memory › Projects keeps each shot's action, length, line and picked take, so "make shot 3" works in a new chat.</p>
         <ul>
-          <li>Remembers what you like, in plain words you can edit</li>
-          <li>Shots go onto the Timeline in order, with a marker each</li>
+          <li>Remembers your preferences, in plain words you can edit</li>
+          <li>Places the picked takes on the Timeline in order, a marker per shot</li>
         </ul>
         <a href="/studio/assistant/#chats-and-memory">Chats and memory →</a>
       </div>
@@ -93,8 +93,8 @@ import Win from '../components/Win.astro';
     <article class="room flip">
       <div class="copy">
         <p class="eyebrow">On your phone</p>
-        <h3>The same co-director, in your pocket.</h3>
-        <p>At phone width the Assistant slides up from the bottom. Ask for a still, press Generate, and find it in the Gallery later.</p>
+        <h3>Works at phone width.</h3>
+        <p>On a phone the Assistant opens as a sheet at the bottom. Ask for a still, press Generate, and find it in the Gallery.</p>
         <a href="/studio/assistant/#open-it">Open it →</a>
       </div>
       <Win src="assistant-phone" alt="The Assistant at phone width: the rail as a bar, the Assistant sheet over Create, asking before generating" />
@@ -104,18 +104,18 @@ import Win from '../components/Win.astro';
   <section class="band" aria-labelledby="where-h">
     <div class="copy" style="max-width:46rem">
       <p class="eyebrow">Where it runs</p>
-      <h3 id="where-h">Your model, your rules.</h3>
-      <p>The Assistant runs on a text model your admin picks: a local server on your own network or a provider. The admin sets the caps, and which tools and skills it may use.</p>
+      <h3 id="where-h">Your admin picks the model.</h3>
+      <p>The Assistant runs on a text model the admin picks: a local server on your network, a remote provider, or Your Claude subscription (Mac only). The admin also sets its caps and the tools and skills it may use.</p>
     </div>
     <div class="specs">
       <div class="spec"><small>Asks first</small><b>Your click runs it</b><span>GPU runs, deletes and anything sent off the machine wait at a card.</span></div>
-      <div class="spec"><small>Auto mode</small><b>Safe steps on its own</b><span>Runs on your machines within hourly caps; deletes still ask.</span></div>
+      <div class="spec"><small>Auto mode</small><b>Safe steps without a card</b><span>Generations on your machines within hourly caps; deletes still ask.</span></div>
       <div class="spec"><small>Private</small><b>Text-only stays local</b><span>With a text-only model, your images never leave your machines.</span></div>
     </div>
   </section>
 
   <section class="close" aria-labelledby="start-h">
-    <h2 id="start-h">Meet your <span class="grad">co-director.</span></h2>
+    <h2 id="start-h">Open it with <span class="grad">⌘J or Ctrl+J.</span></h2>
     <div class="ctas">
       <a class="btn primary" href="/studio/assistant/">Read the Assistant guide →</a>
       <a class="btn" href="/magic/">See Magic</a>

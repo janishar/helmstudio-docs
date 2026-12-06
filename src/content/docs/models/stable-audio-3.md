@@ -42,7 +42,7 @@ A few seconds of sound take about half a second on a Mac.
 | Where (Extend) | End or Start | End | Where the new seconds go. |
 | Seed | -1 or a number | -1 | -1 is random. |
 
-## Good to know
+## Notes
 
 - It is for effects, not music or speech.
 - There is no Avoid box: this model ignores a negative prompt.

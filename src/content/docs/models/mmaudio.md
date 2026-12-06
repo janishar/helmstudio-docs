@@ -1,6 +1,6 @@
 ---
 title: MMAudio
-description: Sound effects from text, or a sound matched to a video, which gives the sound and the video with it.
+description: Sound effects from text, or synced to a video; a video run returns the sound and the video with it.
 sidebar:
   order: 10
 ---
@@ -45,7 +45,7 @@ On a Mac, 8 s of sound takes about 4 s from text and about 9 s from a video.
 
 From a video, the prompt is optional: a few words of what is heard steer it, such as "truck engine on a road".
 
-## Good to know
+## Notes
 
 - It was trained on 8 s clips. Longer sounds work but hold less detail.
 - It is for effects, not music or speech.

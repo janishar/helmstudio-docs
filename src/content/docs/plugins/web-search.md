@@ -1,6 +1,6 @@
 ---
 title: Web search
-description: Lets the Assistant search the web. Free, no key, and it asks before anything leaves your machine.
+description: A plugin that lets the Assistant search the web, free and with no API key. It asks before each search leaves your machine.
 sidebar:
   order: 2
 ---

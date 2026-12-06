@@ -1,16 +1,16 @@
 ---
 import Showcase from '../layouts/Showcase.astro';
 ---
-<Showcase title="helmstudio · Wire the models. Direct the film." description="A self-hosted studio for images, video, voices, music and sound on your own Mac and NVIDIA machines, with an assistant that works every screen and Magic, a board that lays out the film in time.">
+<Showcase title="helmstudio · Self-hosted AI studio for images, video and sound" description="A self-hosted studio for images, video, voice, music and sound effects with open models, on your own Macs and NVIDIA machines. With the Assistant, Magic boards for short films, and Code shots.">
 <div class="wrap">
   <header class="hero" id="top">
     <a class="alpha-pill" href="/start/whats-new/"><b>Alpha</b> <span class="long">Early software: expect changes · </span>What's new →</a>
     <p class="eyebrow">Self-hosted AI studio · Apple Silicon and NVIDIA</p>
-    <h1>Wire the models.<br><span class="grad">Direct the film.</span></h1>
-    <p class="lede">Images, video with sound, voices, music and sound effects from open models, on machines you own. An Assistant that works every screen with you, and Magic, a board where the whole film takes shape in time. Code shots draw titles, maps and explainers frame by frame.</p>
+    <h1>Images, video and sound.<br><span class="grad">On your own machines.</span></h1>
+    <p class="lede">Generate images, video with sound, voices, music and sound effects with open models. The Assistant operates every screen for you. Magic plans a short film from script to shots. Code shots render titles, maps and explainers as video.</p>
     <div class="ctas">
       <a class="btn primary" href="#start">Install helmstudio →</a>
-      <a class="btn" href="/assistant/">Meet the Assistant</a>
+      <a class="btn" href="/assistant/">See the Assistant</a>
       <a class="btn" href="/magic/">See Magic</a>
       <a class="btn" href="/code-shots/">See Code shots</a>
     </div>
@@ -29,30 +29,30 @@ import Showcase from '../layouts/Showcase.astro';
   <div class="wrap">
     <div class="stage-head">
       <p class="eyebrow">The Assistant</p>
-      <h2 id="assistant-h">A co-director that <span class="grad">works the screen</span> with you.</h2>
-      <p>Say what you want in a sentence. The Assistant opens the right screen, picks the model, writes the prompt and sets the look. You watch every change land, with Undo on each one. It never spends GPU time without asking.</p>
+      <h2 id="assistant-h">A chat that <span class="grad">operates every screen.</span></h2>
+      <p>Describe what you want. The Assistant opens the screen, picks the model, writes the prompt and sets the look, each step with Undo. GPU runs ask first, unless Auto mode is on.</p>
     </div>
     <figure class="hero-shot" style="margin:40px 0 0">
       <div class="window"><div class="bar"><i></i><i></i><i></i></div>
         <video src="/screens/assistant-scroll.mp4" poster="/screens/assistant-scroll.jpg" width="2240" height="1292" autoplay muted loop playsinline preload="metadata" aria-label="A real session in helmstudio: the Assistant plans a short film, makes the fisherman's character sheet, saves the look and makes keyframe 1, while the first clip plays on the stage"></video>
       </div>
-      <figcaption class="cap">A real session · one sentence became a film plan, a character sheet, a saved look and the first keyframe</figcaption>
+      <figcaption class="cap">Recorded session · one request: a film plan, a character sheet, a saved look and keyframe 1</figcaption>
     </figure>
     <ol class="flow">
       <li><b>Ask</b><span>"Make a rainy London evening still of @mara, cinematic."</span></li>
-      <li><b>It does the work</b><span>Opens Create, sets Qwen Image Turbo, writes the prompt, adds Blue hour. Each step can be undone.</span></li>
-      <li><b>It asks first</b><span>A card shows the model, size, seeds, the host and the time it will take. You press Generate.</span></li>
-      <li><b>Steer it live</b><span>Type while it works. "Use Turbo instead" is read at the next step, and it changes course.</span></li>
+      <li><b>It sets up</b><span>Opens Create, sets Qwen Image Turbo, writes the prompt, adds Blue hour lighting. Undo on each step.</span></li>
+      <li><b>It asks first</b><span>A card shows the model, size, seeds, host and estimated time. You press Generate.</span></li>
+      <li><b>Steer</b><span>Type while it works, such as "Use Turbo instead". It reads your message at its next step.</span></li>
     </ol>
     <div class="chips" aria-label="What the Assistant does">
-      <span class="chip">Sees the screen you are on</span>
+      <span class="chip">Reads the current screen</span>
       <span class="chip">Looks at your takes</span>
-      <span class="chip">Listens to sound and voices</span>
-      <span class="chip">Knows every model's settings</span>
+      <span class="chip">Listens to audio takes</span>
+      <span class="chip">Reads each model's guide</span>
       <span class="chip">Builds Magic boards</span>
-      <span class="chip">Asks before costly runs</span>
-      <span class="chip">Undo on every step</span>
-      <span class="chip">Remembers what you like</span>
+      <span class="chip">Asks before GPU runs</span>
+      <span class="chip">Undo on its changes</span>
+      <span class="chip">Remembers your preferences</span>
     </div>
     <p style="margin-top:24px"><a class="btn" href="/assistant/">More about the Assistant →</a></p>
   </div>
@@ -62,29 +62,29 @@ import Showcase from '../layouts/Showcase.astro';
   <div class="wrap">
     <div class="stage-head">
       <p class="eyebrow">Magic</p>
-      <h2 id="magic-h">The whole film, <span class="grad">laid out in time.</span></h2>
-      <p>Lanes for the storyboard, the shots, the voices, the music and the sound, on one ruler. Every block is a generation with its own preview and status. Run what is out of date, pick the best takes, then export the film or send it to the Timeline.</p>
+      <h2 id="magic-h">Plan and build a short film <span class="grad">on one board.</span></h2>
+      <p>Script, storyboard, shots, voice, music and sound sit on lanes along one ruler. Each block is one generation with its preview and status. Run what is out of date, pin the takes to use, then export an MP4 or send the board to the Timeline.</p>
     </div>
     <figure class="hero-shot" style="margin:40px 0 0">
       <div class="window"><div class="bar"><i></i><i></i><i></i></div>
         <img src="/screens/magic-director.jpg" alt="The Keeper and the Seal: the strip, six assets with their sheets, then Script, Storyboard, Shots, Music and Sound lanes in time" loading="lazy">
       </div>
-      <figcaption class="cap">The Keeper and the Seal · script, sheets, panels, shots, music and sound on one board</figcaption>
+      <figcaption class="cap">The Keeper and the Seal · assets, script, storyboard, shots, music and sound on one board</figcaption>
     </figure>
     <ol class="flow">
-      <li><b>Add at a point</b><span>Click a lane at a time and pick a shot, a still, a line, a cue, a sound or a storyboard frame.</span></li>
-      <li><b>Fill the request</b><span>The same few fields for every model of a kind. Each model's own settings wait under Advanced.</span></li>
-      <li><b>Run and pick</b><span>Run a block, a lane or the board, with the GPU time shown first. Pin the take you like.</span></li>
-      <li><b>Export</b><span>One button makes the MP4, or send the board to the Timeline as a new sequence. The board stays as it is.</span></li>
+      <li><b>Add a block</b><span>Click a lane at a time. Pick a shot, still, line, dialogue, music cue, sound or storyboard frame.</span></li>
+      <li><b>Fill the request</b><span>The same fields for every model of a kind. Model-specific settings are under Advanced.</span></li>
+      <li><b>Run and pin</b><span>Run a block, a lane or the board, with the GPU time shown first. Pin the take to use.</span></li>
+      <li><b>Export or send</b><span>Export makes an MP4. Send to Timeline makes a new sequence. The board stays unchanged.</span></li>
     </ol>
     <div class="chips" aria-label="What Magic does">
-      <span class="chip">Characters, props and places as assets</span>
-      <span class="chip">Storyboard frames to shots</span>
-      <span class="chip">Voice and music tied to shots</span>
+      <span class="chip">Character, prop and place sheets</span>
+      <span class="chip">Shots from storyboard panels</span>
+      <span class="chip">Lines and music tied to shots</span>
       <span class="chip">Fades, crossfades and ducking</span>
-      <span class="chip">Cut, dissolve, fade, wipe and morph</span>
+      <span class="chip">Cut, dissolve, fade, wipe, morph</span>
       <span class="chip">Snapshots and history</span>
-      <span class="chip">A director Assistant that plans first</span>
+      <span class="chip">Assistant plans before running</span>
     </div>
     <p style="margin-top:24px"><a class="btn" href="/magic/">More about Magic →</a></p>
   </div>
@@ -94,20 +94,20 @@ import Showcase from '../layouts/Showcase.astro';
   <div class="wrap">
     <div class="stage-head">
       <p class="eyebrow">Code shots · new</p>
-      <h2 id="code-shots-h">Films drawn by code, <span class="grad">every word exact.</span></h2>
-      <p>An AI writes a page that draws each frame, and your Mac renders it. Titles, credits, maps, explainers and moving text in 16 styles, from ink wash to 3D space. Re-renders cost 0 tokens.</p>
+      <h2 id="code-shots-h">Video drawn by code, <span class="grad">text exactly as typed.</span></h2>
+      <p>A writer model writes a web page that draws each frame; a Mac renders it into a video take. Titles, credits, maps, explainers and moving text in 16 built-in styles. Re-renders cost 0 tokens.</p>
     </div>
     <figure class="hero-shot" style="margin:40px 0 0">
       <div class="window"><div class="bar"><i></i><i></i><i></i></div>
         <img src="/screens/code-shots-gallery.jpg" alt="The 16 built-in code shot styles: Cutline, Brushtale, Hand Crank, Foldstage, Tabletop, Lampshade, Leadlight, Gougework, Blackout, Facetland, Deepfield, Eightfold, Routeworn, Chalkline, Wordbeat and Free" loading="lazy">
       </div>
-      <figcaption class="cap">16 styles · a look, not a template: the writer builds what you ask in it</figcaption>
+      <figcaption class="cap">The 16 built-in styles, from Cutline to Free, each tagged 2D or 3D</figcaption>
     </figure>
     <ol class="flow">
-      <li><b>Pick a style</b><span>Paper titles, shadow puppets, stained glass, maps, chalk, pixel art, low-poly, space, or Free.</span></li>
-      <li><b>Say the shot</b><span>What the viewer sees and when. Names you type are what appears on screen.</span></li>
-      <li><b>Check the stills</b><span>Render, or Fix with one line. The cost shows first: tokens and render time.</span></li>
-      <li><b>Render</b><span>Up to 20 min at 4K 60 fps, with music and effects. On Magic, between your shots.</span></li>
+      <li><b>Pick a style</b><span>Paper titles, ink wash, shadow puppets, stained glass, maps, chalk, pixel art, low-poly, space, or Free.</span></li>
+      <li><b>Write the prompt</b><span>What appears and when. Names appear on screen exactly as you type them.</span></li>
+      <li><b>Check the stills</b><span>Render, or Fix with one line. Tokens and render time show first.</span></li>
+      <li><b>Render</b><span>Up to 20 min, up to 4K, up to 60 fps, with music and effects. Also as a block on Magic.</span></li>
     </ol>
     <p style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="/code-shots/">More about Code shots →</a><a class="btn" href="/studio/code-shots/">Read the guide</a></p>
   </div>
@@ -118,12 +118,12 @@ import Showcase from '../layouts/Showcase.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">Create</p>
-        <h3>One screen for every image, clip, voice, song and sound.</h3>
-        <p>Pick a kind and a model, write a prompt, make takes. Image, Video, Voice, Music and Sound sit side by side, and your prompt stays when you switch.</p>
+        <h3>One screen for image, video, voice, music and sound.</h3>
+        <p>Pick a kind and a model, write a prompt, generate takes. Switching workflow keeps your prompt, references and seed where they fit.</p>
         <ul>
-          <li>Presets from Draft to Final, with time and peak memory before you run</li>
+          <li>Presets such as Draft and Final, with time and peak memory shown first</li>
           <li>Songs with lyrics, and sound effects matched to a video</li>
-          <li>The same workflow as a form or as a node graph</li>
+          <li>Each workflow as a form (Studio) or a node graph (Graph)</li>
         </ul>
         <a href="/studio/create/">Read the Create guide →</a>
       </div>
@@ -133,12 +133,12 @@ import Showcase from '../layouts/Showcase.astro';
     <article class="room flip">
       <div class="copy">
         <p class="eyebrow">Gallery</p>
-        <h3>Every take remembers how it was made.</h3>
-        <p>Prompt, model, seed, size and inputs travel with each take. Send any of them back to work in one click.</p>
+        <h3>Every take keeps its settings and inputs.</h3>
+        <p>Prompt, model, seed, size and inputs are saved with each take. Use in… opens a take as the input of another workflow.</p>
         <ul>
-          <li>Versions stack under their take: edits, upscales, revoices, seeds</li>
-          <li>Short names, where and when each was made, one Filter menu</li>
-          <li>Revoice, Upscale, Use in… and Save as element, look or pipeline</li>
+          <li>Edits, upscales, revoices and other seeds stack under their take</li>
+          <li>Short names, place and time on each tile, one Filter menu</li>
+          <li>Revoice, Upscale, Use in…, Save as element, look or pipeline</li>
         </ul>
         <a href="/studio/gallery/">Read the Gallery guide →</a>
       </div>
@@ -148,12 +148,12 @@ import Showcase from '../layouts/Showcase.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">Timeline</p>
-        <h3>Cut the film where you make it.</h3>
-        <p>Direct new shots in the gaps, retake a section, add voice lines, and export one MP4.</p>
+        <h3>Edit sequences and generate shots in place.</h3>
+        <p>Generate new shots in gaps, retake part of a clip, add voice lines, and export one MP4.</p>
         <ul>
-          <li>A new shot can start from the last frame of the one before</li>
-          <li>The sequence's cast and look apply to every shot</li>
-          <li>Export copies streams when it can, re-encodes when it must</li>
+          <li>A new shot can start from the previous clip's last frame</li>
+          <li>New shots start with the sequence's cast and look</li>
+          <li>Export stream-copies when clips match, otherwise re-encodes</li>
         </ul>
         <a href="/studio/timeline/">Read the Timeline guide →</a>
       </div>
@@ -163,12 +163,12 @@ import Showcase from '../layouts/Showcase.astro';
     <article class="room flip">
       <div class="copy">
         <p class="eyebrow">Pipelines</p>
-        <h3>Batches that check their own work.</h3>
-        <p>Run a workflow over a list while you are away. A judge looks at each take against your checklist, keeps the best and sends the rest back.</p>
+        <h3>Batch runs with a judge.</h3>
+        <p>Run a workflow or pipeline once per row of a list. A judge checks each take against your checklist, keeps the best, and retries when none pass.</p>
         <ul>
-          <li>It suggests first; switch to auto when you trust it</li>
-          <li>It learns from the takes you keep and reject</li>
-          <li>Every retry is capped and logged</li>
+          <li>Suggest mode first; Auto once you trust the judge</li>
+          <li>The judge learns from takes you keep and reject</li>
+          <li>Every retry loop has a cap</li>
         </ul>
         <a href="/studio/pipelines/">Read the Pipelines guide →</a>
       </div>
@@ -178,12 +178,12 @@ import Showcase from '../layouts/Showcase.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">Models</p>
-        <h3>Every model, every machine, one place.</h3>
-        <p>See each family's variants and add-ons and which machine has them. Admins download weights to the machine, and the folder, that needs them.</p>
+        <h3>Every model family and the hosts that have it.</h3>
+        <p>Each family's variants and add-ons, and which host and folder has them. Admins download weights per host and folder.</p>
         <ul>
-          <li>Base, Turbo, Distilled, and smaller fp8 weights for NVIDIA</li>
-          <li>Several model folders per machine, such as an external drive</li>
-          <li>A LoRA library for everyone</li>
+          <li>Base, Turbo, Distilled, and fp8 weights for NVIDIA</li>
+          <li>Several model folders per host, such as an external drive</li>
+          <li>A LoRAs tab shared by every user</li>
         </ul>
         <a href="/models/">Browse the models →</a>
       </div>
@@ -195,21 +195,21 @@ import Showcase from '../layouts/Showcase.astro';
     <div class="duo" style="margin-top:0">
       <div class="copy">
         <p class="eyebrow">Your machines</p>
-        <h3 id="machines-h">Runs where your GPUs are.</h3>
-        <p>Each run goes to a machine with the weights and the memory, or to the one you pick. Nothing you make leaves your machines.</p>
+        <h3 id="machines-h">Runs on your Macs and NVIDIA hosts.</h3>
+        <p>Auto sends each run to a free machine with the weights and the memory, or you pick one. Your takes stay on your machines.</p>
       </div>
       <div class="window"><div class="bar"><i></i><i></i><i></i></div><img src="/screens/run-on.jpg" alt="Run on menu: Auto or a named host, with hosts that cannot take the run greyed out with the reason" loading="lazy"></div>
     </div>
     <div class="specs">
       <div class="spec"><small>Apple Silicon</small><b>MLX, PyTorch and native</b><span>Runners share one memory budget on each Mac.</span></div>
-      <div class="spec"><small>NVIDIA</small><b>One server or many</b><span>PyTorch and native runners, with smaller fp8 and int8 weights.</span></div>
-      <div class="spec"><small>Your team</small><b>Private per person</b><span>Each user sees only their own takes, boards, sessions and pipelines.</span></div>
+      <div class="spec"><small>NVIDIA</small><b>One host or several</b><span>PyTorch and native runners, with fp8 and int8 weights.</span></div>
+      <div class="spec"><small>Multi-user</small><b>Private per user</b><span>Each user sees only their own takes, boards, sessions and pipelines.</span></div>
     </div>
   </section>
 
   <section class="close" id="start" aria-labelledby="start-h">
     <p class="eyebrow">Install, then sign in</p>
-    <h2 id="start-h">Your studio is <span class="grad">one download away.</span></h2>
+    <h2 id="start-h">Install on a Mac, <span class="grad">Windows or Linux.</span></h2>
     <div class="term"><pre><span class="c"># Mac: the app, no Docker needed</span>
 <span class="p">$</span> open helmstudio-0.1.0-alpha.11.dmg
 <span class="c"># Windows and Linux: Docker and the release's compose.yml</span>

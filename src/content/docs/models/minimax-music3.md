@@ -1,6 +1,6 @@
 ---
 title: MiniMax Music 3
-description: The default music model, full songs with sung lyrics from a style and lyrics, the best sound but slow.
+description: "The default music model: full songs with sung vocals from a style and lyrics. The best sound, but slow."
 sidebar:
   order: 8
 ---
@@ -44,7 +44,7 @@ About 5 seconds of work for each second of song on a Mac: 30 s of song takes abo
 There is no BPM, key, time, language or reference song: say the tempo and the voice in the style instead, such as
 "warm indie pop, acoustic guitar, female vocal, 100 bpm".
 
-## Good to know
+## Notes
 
 - The prompt is the style, not the lyrics. Keep it short and concrete: genre, mood, voice, lead instruments, tempo.
 - For an instrumental, say what carries the melody: "strings carry the melody, then piano".

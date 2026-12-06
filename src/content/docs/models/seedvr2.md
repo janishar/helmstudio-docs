@@ -1,6 +1,6 @@
 ---
 title: SeedVR2 (Upscale)
-description: The model behind Upscale. It makes a video take bigger in one step and copies its sound back unchanged.
+description: The model behind Upscale, which enlarges a video take in one step and copies its sound back unchanged.
 sidebar:
   order: 13
 ---

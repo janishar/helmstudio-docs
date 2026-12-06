@@ -1,6 +1,6 @@
 ---
 title: Qwen Omni (listen)
-description: The local model the Assistant listens with. It hears a take's sound, watches its picture and answers one question, with a transcript of the speech.
+description: "The local model behind the Assistant's listen step: it answers one question about a take's sound and picture, with a transcript of the speech."
 sidebar:
   order: 12
 ---

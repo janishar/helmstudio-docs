@@ -1,6 +1,6 @@
 ---
 title: FAQ
-description: Short answers about privacy, models, Macs and NVIDIA, users, and licences.
+description: Answers about privacy, supported models, hardware, memory, accounts and licences.
 sidebar:
   order: 2
 ---
@@ -22,7 +22,9 @@ Model downloads come from Hugging Face, when an admin starts one.
 ## Which models does it run?
 
 Images: Qwen Image 2.1 and MiniMax H3 Image. Video with sound: LTX-2.5 and MiniMax H3. Voice: Qwen3-TTS and ZONOS3.
-Text answers about takes: the Ask workflows. Each has a page under [Models](/models/).
+Music: MiniMax Music 3 and ACE-Step 1.5. Sound effects: Stable Audio 3 and MMAudio. Text answers about takes: the Ask
+workflows and Qwen Omni. Revoice and Upscale (SeedVR2) make new versions of existing takes. Each has a page under
+[Models](/models/).
 
 ## Do I need a Mac, an NVIDIA machine, or both?
 

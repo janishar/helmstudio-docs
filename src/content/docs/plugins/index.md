@@ -1,12 +1,12 @@
 ---
 title: Plugins
-description: Add-ons that plug new features into helmstudio. Each one is off until an admin turns it on in Hub.
+description: Plugins add Assistant tools, skills, model providers and code shot styles to helmstudio. An admin turns each one on in Hub.
 sidebar:
   order: 1
 ---
 
-A plugin adds a feature to helmstudio without changing the app: a tool the [Assistant](/studio/assistant/) can use,
-a craft it can read, or a model provider. Each plugin is a folder with a small manifest, `plugin.json`, that says
+A plugin adds a feature to helmstudio without changing the app: tools the [Assistant](/studio/assistant/) can call,
+a skill it reads, a model provider, or a pack of [code shot](/studio/code-shots/) styles. Each plugin is a folder with a small manifest, `plugin.json`, that says
 what it is and what it may do.
 
 Plugins are new in 0.1.0-alpha.2.
@@ -16,7 +16,7 @@ Plugins are new in 0.1.0-alpha.2.
 | Kind | What it adds | Example |
 |---|---|---|
 | **Assistant tools** | Tools the Assistant can call, served by a small program of its own. | [Web search](/plugins/web-search/), [Media tools](/plugins/media-tools/) |
-| **Skill** | Text that teaches the Assistant a craft. It never runs anything. | [Cinematic filmmaker, Animator](/plugins/skills/) |
+| **Skill** | A text guide the Assistant reads for a task. It never runs anything. | [Cinematic filmmaker, Animator](/plugins/skills/) |
 | **Model provider** | A model endpoint you add as a provider in one click. | |
 | **Code styles** | A pack of styles for [code shots](/studio/code-shots/): a guide and a starter page per style. | The built-in pack |
 
@@ -34,7 +34,7 @@ plugin is always added **Off**.
 
 ## Hub › Plugins
 
-Plugins live in [Hub](/studio/hub/), on the **Plugins** tab. Only admins see Hub.
+Plugins are managed in [Hub](/studio/hub/), on the **Plugins** tab. Only admins see Hub.
 
 ![Hub › Plugins: every plugin in a table with its kind, what it may do, its status and actions, and the selected plugin's details on the right](/screens/plugins.jpg)
 

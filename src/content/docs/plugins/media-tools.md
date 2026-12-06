@@ -1,6 +1,6 @@
 ---
 title: Media tools
-description: Crop, resize and convert images, trim and re-sound videos, trim, level and join sounds, from the Gallery or by asking the Assistant. Every edit is a new take; the original never changes.
+description: "Edit takes from the Gallery or through the Assistant: crop, resize and convert images; trim videos and replace their sound; trim, level and join audio. Each edit makes a new take."
 sidebar:
   order: 3
 ---

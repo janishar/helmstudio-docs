@@ -1,6 +1,6 @@
 ---
 title: MCP tools
-description: Every tool helm mcp offers, by group, with what each one does.
+description: The 52 tools and two resources helm mcp offers, by group, with what each one does and whether it writes.
 sidebar:
   order: 2
 ---

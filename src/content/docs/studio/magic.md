@@ -5,7 +5,7 @@ sidebar:
   order: 2
 ---
 
-Magic is a board of lanes in time. Each block on a lane is one generation: a storyboard frame, a shot, a still, a
+Magic is a board for making a short film: storyboard, shots, voice, music and sound in lanes on one timeline. Each block on a lane is one generation: a storyboard frame, a shot, a still, a
 line, a music cue or a sound. You add blocks where they belong, run them, pick the takes you like, and play the
 board. When it plays right, **Export** makes a video, and **Send to Timeline** opens it as a sequence to keep cutting.
 

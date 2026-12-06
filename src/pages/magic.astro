@@ -2,12 +2,12 @@
 import Showcase from '../layouts/Showcase.astro';
 import Win from '../components/Win.astro';
 ---
-<Showcase title="Magic · helmstudio" description="Magic lays out a short film in time, and the Assistant drives it: it plans the film, builds the board, checks it by eye and by ear, proposes each edit and runs the models when you say so." image="magic-director" imageAlt="A Magic board in helmstudio with the Assistant beside it, offering the next steps">
+<Showcase title="Magic · helmstudio" description="Magic plans a short film on one board: script, sheets, storyboard, shots, voice, music and sound in time. The Assistant can plan and build the board, check takes, propose each edit and run models with your OK." image="magic-director" imageAlt="A Magic board in helmstudio: the stage strip, assets, and Script, Storyboard, Shots, Music and Sound lanes">
 <div class="wrap">
   <header class="hero">
     <p class="eyebrow">Magic, with the Assistant</p>
-    <h1>Tell it the film.<br><span class="grad">Watch the board fill.</span></h1>
-    <p class="lede">Magic lays out a short film in time: assets, a storyboard, shots, voices, music and sound on one ruler. The Assistant drives it. It reads the board, listens to the music, finds what needs fixing, draws each edit for you to apply, and runs the models when you say yes.</p>
+    <h1>Plan a short film on one board.<br><span class="grad">Or have the Assistant build it.</span></h1>
+    <p class="lede">Magic puts assets, storyboard, shots, voice, music and sound on lanes along one ruler. The Assistant reads the board, checks music and sound by measured facts, draws each edit for you to apply, and runs models with your OK.</p>
     <div class="ctas">
       <a class="btn primary" href="/studio/assistant/#on-a-magic-board">The Assistant on Magic →</a>
       <a class="btn" href="/studio/magic/">Read the Magic guide</a>
@@ -16,7 +16,7 @@ import Win from '../components/Win.astro';
       <div class="window"><div class="bar"><i></i><i></i><i></i></div>
         <img src="/screens/magic-director.jpg" alt="The Keeper and the Seal: the strip, six assets with their sheets, then Script, Storyboard, Shots, Music and Sound lanes in time">
       </div>
-      <figcaption class="cap">The Keeper and the Seal · script, sheets, panels, shots, music and sound on one board</figcaption>
+      <figcaption class="cap">The Keeper and the Seal · assets, script, storyboard, shots, music and sound on one board</figcaption>
     </figure>
   </header>
 </div>
@@ -24,31 +24,31 @@ import Win from '../components/Win.astro';
 <section class="stage" aria-labelledby="director-h">
   <div class="wrap">
     <div class="stage-head">
-      <p class="eyebrow">The Assistant drives it</p>
-      <h2 id="director-h">A director that <span class="grad">plans, builds and checks.</span></h2>
-      <p>Give it a brief in a sentence. It works as a director with its built-in Magic director skill, and it never spends GPU time on a plan you have not seen.</p>
+      <p class="eyebrow">The Assistant on Magic</p>
+      <h2 id="director-h">Plans, builds <span class="grad">and checks the board.</span></h2>
+      <p>Give it a one-line brief. It follows its built-in Magic director skill and shows a plan before any GPU time.</p>
     </div>
     <ol class="flow">
-      <li><b>It plans</b><span>The style, the cast, the places and the beats with their lengths, and the board's size and frame rate. It waits for your OK.</span></li>
-      <li><b>It builds</b><span>The board, the assets and their views, a voice for each speaking character, frames, shots from the frames you like, then sound.</span></li>
-      <li><b>It checks, by eye and ear</b><span>Every block's status, takes and errors; each video as 12 frames; each sound's exact length, loudness and ends. It listens to a take on a local model, then offers the next steps, the best one marked.</span></li>
-      <li><b>It runs the models</b><span>Within your limit it just runs. Above it, a card shows the estimate first. Stop ends its runs at any time.</span></li>
+      <li><b>Plans</b><span>The scenes, cast, props and places, and the board's size and frame rate. It waits for your OK.</span></li>
+      <li><b>Builds</b><span>Script and breakdown, Look book, sheets, a voice per speaking character, storyboard frames, shots from the panels, then sound.</span></li>
+      <li><b>Checks</b><span>Each block's status, takes and errors; videos as 12 frames; each sound's length, loudness and ends. A local model can listen to a take. Then it offers next steps, the best one marked.</span></li>
+      <li><b>Runs</b><span>Runs within your GPU-minute limit start at once. Above it, a card shows the estimate first. Stop ends its runs.</span></li>
     </ol>
     <div class="duo">
-      <Win src="magic-assistant" caption="It proposes, you apply · its change drawn on the board, History marks it by Assistant" alt="The Assistant on a Magic board: its change drawn with Apply and Discard, History by you and by Assistant, and a card asking to run 3 shots, about 6 min" />
-      <Win src="magic-board" caption="The Keeper and the Seal · scenes, assets, panels, shots, music and sound, each in its place in time" alt="A Magic board: the top bar, the strip, the tools with Look, the Assets row, then Script, Storyboard, Shots, Music and Sound lanes in time, each block with its preview and status, the side panel and the floating player" />
+      <Win src="magic-assistant" caption="Proposed change drawn on the board · Apply or Discard; History marks it by Assistant" alt="The Assistant on a Magic board: its change drawn with Apply and Discard, History by you and by Assistant, and a card asking to run 3 shots, about 6 min" />
+      <Win src="magic-board" caption="The Keeper and the Seal · scenes, assets, storyboard, shots, music and sound in time" alt="A Magic board: the top bar, the strip, the tools with Look, the Assets row, then Script, Storyboard, Shots, Music and Sound lanes in time, each block with its preview and status, the side panel and the floating player" />
     </div>
     <div class="chips" aria-label="What the Assistant does on Magic">
       <span class="chip">Reads every block</span>
       <span class="chip">Finds what needs fixing</span>
-      <span class="chip">Listens to the music and lines</span>
-      <span class="chip">Fades, crossfades and ducking</span>
-      <span class="chip">Draws each edit for Apply</span>
-      <span class="chip">Views and voices for the cast</span>
-      <span class="chip">Sets a block's level</span>
-      <span class="chip">Asks before costly runs</span>
+      <span class="chip">Listens to music and lines</span>
+      <span class="chip">Sets fades, crossfades, ducking</span>
+      <span class="chip">Draws edits for Apply</span>
+      <span class="chip">Sheets and voices for the cast</span>
+      <span class="chip">Sets block levels</span>
+      <span class="chip">Asks above your limit</span>
       <span class="chip">Plays the board</span>
-      <span class="chip">Sends to the Timeline when you say</span>
+      <span class="chip">Sends to Timeline on request</span>
     </div>
   </div>
 </section>
@@ -58,17 +58,17 @@ import Win from '../components/Win.astro';
     <div class="stage-head">
       <p class="eyebrow">Or by hand</p>
       <h2 id="how-h">Add, fill, run, <span class="grad">export.</span></h2>
-      <p>Everything the Assistant does, you can do yourself. A board is a plan you can play. Blocks show what is done, running, a draft or out of date, so you only run what changed.</p>
+      <p>Every Assistant action is also a control you can use. Each block shows Draft, Running, Done, Out of date or Failed, so you run only what changed.</p>
     </div>
     <ol class="flow">
-      <li><b>Add at a point</b><span>Click a lane at a time. Pick a shot, a still, a line, a dialogue, a cue, a sound or a storyboard frame, 5 s or 10 s long.</span></li>
-      <li><b>Fill the request</b><span>The same few fields for every model of a kind. A field the model can't do is greyed with the reason.</span></li>
-      <li><b>Run and pick</b><span>Run a block, a lane or the whole board. The GPU time shows first; pin the take you like.</span></li>
-      <li><b>Export</b><span>One button makes the MP4. Or send the board to the Timeline as a new sequence; the board stays as it is.</span></li>
+      <li><b>Add a block</b><span>Click a lane at a time. Pick a shot, still, line, dialogue, music cue, sound or storyboard frame: 5 s, 10 s or Custom.</span></li>
+      <li><b>Fill the request</b><span>The same fields for every model of a kind. A field the model can't use is greyed, with the reason.</span></li>
+      <li><b>Run and pin</b><span>Run a block, a lane or the board, with the GPU time shown first. Pin the take to use.</span></li>
+      <li><b>Export or send</b><span>Export makes an MP4. Send to Timeline makes a new sequence; the board stays unchanged.</span></li>
     </ol>
     <div class="duo">
-      <Win src="magic-add" caption="Add · the kind, the length, Insert or Overwrite, and where it starts from" alt="Add at a point on a Magic board: the kinds, Length, Place and Make from The beam, then the request with Generate" />
-      <Win src="magic-block" caption="A block opened · prompt, references, take and settings on one screen" alt="Shot 1 opened: the prompt, its references from Lamp room, the take with Takes, History and Notes, the setting chips and Run" />
+      <Win src="magic-add" caption="Add · kind, length, Insert or Overwrite, and Make from a frame" alt="Add at a point on a Magic board: the kinds, Length, Place and Make from The beam, then the request with Generate" />
+      <Win src="magic-block" caption="An open block · prompt, references, take, setting chips and Run" alt="Shot 1 opened: the prompt, its references from Lamp room, the take with Takes, History and Notes, the setting chips and Run" />
     </div>
   </div>
 </section>
@@ -78,12 +78,12 @@ import Win from '../components/Win.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">Pre-production</p>
-        <h3>Script to shots, in a film's order.</h3>
-        <p>Import a script; each heading becomes a scene. Break it down into cast, props and places, set the Look book once, and every stage feeds the next.</p>
+        <h3>Script to shots, stage by stage.</h3>
+        <p>Import a script and each heading becomes a scene. Break scenes down into cast, props and places, set the Look book, and each stage feeds the next.</p>
         <ul>
           <li>Script › Breakdown › Look › Sheets › Storyboard › Animatic › Shots</li>
-          <li>A strip over the board counts each stage</li>
-          <li>The Assistant works the same order and checks each stage</li>
+          <li>The strip counts each stage and rings the next one</li>
+          <li>The Assistant follows the same order</li>
         </ul>
         <a href="/studio/magic/#pre-production">Pre-production →</a>
       </div>
@@ -93,11 +93,11 @@ import Win from '../components/Win.astro';
     <article class="room flip">
       <div class="copy">
         <p class="eyebrow">Sheets and Look</p>
-        <h3>Your cast, drawn once.</h3>
-        <p>One 2K sheet per character, prop and place, in boxes drafted from its scenes. It is the asset's reference everywhere. The Look book adds the film's style, colours and key picture to every run.</p>
+        <h3>One sheet per character, prop and place.</h3>
+        <p>A 2K picture in boxes drafted from the asset's note and scenes, used as its reference everywhere. The Look book adds the film's style words, colours and key picture to every run.</p>
         <ul>
-          <li>Tall, Wide, Flying, Serpent and Tiny, or your own layout</li>
-          <li>Up to 6 mood pictures, 5 named colours, the style words</li>
+          <li>Tall, Wide, Flying, Serpent, Tiny, Prop and Place layouts, or your own</li>
+          <li>1 to 6 mood pictures, up to 5 named colours, style words</li>
           <li>A block's own Look for a dream or a flashback</li>
         </ul>
         <a href="/studio/magic/#sheets">Sheets →</a>
@@ -108,12 +108,12 @@ import Win from '../components/Win.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">Storyboard</p>
-        <h3>Panels in time, then the animatic.</h3>
-        <p>A frame is a row of timed panels, each with its action, line and camera. Draw them as Film or Sketch, play the animatic with the sound, then make the shot from the panels.</p>
+        <h3>Timed panels and an animatic.</h3>
+        <p>A storyboard frame is a row of timed panels, each with an action, line and camera. Draw them as Film or Sketch, play the animatic with the sound, then generate the shot from the panels.</p>
         <ul>
-          <li>About one panel per 1.5 s, redraw any one</li>
-          <li>Shots from References, First and last frame, or LTX keyframes</li>
-          <li>Change a panel and its shot shows out of date</li>
+          <li>About one panel per 1.5 s; redraw any one</li>
+          <li>Shots from References, First and last frame, or LTX-2.5 keyframes</li>
+          <li>A redrawn or retimed panel marks its shot out of date</li>
         </ul>
         <a href="/studio/magic/#storyboard-panels">Storyboard panels →</a>
       </div>
@@ -123,13 +123,13 @@ import Win from '../components/Win.astro';
     <article class="room flip">
       <div class="copy">
         <p class="eyebrow">Voice, music and sound</p>
-        <h3>Sound that moves with its shot.</h3>
-        <p>A line or a music cue added under a shot is tied to it. Move the shot and they come too. A sound can be made from the shot's own video. Every sound block has its own level and fades, cues crossfade into each other, and music dips under voice by itself.</p>
+        <h3>Voice, music and sound tied to shots.</h3>
+        <p>A line or music cue added under a shot is tied to it and moves with it. A sound can be made from the shot's video. Each audio block has its own level and fades, music and sound blocks can crossfade, and Duck music lowers music under voice.</p>
         <ul>
-          <li>Dialogue: each line on its speaker's voice</li>
-          <li>Songs from a style and lyrics, with sections on the block</li>
-          <li>Sound effects from words, or matched to a shot</li>
-          <li>Fade handles, crossfades and Duck music, in Play and Export</li>
+          <li>Dialogue: each line in its speaker's voice</li>
+          <li>Songs from a style and lyrics, sections marked on the block</li>
+          <li>Sound effects from a prompt or from a shot's video</li>
+          <li>Fades, crossfades and Duck music apply in Play and Export</li>
         </ul>
         <a href="/studio/magic/#voice-music-and-sound">Voice, music and sound →</a>
       </div>
@@ -139,11 +139,11 @@ import Win from '../components/Win.astro';
     <article class="room">
       <div class="copy">
         <p class="eyebrow">Export and send</p>
-        <h3>An MP4 in one press, or a new sequence.</h3>
-        <p>Export sends the board, bakes its joins and exports the MP4. Send to Timeline makes a new sequence to keep cutting: shots on the picture track, lines, music and sound on audio tracks, linked to their shots.</p>
+        <h3>Export an MP4, or send to the Timeline.</h3>
+        <p>Export sends the board, bakes its joins and renders the MP4. Send to Timeline makes a new sequence: shots on the picture track; lines, music and sound on audio tracks, linked to their shots.</p>
         <ul>
           <li>Scenes, storyboard and assets stay on the board</li>
-          <li>The sends list opens each one, or restores the board as it was</li>
+          <li>Sends lists each send: open it, or restore the board to that revision</li>
         </ul>
         <a href="/studio/magic/#export">Export and send →</a>
       </div>
@@ -153,33 +153,33 @@ import Win from '../components/Win.astro';
 
   <section class="band" aria-labelledby="kinds-h">
     <div class="copy" style="max-width:46rem">
-      <p class="eyebrow">Every kind, the models you have</p>
-      <h3 id="kinds-h">One request per kind.</h3>
-      <p>Each kind asks for the same few fields whatever the model. Switch the model and only what it can't do greys out.</p>
+      <p class="eyebrow">Models per kind</p>
+      <h3 id="kinds-h">One request form per kind.</h3>
+      <p>Each kind has the same fields whatever the model. Switch models and only the fields the new one can't use grey out.</p>
     </div>
     <div class="specs">
       <div class="spec"><small>Picture</small><b>Frames, stills and shots</b><span>Qwen Image 2.1, MiniMax H3 Image, LTX-2.5 and MiniMax H3.</span></div>
-      <div class="spec"><small>Voice</small><b>Lines and dialogue</b><span>Qwen3-TTS and ZONOS3, on your characters' voices.</span></div>
+      <div class="spec"><small>Voice</small><b>Lines and dialogue</b><span>Qwen3-TTS and ZONOS3, in your characters' voices.</span></div>
       <div class="spec"><small>Music and sound</small><b>Cues and effects</b><span>MiniMax Music 3, ACE-Step 1.5, Stable Audio 3 and MMAudio.</span></div>
     </div>
     <div class="chips" aria-label="Also on the board">
-      <span class="chip">Cut, dissolve, fade, wipe and morph</span>
-      <span class="chip">Grade, slow and stabilize</span>
+      <span class="chip">Cut, dissolve, fade, wipe, morph</span>
+      <span class="chip">Grade, stabilize, speed</span>
       <span class="chip">Compare and pin takes</span>
       <span class="chip">Snapshots and history</span>
-      <span class="chip">Play the board, or its animatic</span>
-      <span class="chip">Drag the playhead from any lane</span>
+      <span class="chip">Play the board or animatic</span>
+      <span class="chip">Drag the playhead on any lane</span>
       <span class="chip">Stop runs at any time</span>
-      <span class="chip">One list of what needs you</span>
-      <span class="chip">Boards name themselves</span>
+      <span class="chip">One list of blocks to fix</span>
+      <span class="chip">Untitled boards name themselves</span>
     </div>
   </section>
 
   <section class="close" aria-labelledby="start-h">
-    <h2 id="start-h">Lay out your <span class="grad">first film.</span></h2>
+    <h2 id="start-h">Make your <span class="grad">first board.</span></h2>
     <div class="ctas">
       <a class="btn primary" href="/studio/magic/">Read the Magic guide →</a>
-      <a class="btn" href="/assistant/">Meet the Assistant</a>
+      <a class="btn" href="/assistant/">See the Assistant</a>
     </div>
   </section>
 </div>

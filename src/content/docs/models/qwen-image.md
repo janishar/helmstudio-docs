@@ -1,11 +1,11 @@
 ---
 title: Qwen Image 2.1
-description: Everyday text to image and multi-reference edits, fast with Turbo.
+description: Text to image and edits with multiple reference images, with Turbo for fast drafts.
 sidebar:
   order: 1
 ---
 
-Qwen Image 2.1 is the everyday image model. It makes an image from text, and edits, combines or restyles images when
+Qwen Image 2.1 is the general-purpose image model. It makes an image from text, and edits, combines or restyles images when
 you give it references. Turbo makes it fast enough for quick drafts.
 
 - **Media:** images
