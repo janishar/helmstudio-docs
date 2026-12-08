@@ -193,12 +193,12 @@ workflow, seed and inputs; each result becomes its slot's take.
 
 ## Export
 
-Press **Export** in the sequence bar. One screen, no scrolling:
+Press **Export** in the sequence bar. One screen, no scrolling. The top shows the first frame with the length, and the output size, frame rate and estimated file size, which update as you change settings.
 
-![The Export dialog: the file name, five presets with YouTube 4K picked, settings, and the plan: Re-encode, 1:00 and about 303 MB, 3 shots, 2 trimmed and 3 gaps](/screens/timeline-export.jpg)
+![The Export dialog: the first frame with the length, the output size, frame rate and estimated file size, five preset tiles with YouTube 4K picked, the settings cards, and the plan: Re-encode and three warnings](/screens/timeline-export.jpg)
 
 1. **Name**: the take's name, with the file type after it (**.mp4** or **.mov**).
-2. Pick a preset. It sets the chips:
+2. Pick a preset tile. It sets the settings:
 
    | Preset | Video | Size | Frame rate | Audio |
    |---|---|---|---|---|
@@ -209,7 +209,7 @@ Press **Export** in the sequence bar. One screen, no scrolling:
    | **ProRes master** | ProRes 422 HQ (.mov) | Sequence | Sequence | 48 kHz, 384 kb/s |
 
    **Reel 9:16** is only for a 9:16 sequence. Your last preset is picked next time.
-3. Change any chip:
+3. Change any setting: click its card.
    - **Video**: **H.264**, **H.265** or **ProRes 422 HQ**. H.264 and H.265 go in **.mp4** or **.mov**; ProRes is
      **.mov** only. A codec no live host can encode is greyed (**no host**).
    - **Size**: **Sequence**, **720p**, **1080p** or **4K**, keeping the sequence's shape.
@@ -218,18 +218,16 @@ Press **Export** in the sequence bar. One screen, no scrolling:
    - **Audio**: AAC at **44.1** or **48 kHz**, and **128**, **192**, **256** or **384** kb/s.
    - **Range**: **Whole**, or **In–out** between your marks (**I** and **O**).
    - **Runs on**: **Auto** or a host, each with its encoder (such as VideoToolbox or NVENC).
-4. Read the plan under the chips:
+4. Read the plan under the settings:
    - **Stream copy** when every clip already matches the output and none is slowed or sped up. It is fast and loses
      nothing. **Match sequence** keeps it whenever the clips allow.
    - **Re-encode** otherwise. **Settings** lists what you changed, such as **3840 × 2160 · H.265** or **30 fps,
-     sequence 24**. The other reasons are one line each, such as **139 shots 480 × 864 · canvas 720 × 1280**; click a
-     line for its shot numbers.
-   - The length and the file's estimated size.
-   - Shots smaller than the sequence show as an amber line with **Upscale them first** (on). The export upscales
+     sequence 24**. The other reasons are one chip each, such as **3 shots 1280 × 736 · canvas 1280 × 720**.
+   - Each warning is an amber chip; click it for its shot numbers. Shots smaller than the sequence show with **Upscale them first** (on). The export upscales
      them, puts the new takes on their clips, then exports.
    - Each picture is fitted by its fit, slowed or sped-up clips are retimed, and fades, crossfades and Duck music are
      applied. Sound is always re-encoded, so cuts stay in sync.
-5. Press **Export**. You can leave the screen: the export keeps going.
+5. Press **Export**. The host it runs on shows at the bottom left. You can leave the screen: the export keeps going.
 
 The video lands in the Gallery as a take (**From Timeline**). Open it from the dialog when it is done. An export can
 be up to 2 hours long and about 32 GB.
