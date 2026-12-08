@@ -1,0 +1,108 @@
+---
+import Showcase from '../layouts/Showcase.astro';
+import Win from '../components/Win.astro';
+---
+<Showcase title="Mixer · helmstudio" description="The Mixer: a multitrack mixer for songs. Channel strips with EQ, compressor, delay and limiter, FX buses and groups, split stems, regenerate any part, master to a loudness target, export the mix or stems." image="mixer" imageAlt="The Mixer: six stem tracks with waveforms under the ruler, the console of channel strips with a Reverb bus, the master, and the Inspector on Vocals">
+<div class="wrap">
+  <header class="hero">
+    <p class="eyebrow">Mixer · new</p>
+    <h1>Mix a song track by track.<br><span class="grad">Remake any part.</span></h1>
+    <p class="lede">A multitrack mixer next to Magic. Split a song into stems, shape each one on its channel strip, regenerate a range or add a new instrument that fits, then master and export.</p>
+    <div class="ctas">
+      <a class="btn primary" href="/studio/mixer/">Read the Mixer guide →</a>
+      <a class="btn" href="/magic/">See Magic</a>
+    </div>
+    <figure class="hero-shot" style="margin-inline:0">
+      <div class="window"><div class="bar"><i></i><i></i><i></i></div>
+        <img src="/screens/mixer.jpg" alt="The Mixer: six stem tracks with waveforms under the ruler, the console of channel strips with a Reverb bus, the master, and the Inspector on Vocals">
+      </div>
+      <figcaption class="cap">Folk Song · six stems, a Reverb bus, the master at −14 LUFS target</figcaption>
+    </figure>
+  </header>
+</div>
+
+<section class="stage" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="stage-head">
+      <p class="eyebrow">How it works</p>
+      <h2 id="how-h">Split, mix, remake, <span class="grad">master.</span></h2>
+      <p>Start from any song take. Every change is a mix edit with Undo; regenerated parts keep every version.</p>
+    </div>
+    <ol class="flow">
+      <li><b>Split stems</b><span>4 stems with htdemucs, or 6 with BS-Roformer-SW, each on its own track.</span></li>
+      <li><b>Mix</b><span>Fader, pan, solo, mute, EQ, compressor, delay and limiter on every strip.</span></li>
+      <li><b>Remake</b><span>Repaint or Cover a range, or a New take; New part adds an instrument.</span></li>
+      <li><b>Master</b><span>A loudness target, a limiter, and A/B against the plain mix or a reference.</span></li>
+    </ol>
+    <div class="duo">
+      <Win src="mixer-eq" caption="EQ · 8 bands, drag the dots" alt="A track's EQ: the curve with eight numbered band dots, the band tiles, and the Freq, Gain and Q knobs" />
+      <Win src="mixer-buses" caption="FX bus · Reverb, Delay or Chorus, up to 4" alt="An FX bus: the Reverb bus strip, the master, and the Inspector with Reverb, Delay or Chorus, Room, Hall or Plate, Size, Mix, and the return's Volume and EQ" />
+    </div>
+    <div class="chips" aria-label="What the Mixer does">
+      <span class="chip">Spectrum on every strip</span>
+      <span class="chip">8-band parametric EQ</span>
+      <span class="chip">Pre or post sends</span>
+      <span class="chip">Nested groups</span>
+      <span class="chip">Automation lanes</span>
+      <span class="chip">Loop ×2, ×4, ×8</span>
+      <span class="chip">Versions with A/B</span>
+      <span class="chip">Loudness target</span>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="rooms" aria-label="What it does">
+    <article class="room">
+      <div class="copy">
+        <p class="eyebrow">Split stems</p>
+        <h3>One song, up to six stems.</h3>
+        <p>Pick a song take and a model. Each stem lands on its own track, named and coloured.</p>
+        <ul>
+          <li>Vocals, drums, bass, guitar, piano and other</li>
+          <li>Turn off the stems you don't need</li>
+          <li>From + › Track › Split stems</li>
+        </ul>
+        <a href="/studio/mixer/#split-stems">Split stems →</a>
+      </div>
+      <Win src="mixer-stems" alt="Split stems: the song, the six stem toggles with icons, the Model card on BS-Roformer-SW, and Split" />
+    </article>
+
+    <article class="room flip">
+      <div class="copy">
+        <p class="eyebrow">Regenerate part</p>
+        <h3>Remake a range, keep the rest.</h3>
+        <p>⌥-drag a range on a clip. Repaint it, Cover it in a new style, or make a New take. The new part joins with short crossfades.</p>
+        <ul>
+          <li>Every result is a version; B switches A/B while it plays</li>
+          <li>New part: a new instrument that fits the song</li>
+          <li>ACE-Step XL turbo, XL sft or 2B turbo; New part on 2B or XL base</li>
+        </ul>
+        <a href="/studio/mixer/#regenerate-part">Regenerate part →</a>
+      </div>
+      <Win src="mixer-regenerate" alt="Regenerate part on a 16-second range of Vocals: Repaint picked, Snap, the style box, the Via song, XL turbo and 1 take chips, the estimate and Repaint" />
+    </article>
+  </section>
+
+  <section class="band" aria-labelledby="out-h">
+    <div class="copy" style="max-width:46rem">
+      <p class="eyebrow">Export and send</p>
+      <h3 id="out-h">The mix, its stems, or a board.</h3>
+      <p>Export a mix or a ZIP of stems, or send it on to the Timeline or a Magic board.</p>
+    </div>
+    <div class="specs">
+      <div class="spec"><small>Export</small><b>Mix or stems</b><span>Mix WAV, Mix MP3, Stems ZIP, Master −14.</span></div>
+      <div class="spec"><small>Send</small><b>Timeline or Magic</b><span>The mix or its stems as clips or music blocks.</span></div>
+      <div class="spec"><small>Agents</small><b>Assistant and helm mcp</b><span>Every Mixer action: edits, regenerate, buses, render, send.</span></div>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="start-h">
+    <h2 id="start-h">Mix your <span class="grad">first song.</span></h2>
+    <div class="ctas">
+      <a class="btn primary" href="/studio/mixer/">Read the Mixer guide →</a>
+      <a class="btn" href="/#start">Install helmstudio</a>
+    </div>
+  </section>
+</div>
+</Showcase>

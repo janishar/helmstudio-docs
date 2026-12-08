@@ -8,7 +8,7 @@ import AlphaBanner from '../components/AlphaBanner.astro';
 interface Props { title: string; description: string; image?: string; imageAlt?: string }
 const { title, description, image = 'assistant-create', imageAlt = "Create in helmstudio with the Assistant drawer open" } = Astro.props;
 const path = Astro.url.pathname;
-const links = [['/assistant/', 'Assistant'], ['/magic/', 'Magic'], ['/code-shots/', 'Code shots'], ['/tour/', 'Tour'], ['/start/introduction/', 'Docs']];
+const links = [['/assistant/', 'Assistant'], ['/magic/', 'Magic'], ['/mixer/', 'Mixer'], ['/code-shots/', 'Code shots'], ['/tour/', 'Tour'], ['/start/introduction/', 'Docs']];
 ---
 <!doctype html>
 <html lang="en">
