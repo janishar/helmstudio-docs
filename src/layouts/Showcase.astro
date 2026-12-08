@@ -37,7 +37,7 @@ const links = [['/assistant/', 'Assistant'], ['/magic/', 'Magic'], ['/code-shots
 <body>
   {/* home shows the alpha pill in its hero instead */}
   {Astro.url.pathname !== '/' && <AlphaBanner />}
-  <div class="wrap">
+  <div class="wrap navbar">
     <nav class="nav" aria-label="Site">
       <a class="brand" href="/" aria-label="helmstudio home">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 16C8 12.4 10.4 10.6 13.3 10.6S18.4 12.6 18.4 16V21" fill="none" stroke="var(--a1)" stroke-width="3.2" stroke-linecap="round"/><path d="M8 7V21" stroke="var(--a2)" stroke-width="3.2" stroke-linecap="round"/><path d="M5.3 1.6H10.7A.9.9 0 0 1 11.6 2.5V5L8 8.4L4.4 5V2.5A.9.9 0 0 1 5.3 1.6Z" fill="var(--a2)"/></svg>
