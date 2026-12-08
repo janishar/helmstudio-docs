@@ -88,6 +88,8 @@ one fits.
 - Words that must appear exactly go in the style's **Text** rows (title, credits, lines, stops).
 - Ask plainly to break a style's default: "on a real map of Asia", "in red tones", "in colour".
 - **Sound:** a line such as `Sound: slow piano, rain` sets the music in place of the style's own.
+- **Effects:** with **Music + effects**, a line such as `Effects: gull: a seagull cry, waves: waves on sand` adds
+  sound effects, placed as cues (up to 6 with the style's own).
 - One shot, one idea. A long piece works better as several shots.
 
 Real logos, real people's likenesses and copies of a known film, game or artist's look are refused.

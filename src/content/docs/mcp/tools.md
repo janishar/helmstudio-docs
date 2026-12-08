@@ -35,7 +35,8 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `find_speakers` | Read | Finds the speakers in a video or audio take: who speaks when, other sound and overlaps. Use before `revoice`. |
 | `revoice` | Write | Gives a take's speakers new voices, timing kept, as a new take. See [Revoice](/studio/revoice-upscale/#revoice). |
 | `upscale` | Write | Makes a video take bigger with SeedVR2 as a new take. `plan: true` returns the time and memory only. See [Upscale](/studio/revoice-upscale/#upscale). |
-| `upload` | Write | Uploads a local PNG, JPEG or WebP image as a take, to use as an input. |
+| `star_take` | Write | Stars or unstars a take, as the menus' **Star** does. |
+| `upload` | Write | Uploads a local PNG, JPEG or WebP image, or a WAV, MP3 or M4A sound (up to 10 minutes), as a take, to use as an input. |
 | `delete_take` | Destructive | Deletes a take from your gallery. Cannot be undone. |
 | `list_library` | Read | Your elements, looks, voices and LoRAs. With a pipeline id, that pipeline's memory. |
 
@@ -60,12 +61,16 @@ Videos drawn by code: titles, credits, maps, diagrams, fillers and overlays. See
 | `review_batch` | Read | The rows waiting at a review gate or a Suggest judge, with their candidate takes and the judge's suggestion. |
 | `pick` | Write | Answers the gate a row waits at: keep some takes, or reject them all. A note on a judge becomes an example in its memory. |
 | `batch_chat` | Write | Says something to a pipeline batch's director. It answers in the chat. |
+| `batch_control` | Write | Pauses, resumes or runs a batch again, or retries one row (a failed row, or any row from one of its steps). |
+| `stop_batch` | Destructive | Stops a batch: cancels what it hasn't finished. Finished rows and their takes stay. |
 
 ## Timeline
 
 | Tool | Kind | What it does |
 |---|---|---|
 | `list_timelines` | Read | Your sequences. |
+| `manage_timeline` | Write | Renames a sequence, or duplicates it (clips, sound and markers; nothing renders again). |
+| `delete_timeline` | Destructive | Deletes a sequence. Its takes stay in the gallery; unfinished exports are cancelled. |
 | `show_timeline` | Read | One sequence for an agent: its revision, tracks, every clip flat (ids, times in seconds and frames), and its exports. |
 | `timeline_frame` | Read | The picture at a time, as an image. |
 | `try_timeline_edit` | Read | Tries edits without saving: the result it would have, or the op that fails and why. |

@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: helmstudio API
-  version: 1.143.0
+  version: 1.147.0
   description: The HTTP API of helmstudio, served through its gateway. See the API overview for authentication, errors and live updates.
 servers:
   - url: http://localhost:8300
@@ -1342,7 +1342,7 @@ paths:
         - Takes and uploads
       operationId: studioListTakes
       summary: The caller's gallery, newest first (or by `order`), filtered and paginated
-      description: "Every take of the caller that is not deleted and (for an upload or an import) completed, newest first (`created_at`, then `id`). Filters combine with AND. `q`: every whitespace-separated word must occur, case-insensitively, in the a leading `@` of the word is ignored there), the workflow title or id (`made_with.workflow_title`, `workflow_id`) or the model id (`made_with.model.id`, which names its family). A `session_id` or `batch_id` that is unknown or another user's just matches nothing. A malformed filter value or cursor is 422. first, each part newest first), `name` (the title, case-insensitively, then newest first). A cursor belongs to its order: one from another order is 422. `stack`; a cursor belongs to its `stack` too. `source=magic`. whose titles match once their version or take marker is removed, and `name_key` lists one name group's members exactly."
+      description: "Every take of the caller that is not deleted and (for an upload or an import) completed, newest first (`created_at`, then `id`). Filters combine with AND. `q`: every whitespace-separated word must occur, case-insensitively, in the a leading `@` of the word is ignored there), the workflow title or id (`made_with.workflow_title`, `workflow_id`) or the model id (`made_with.model.id`, which names its family). A `session_id` or `batch_id` that is unknown or another user's just matches nothing. A malformed filter value or cursor is 422. first, each part newest first), `name` (the title, case-insensitively, then newest first); (a video's or audio's `duration_s`, longest first, an image as 0, then newest first). A cursor belongs to its order: one from another order is 422. `stack`; a cursor belongs to its `stack` too. `source=magic`. whose titles match once their version or take marker is removed, and `name_key` lists one name group's members exactly."
       parameters:
         - name: kind
           in: query
@@ -1416,6 +1416,7 @@ paths:
               - oldest
               - starred
               - name
+              - longest
             default: newest
           description: The Gallery's sort
         - name: stack
@@ -2578,6 +2579,40 @@ paths:
         "503":
           $ref: "#/components/responses/Unavailable"
   /v1/studio/memory/{item_id}:
+    patch:
+      tags:
+        - Pipelines and batches
+      operationId: studioEditMemoryItem
+      summary: Edit one memory item's text (an example or a note); batches already started keep their snapshot
+      description: "`text` is trimmed (blank: 422); the item keeps its kind, key, takes and source."
+      parameters:
+        - name: item_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: Memory item UUID (unknown, another user's or malformed = 404)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MemoryPatch"
+      responses:
+        "200":
+          description: The item
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MemoryItem"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
     delete:
       tags:
         - Pipelines and batches
@@ -3487,7 +3522,7 @@ paths:
         - Assistant
       operationId: studioPatchAssistantThread
       summary: Switch the chat's Auto mode on or off
-      description: "Sets the chat's `auto` and sends a `thread` event. It applies from the chat's next input: a running turn reads it when the tab's results or a card's answer resume it. Another user's chat is 404."
+      description: "Sets the chat's `auto` and sends a `thread` event. It applies from the chat's next input: a running turn reads it when the tab's results or a card's answer resume it. (the Chats list's Rename): `title`, trimmed (blank: 422), is the chat's title from now on (its first message no longer names it). Another user's chat is 404."
       parameters:
         - $ref: "#/components/parameters/ThreadId"
       requestBody:
@@ -6205,6 +6240,32 @@ paths:
           $ref: "#/components/responses/AuthUnprocessable"
         "429":
           $ref: "#/components/responses/GatewayRateLimited"
+  /auth/session:
+    post:
+      tags:
+        - Auth
+      operationId: authNewSession
+      description: "`refresh_token` must be the live refresh token of the access token's own session (checked, not spent), so an access token alone can't become a 30-day session. Signing either out leaves the other. Kong rate-limits it per IP like sign-in."
+      security:
+        - ApiKey: []
+          BearerJWT: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/RefreshRequest"
+      responses:
+        "201":
+          description: A new session for the same user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Session"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "429":
+          $ref: "#/components/responses/GatewayRateLimited"
   /auth/signout:
     delete:
       tags:
@@ -8750,7 +8811,7 @@ components:
         - host
         - memory_gb
       additionalProperties: false
-      description: A local server the pipeline uses, and the memory the host reserves for it (always, while the provider is enabled)
+      description: A local server the pipeline uses, and the memory the host reserves for it (while the provider is enabled and its port answers studio's 5 s probe)
       properties:
         provider:
           type: string
@@ -15317,6 +15378,16 @@ components:
         created_at:
           type: string
           format: date-time
+    MemoryPatch:
+      type: object
+      required:
+        - text
+      additionalProperties: false
+      properties:
+        text:
+          type: string
+          minLength: 1
+          maxLength: 2000
     MemoryCreate:
       type: object
       required:
@@ -15533,7 +15604,7 @@ components:
           type: number
           minimum: 0.5
           maximum: 1024
-          description: "Server: declared; the host reserves it while enabled"
+          description: "Server: declared; the host reserves it while enabled and its port answers studio's 5 s probe"
         key_secret:
           type: string
           description: "Remote: the secret file's name"
@@ -17230,8 +17301,10 @@ components:
             - cap_look_at
             - answer
             - provider
+            - provider_limit
             - off
             - internal
+          description: "`resets_at` when its text names a time"
         text:
           type: string
           minLength: 1
@@ -17239,6 +17312,7 @@ components:
         resets_at:
           type: string
           format: date-time
+          description: When a per-user cap or a provider_limit lifts
         limit:
           type: integer
           minimum: 0
@@ -17356,7 +17430,7 @@ components:
                 window:
                   type: integer
                   minimum: 1
-                  description: "The model's chat window in tokens (AssistantSettings.window_tokens for this provider and model; until set the model's own: Claude 1000000, a server's reported one): the chip's Context"
+                  description: "The model's chat window in tokens (AssistantSettings.window_tokens for this provider and model; until set the model's own: Claude 1000000, a server's reported one; from alpha.12 at most 200000): the chip's Context"
             - type: "null"
         web_search:
           type:
@@ -17478,12 +17552,15 @@ components:
           description: Pass as `cursor` for the next page; null on the last page
     AssistantThreadPatch:
       type: object
-      required:
-        - auto
+      minProperties: 1
       additionalProperties: false
       properties:
         auto:
           type: boolean
+        title:
+          type: string
+          minLength: 1
+          maxLength: 120
     AssistantThreadCreate:
       type: object
       required:
@@ -17542,6 +17619,12 @@ components:
             type: string
             format: uuid
           description: Absent when none
+        files:
+          type: array
+          maxItems: 4
+          items:
+            $ref: "#/components/schemas/AssistantFileInfo"
+          description: Absent when none
       allOf:
         - if:
             properties:
@@ -17579,6 +17662,46 @@ components:
               items:
                 $ref: "#/components/schemas/AssistantEntry"
               description: The newest 200, oldest first
+    AssistantFile:
+      type: object
+      required:
+        - name
+        - text
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+          description: The file name, shown on the chip
+        text:
+          type: string
+          minLength: 1
+          maxLength: 60000
+          description: "Its text (a PDF: its pages text, read in the browser)"
+        pages:
+          type: integer
+          minimum: 1
+          maximum: 10000
+          description: "A PDF: its page count, shown on the chip"
+    AssistantFileInfo:
+      type: object
+      required:
+        - name
+        - chars
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 200
+        chars:
+          type: integer
+          minimum: 1
+          maximum: 60000
+        pages:
+          type: integer
+          minimum: 1
+          maximum: 10000
     AssistantPost:
       oneOf:
         - type: object
@@ -17608,6 +17731,13 @@ components:
                 type: string
                 format: uuid
               description: "Images you attached (pasted, dropped or picked with the paperclip, uploaded first): your own ready takes, else 422 `takes: <id> is not one of your takes`; shown above your words"
+            files:
+              type: array
+              minItems: 1
+              maxItems: 4
+              items:
+                $ref: "#/components/schemas/AssistantFile"
+              description: "Text files and PDFs you attached, read in the browser: at most 60000 characters of text in all, else 422 `files: at most 60000 characters in all`; stored on your entry (names and sizes) and sent to the model as data"
         - type: object
           required:
             - kind
@@ -19823,6 +19953,19 @@ components:
             - "null"
           maxLength: 60
           description: The model that wrote the name while `title_source` is model; null otherwise
+        from_board:
+          type: object
+          required:
+            - board_id
+            - name
+          additionalProperties: false
+          description: The Magic board this sequence was sent from (its latest send), absent when none or that board is deleted
+          properties:
+            board_id:
+              type: string
+              format: uuid
+            name:
+              type: string
     TimelineSummary:
       type: object
       required:

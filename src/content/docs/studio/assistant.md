@@ -1,6 +1,6 @@
 ---
 title: Assistant
-description: A chat that operates every screen of the app, asks before costly actions, reads images, keeps a film's shot list, and runs safe steps on its own in Auto mode.
+description: A chat that operates every screen of the app, asks before costly actions, reads pictures, sound and files, keeps a film's shot list, and runs safe steps on its own in Auto mode.
 sidebar:
   order: 10
 ---
@@ -160,12 +160,14 @@ board since it read it, the change says so, and the Assistant reads the board ag
 
 ![Pick-one cards in an answer: three options, the picked one checked](/screens/assistant-answers.jpg)
 
-## Attach takes and images
+## Attach takes and files
 
 - **@**: type `@` in the message box to pick from a list: **Skills** first, then **Elements**, **Takes** (newest
   first) and **Uploads**. Keep typing to search. A take goes in as a chip.
-- **Attach**: press the paperclip (**Attach an image**), paste an image, or drop one on the chat. PNG, JPEG or WebP. It
-  uploads to your Uploads first, then goes with your message, up to 8 at a time.
+- **Attach**: press the paperclip (**Attach a file**), paste, or drop files on the chat.
+  - Pictures (PNG, JPEG, WebP) and audio upload to your Uploads first, then go with your message: up to 8.
+  - Text files (txt, md, csv, json, srt, vtt, fountain, fdx, yaml) and PDFs go in as their text: up to 4.
+  - Video can't be attached yet.
 
 ![Media in an answer: a video take with Open and Use in…](/screens/assistant-media.jpg)
 

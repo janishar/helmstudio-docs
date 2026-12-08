@@ -1,82 +1,75 @@
 ---
-title: What's new in 0.1.0-alpha.11
-description: "Code shots: short films an AI writes as code, rendered frame by frame. Export settings with presets, Gallery name stacks, and Magic's Send and Export."
+title: What's new in 0.1.0-alpha.12
+description: "A redesigned studio, a star on every take, files for the Assistant, and a new Export dialog."
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.11 is out, released on 7 December 2026 as a pre-release. Get it from
+0.1.0-alpha.12 is out, released on 8 December 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs: [Install and run](/start/install/).
 
-## Code shots
+## A redesigned studio
 
-Videos drawn by code instead of a video model: titles, credits, maps, explainers and charts, in 16 styles. See
-[Code shots](/studio/code-shots/).
+Every screen is rebuilt to one design system: the rail, buttons, dialogs, menus and cards, and Create, Gallery, Magic,
+Timeline, Pipelines, Settings, Models and the Assistant.
 
-- An AI writes the page, you check its stills (**Fix** or **Render**), then it renders frame by frame at any even
-  size up to 4K, up to 60 fps and 20 minutes. In Create under **Video**.
-- **16 styles**, from Cutline titles and Brushtale ink wash to 3D pop-up books, shadow puppets, pixel art and map
-  journeys, plus **Free**: any look from the prompt, with an **Under** clip for overlays. A style browser with search
-  and moving previews.
-- **Your pictures and clips** as inputs: a photo's subject is restyled and animated, never drawn twice.
-- **Sound**: **Off**, **Music** or **Music + effects**, made on your own hosts.
-- **Edit** one line, or **Re-render** from its own code with no tokens: a new size, frame rate, length or text.
-- **In Magic**: a Code shot on a shot block, with the scene, cast and Look in its brief. See
-  [Code shots on Magic](/studio/magic/#code-shots).
-- **Style packs are plugins**, turned on by an admin in **Hub › Plugins**.
-- Any writer model: a provider, a local server or Your Claude subscription. Code shots and model shots join by stream
-  copy at export.
+- **Create**: the kinds are icons, and the page never scrolls.
+- **Settings**: Hub and System are now one [Settings](/studio/settings/), in three groups: **You**, **AI** and
+  **Studio**. Pages are at most 960 px wide, with icons in the left panel.
+- The rail answers a click at once.
 
-## Export settings
+## Star anywhere
 
-The Timeline's **Export** is one screen. See [Export](/studio/timeline/#export).
+A star on every take, clip, block and picker tile, and **Star** in every right-click menu. The Gallery's **Starred**
+filter and sort find them.
 
-- Presets: **Match sequence**, **YouTube 1080p**, **YouTube 4K**, **Reel 9:16** and **ProRes master**.
-- Chips: **Video** (**H.264**, **H.265** or **ProRes 422 HQ**; **.mp4** or **.mov**), **Size**, **Frame rate**,
-  **Quality**, **Audio**, **Range** (**Whole** or **In–out**) and **Runs on**.
-- The plan groups its reasons in one line each, such as **139 shots 480 × 864 · canvas 720 × 1280**, with the shot
-  numbers a click away.
-- Exports up to 32 GB.
+## The Assistant attaches files
+
+- Pictures, audio, text files (txt, md, csv, json, srt, fountain…) and the text of PDFs. Not video yet. See
+  [Attach takes and files](/studio/assistant/#attach-takes-and-files).
+- A provider's limit says why, such as **Claude limit reached · resets 4:30**.
+- A 200k-token window by default, and each screen sends only its own tools.
+- The floating Assistant's height drags.
+
+## Export dialog
+
+The Timeline's [Export](/studio/timeline/#export) is redesigned:
+
+- A preview strip: the first frame, length, size, frame rate and estimated file size.
+- Presets as tiles, settings as cards, and the plan's warnings as chips.
+- Big exports finish: the upload no longer encodes again.
 
 ![The Export dialog: the first frame with the length, the output size, frame rate and estimated file size, five preset tiles with YouTube 4K picked, the settings cards, and the plan: Re-encode and three warnings](/screens/timeline-export.jpg)
 
-## Magic: Send and Export
-
-- **Send to Timeline** makes the board's sequence once. While the board is unchanged, it opens that sequence instead
-  of making another.
-- **Export** opens the Export dialog over the board, on its sequence (sent first if the board changed). See
-  [Export](/studio/magic/#export).
-
 ## Elsewhere
 
-- **Gallery**: takes with nearly the same name (**shot_01_v2**, **shot_01_final**) stack together, with
-  **Stack names** next to **Stack**. See [Name stacks](/studio/gallery/#name-stacks).
-- **Timeline**: audio clips can go on A2 and run past the picture's end (cut and faded at export). Empty slots are
-  striped. **Browse gallery** offers sound too.
-- **The Assistant** can delete takes, with a card; uses the **Code shots** skill; and shows **Cache 30d**, the
-  model's 30-day cache rate. See [The Assistant](/studio/assistant/).
-- **Providers**: an **OpenAI-compatible** preset under **Local** for any local server. See
-  [Add a provider](/studio/settings/#add-a-provider).
-- **Your Claude subscription** pays for each tool call once, so code shots spend far fewer tokens.
-- **Vertical (9:16) media** keeps its shape in the Timeline, Magic, the Gallery and the pickers.
-- **Dropdowns** open helmstudio's own menu, in the browser and the Mac app.
-- **Fixed**: long exports no longer fail at the upload; a full-screen player seeks with ← and →; the Gallery's
-  **Audio** tab no longer keeps a selected picture.
-- The Assistant and [helm mcp](/mcp/tools/) can do all of the above.
+- **Code shots**: an `Effects:` line adds sound effects, such as a gull or waves, placed as cues. See
+  [Write the prompt](/studio/code-shots/#write-the-prompt). Cached prompt tokens count a tenth against the budget. A
+  code take names its prompt in **What went in**.
+- **Magic**: **Play** shows the transitions as **Send** makes them (wipe, fade through black, morph). The player
+  floats while the side panel stays open.
+- **Create**: audio and video inputs are named as such. **What went in** shows a song's lyrics, with **Copy**.
+- **Upscale** shows each model's peak memory against the host's budget.
+- **Local LLM servers** hold their memory only while they run.
+- **Mac app**: the studio runs over https with HTTP/2. **Connect Claude Code** in Settings adds helmstudio's MCP
+  server to Claude Code, signed in from the app.
+- **[helm mcp](/mcp/tools/)**: `upload` takes sound (WAV, MP3, M4A), and new tools `batch_control`, `stop_batch`,
+  `manage_timeline`, `delete_timeline` and `star_take`.
+- The Assistant and helm mcp can do all of the above.
 
-## Known limits in 0.1.0-alpha.11
+## Known limits in 0.1.0-alpha.12
 
-- Code shots render only on a Mac, not yet with the Windows and Linux `compose.yml`. 3D styles need a GPU host.
-- Code shots: a one-line text (such as narration) gets the credits' role and name boxes; the prompt's **Sound:** line
-  asks for music only, not effects.
-- A local model server's memory stays held on its host even while the server is off.
-- The Assistant takes only pictures as attachments.
+- The Assistant can't attach video yet.
+- Code shots: a one-line text (such as narration) gets the credits' role and name boxes. They render only on a Mac,
+  not yet with the Windows and Linux `compose.yml`; 3D styles need a GPU host.
 - The rest are as in 0.1.0-alpha.10.
 
 ## Earlier releases
 
+- **0.1.0-alpha.11:** [Code shots](/studio/code-shots/), videos an AI writes as code in 16 styles; Export settings
+  with presets; Gallery [name stacks](/studio/gallery/#name-stacks); and Magic's **Send** and **Export**.
 - **0.1.0-alpha.10:** Magic in a film's order: script, breakdown, [Look book](/studio/magic/#look-book),
   [sheets](/studio/magic/#sheets), [storyboard panels](/studio/magic/#storyboard-panels) and an animatic before any
   shot; **What went in** on every take; a one-screen block dialog; ACE-Step 1.5 XL sft; and 10-minute voice-overs.
