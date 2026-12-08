@@ -9,7 +9,7 @@ The Mixer is a multitrack mixer for your audio takes: songs, stems, voice and so
 with effects, sends and a fader. Split a song into stems, make part of it again with ACE-Step, then export the mix or
 send it to the Timeline or Magic.
 
-![The Mixer: the header with the mix's name, the track lanes with their clips under the ruler and sections, the console of channel strips with an FX bus, the master, and the Inspector](/screens/mixer.jpg)
+![The Mixer: six stem tracks with waveforms under the ruler, the console of channel strips with a Reverb bus, the master, and the Inspector on Vocals](/screens/mixer.jpg)
 
 ## The page
 
@@ -94,7 +94,7 @@ Each effect opens in a popup with an on switch and a reset icon.
 | **Delay** | **Time** (1/4, 1/8, 1/8., 1/16), **Feedback**, **Mix**, **Ping-pong** and **Tempo** (BPM). |
 | **Limiter** | **Ceiling** and **Release**. |
 
-![A track's EQ: the curve with coloured band dots, the band tiles, and the Freq, Gain and Q knobs](/screens/mixer-eq.jpg)
+![A track's EQ: the curve with eight numbered band dots, the band tiles, and the Freq, Gain and Q knobs](/screens/mixer-eq.jpg)
 
 In the EQ:
 
@@ -124,7 +124,7 @@ An FX bus strip shows its effect, its EQ, how many tracks send to it, **M**, **A
 **Rename**, **Colour ›**, **Effect ›**, **Mute**, **Automation**, **Turn off** and **Delete bus**. Right-click a send
 for **Post-fader**, **Pre-fader**, **Automation** and **Turn off**.
 
-![FX buses and sends: track strips with Reverb and Delay send rows, the FX bus strips, and the Inspector's Sends with Pre and Post](/screens/mixer-buses.jpg)
+![An FX bus: the Reverb bus strip, the master, and the Inspector with Reverb, Delay or Chorus, Room, Hall or Plate, Size, Mix, and the return's Volume and EQ](/screens/mixer-buses.jpg)
 
 ## Groups
 
@@ -173,7 +173,7 @@ clip; the rest of the mix stays.
 While it runs, the range shows its step and percent, such as **Repaint 42%**, with **×** to stop. The header says
 **Regenerated** or **Regenerate failed** when it ends.
 
-![Regenerate part: Repaint picked, the range's times, the style, the Via, Model and Takes chips, the estimate and Repaint](/screens/mixer-regenerate.jpg)
+![Regenerate part on a 16-second range of Vocals: Repaint picked, Snap, the style box, the Via song, XL turbo and 1 take chips, the estimate and Repaint](/screens/mixer-regenerate.jpg)
 
 ### Versions
 

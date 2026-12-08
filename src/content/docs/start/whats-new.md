@@ -26,7 +26,7 @@ A multitrack mixer, in the rail after Magic. See [Mixer](/studio/mixer/).
 - The master: loudness target, limiter, and A/B against the mastered mix or a reference.
 - **Export** the mix or its stems, **Send to Timeline** and **Send to Magic**.
 
-![The Mixer: the track lanes, the console of channel strips, the master and the Inspector](/screens/mixer.jpg)
+![The Mixer: six stem tracks with waveforms under the ruler, the console of channel strips with a Reverb bus, the master, and the Inspector on Vocals](/screens/mixer.jpg)
 
 ## Image → SVG
 
