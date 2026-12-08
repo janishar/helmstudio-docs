@@ -14,7 +14,8 @@ Build it from the repository:
 make -C cli build        # makes cli/bin/helm
 ```
 
-The [Mac app](/start/mac-app/) ships it at `/Applications/helmstudio.app/Contents/Resources/bin/helm`.
+The [Mac app](/start/mac-app/) ships it at `/Applications/helmstudio.app/Contents/Resources/bin/helm`. Its
+**Connect** for Claude Code signs `helm` in too. See [The helm command](/start/mac-app/#the-helm-command).
 
 `helm help` prints every command. Exit codes: 0 ok, 1 failed, 2 wrong usage.
 
@@ -27,7 +28,8 @@ The [Mac app](/start/mac-app/) ships it at `/Applications/helmstudio.app/Content
 | `helm logout` | Signs out. |
 
 The client's API key comes from `HELM_API_KEY`, or from the file given to `helm login`. The sign-in is kept in
-`~/.config/helm/config.json`; the key itself is never stored there. `helm` keeps one address, so it talks to one stack
+`~/.config/helm/config.json` (the Mac app's **Connect** keeps its own in `~/.config/helm/app.json`); the key itself is
+never stored there. `helm` keeps one address, so it talks to one stack
 at a time.
 
 ## Runs

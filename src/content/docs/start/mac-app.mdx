@@ -15,7 +15,7 @@ import { Steps, Aside } from '@astrojs/starlight/components';
 The app runs the whole studio on one Mac: the services in a small VM of their own, the model runners on the Mac's
 GPU, and the studio in one window. It brings its own VM and Docker tools, so you need neither Docker nor OrbStack,
 and it does not touch a Docker you already have. It can run beside the local and production stacks, on its own
-port: the studio is at `http://127.0.0.1:8310`.
+port: the studio is at `https://127.0.0.1:8320`.
 
 ## Requirements
 
@@ -119,7 +119,7 @@ Its menu:
 | **Open logs** | The app's log and one log per runner |
 | **Keep running** | On by default. Closing the window or Cmd+Q only hides the app; the studio keeps running. |
 | **Open at login** | Off by default |
-| **Settings…** (⌘,) | The VM's CPUs, memory and disk. See [Settings](#settings). |
+| **Settings…** (⌘,) | The VM's CPUs, memory and disk, and Claude Code. See [Settings](#settings). |
 | **Check for updates…** | Checks for a new version now |
 | **Quit** | Stops the runners, the services and the VM (about 25 seconds). Your takes and data stay. |
 
@@ -137,6 +137,8 @@ run on the Mac itself, not here.
 **Save** asks **Restart the VM now?** (running jobs stop). **Restart now** restarts it with the new values; **Later**
 keeps them for its next start.
 
+Under it, **Claude Code** connects helmstudio to Claude Code. See [Use it from Claude](#use-it-from-claude).
+
 ## Plugins
 
 The app ships the built-in [plugins](/plugins/): [Web search](/plugins/web-search/) and the
@@ -151,16 +153,48 @@ own Claude plan instead of a key, see [Your Claude subscription](/plugins/#your-
 
 ## Use it from Claude
 
-`helm` ships inside the app. Sign in once (it asks for the admin password), then add it to Claude Code:
+<Steps>
+
+1. Install [Claude Code](https://claude.com/claude-code) and sign in to it.
+2. In the app, choose **Settings…** (⌘,). Under **Claude Code**, press **Connect**.
+3. The row shows **Connected**. Open a **new** Claude Code session.
+
+</Steps>
+
+Claude Code now has helmstudio's [MCP tools](/mcp/tools/), signed in as you. If another helmstudio server is already
+in Claude Code, **Connect** asks to replace it. **Disconnect** signs that sign-in out and removes the server.
+
+A sign-in made with `helm login` comes first. If you signed in that way before, run `helm logout` to use the app's.
+
+| The row says | What to do |
+|---|---|
+| **Claude Code not found** | **Get it** opens Claude Code's page. Install it, then **Connect**. |
+| **Stack not running** | Wait for the studio to start, then **Retry**. |
+| **Sign-in failed** | Sign in to the studio window, then **Retry**. |
+
+### The helm command
+
+The same sign-in works for every [helm](/mcp/helm-cli/) command, so Claude Code can also run `helm` in its shell (for
+example `helm takes --starred`). `helm` is inside the app. To type it as plain `helm`, link it once:
+
+```sh
+mkdir -p ~/.local/bin
+ln -s /Applications/helmstudio.app/Contents/Resources/bin/helm ~/.local/bin/helm
+```
+
+`~/.local/bin` must be on your `PATH`.
+
+### Claude Desktop or another MCP client
+
+Connect only adds the server to Claude Code. For any other client, sign in by hand (it asks for the admin password),
+then add `helm mcp` with its absolute path. See [Use helmstudio from Claude](/mcp/).
 
 ```sh
 /Applications/helmstudio.app/Contents/Resources/bin/helm login --url http://127.0.0.1:8310 --email <admin email> \
   --api-key-file ~/Library/Application\ Support/helmstudio/stack/deploy/secrets/helm_api_key
-claude mcp add -s user helmstudio -- /Applications/helmstudio.app/Contents/Resources/bin/helm mcp
 ```
 
-`helm` keeps one address, so signing in to the app replaces a sign-in to another stack. More in
-[Use helmstudio from Claude](/mcp/).
+`helm` keeps one address, so signing in to the app replaces a sign-in to another stack.
 
 ## Build it yourself
 

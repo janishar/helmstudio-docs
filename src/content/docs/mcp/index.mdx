@@ -23,8 +23,9 @@ It calls the studio as you, with your `helm login`, so the agent sees only your 
    make -C cli build          # makes cli/bin/helm
    ```
 
-   With the [Mac app](/start/mac-app/), skip this: `helm` is inside the app at
-   `/Applications/helmstudio.app/Contents/Resources/bin/helm`.
+   With the [Mac app](/start/mac-app/) and Claude Code, skip the rest: press **Connect** in the app's **Settings…**
+   under **Claude Code**. See [Use it from Claude](/start/mac-app/#use-it-from-claude). For another client, `helm` is
+   inside the app at `/Applications/helmstudio.app/Contents/Resources/bin/helm`.
 
 2. Sign in once. Run this in a real terminal: it asks for your password.
 
@@ -85,6 +86,12 @@ It calls the studio as you, with your `helm login`, so the agent sees only your 
 4. In Claude Desktop, after the restart, Settings › Developer shows helmstudio as running.
 
 If your sign-in expires, run `helm login` again. The server picks up the new sign-in the next time it starts.
+
+## Use the CLI too
+
+The MCP server and the [helm CLI](/mcp/helm-cli/) are one program with one sign-in. Claude Code can run `helm`
+commands in its shell next to the MCP tools, for example `helm takes --kind video --limit 5` or
+`helm run <workflow_id> -o ~/Desktop`. Give it `helm`'s absolute path, or put `helm` on your `PATH`.
 
 ## Which tools ask first
 
