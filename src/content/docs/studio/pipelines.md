@@ -8,10 +8,16 @@ sidebar:
 The **Pipelines** screen is for work that runs without you: a workflow run once per row of a list, or a chain of
 steps that hands its takes from one workflow to the next.
 
-The screen lists your saved pipelines (search and filter them) and **Recent batches** (the newest four; **All
-batches** shows the rest, with a search field and **All**, **Running**, **Waiting for you**, **Paused**, **Done** and
-**Failed** chips). Select a pipeline to see its steps, the models it will load, its memory, and **Run**,
-**Open graph** and **Duplicate**. **Rename** and **Delete** are in the **⋯** menu by its title.
+The screen has two tabs, **Pipelines | Batches** (the Batches tab shows how many batches wait for you), a search
+field, **+ New** (a pipeline) and **New batch**.
+
+**Pipelines** lists your saved pipelines as cards, with **All**, **Agents** and **Running** chips. Select one to see
+its steps, the models it will load, **Remote calls**, its **Memory**, and **Run** and **Open**. **Duplicate**,
+**Rename** and **Delete…** are in the **⋯** menu by its title.
+
+**Batches** is one table of every batch (**Batch**, **Pipeline**, **State**, **Rows done**, **Started**), with
+**All**, **Running**, **Waiting**, **Paused**, **Failed** and **Done** chips. Each row has one main button for its
+state and a **⋯** menu (also on right-click).
 
 ## Pipelines
 
@@ -57,9 +63,9 @@ up to a cap, go to another node, or fail the row), and its **Trust**:
 one of the nodes it is wired to.
 
 On **Runs on · Auto**, a write, decide or agent node uses the default an admin sets in
-[Hub › In pipelines](/studio/hub/#default-model): the local text model unless changed. A judge on Auto keeps its
+[Settings › In pipelines](/studio/settings/#default-model): the local text model unless changed. A judge on Auto keeps its
 family's vision model. A node can name its own model instead, from the providers in
-[Hub › Providers](/studio/hub/#providers). A pipeline that names a remote model must have its **Remote calls** turned
+[Settings › Providers](/studio/settings/#providers). A pipeline that names a remote model must have its **Remote calls** turned
 on; Submit shows exactly what leaves the machine.
 
 ### Memory
@@ -69,7 +75,7 @@ Each pipeline keeps a memory:
 - **Judge examples**: takes you kept or rejected at a judge, with your note. This is how a judge learns your taste.
 - **Notes**: short facts a memory or agent node wrote, or that you typed.
 
-Open it with **Open memory**. Each item says where it came from and can be deleted. A batch reads the memory as it
+Open it from the **Memory** row in the pipeline's panel, or **Open memory** on the graph. Each item says where it came from and can be deleted. A batch reads the memory as it
 was when the batch started; changes count from the next batch.
 
 ## Batches
@@ -78,7 +84,7 @@ A batch runs one workflow or one pipeline once per row.
 
 To start one:
 
-1. Choose **New batch**, or **Run** on a pipeline.
+1. Choose **New batch**, or **Run** on a pipeline (**⌘+Enter** runs the selected one).
 2. Pick a **Workflow** or a **Pipeline**. For a workflow, set its base settings as on Create.
 3. Choose where the rows come from:
    - **Lines**: one value per line.
@@ -96,7 +102,7 @@ cell to see its takes; a judge's cell shows its verdict and the first check that
 - **Retry failed** runs the failed rows again.
 - **Run again** starts a new batch from the same rows. For a pipeline, choose **Same decisions** or **Decide again**
   (every judge, write and decide asks its model again).
-- **Open in gallery** shows a row's takes in the Gallery.
+- A row's menu has **Open row**, **Open takes** (its takes in a full-screen viewer), **Pick** and **Retry**.
 - Click a row's number to open its execution view: the graph as that row ran it, each step's runs and takes, and
   each decision with its reasons.
 
@@ -114,7 +120,7 @@ take full screen.
 
 ## The director chat
 
-A pipeline with a director agent has a chat. Open it with **Chat with director** on the batch.
+A pipeline with a director agent has a chat: **Chat with director** is the side panel of its batch.
 
 The director wakes when you send a message or when a row finishes. You can ask it questions, or tell it which rows to
 add or change. Every row it adds or changes goes through the same checks as Submit; a rejected row is answered in the

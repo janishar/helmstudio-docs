@@ -42,20 +42,21 @@ port: the studio is at `http://127.0.0.1:8310`.
 
 1. Open helmstudio from Applications.
 
-2. A list of steps runs: **Check this Mac**, **Start the VM**, **Download the images**, **Make the secrets**,
-   **Set up the runners**, **Start**. It takes about 5 minutes on a Mac that has never fetched them. The images step
-   labels both sizes, for example **0.4 of 0.6 GB download · 2.5 GB on disk**.
+2. **Models folder**: the default is `~/helmstudio-models`; **Choose** picks an existing folder. Press **Continue**.
 
-3. Set the admin account: an email and a password of 12 characters or more, with no quote. This is your sign-in to
-   the studio. It is kept only in the app's folder.
+3. **Your account**: an email and a password of 12 characters or more, with no quotes. It becomes the studio's
+   admin and is kept only in the app's folder. Press **Continue**.
 
-4. Choose the models folder. The default is `~/helmstudio-models`; **Choose…** picks an existing folder.
+4. A list of steps runs: **Check this Mac**, **Start the VM**, **Download the images**, **Make the secrets**,
+   **Set up the runners**, **Start**, with **Step N of 6 · about N min left**. It takes about 5 minutes on a Mac that
+   has never fetched them. The images step labels both sizes, for example **0.4 of 0.6 GB download · 2.5 GB on disk**.
 
-5. The studio window opens. Sign in with the admin account.
+5. The studio window opens, already signed in with your account.
 
 </Steps>
 
-If a step fails, the screen says which one. **Show log** opens its log; **Try again** goes on from that step.
+If a step fails, the screen says **Step N failed** with the last log lines. **Show log** opens its log; **Try again**
+goes on from that step.
 
 Every later open shows the start screen for about a minute (VM, services, runners), then the studio.
 
@@ -72,31 +73,31 @@ The app checks for a new release when it opens and every 24 hours. While it is a
 To check now, choose **Check for updates…** in the menu bar menu.
 
 When a new version is out, a small window says so (for example **0.1.0-alpha.11 is out**), with your version, the
-download size, what changed and a **Release notes** link. The menu shows **Update to …** and the menu bar icon gets a
+new one, the download size, what changed and a **Release notes** link. The menu shows **Update to …** and the menu bar icon gets a
 small blue dot.
 
 <Steps>
 
 1. Press **Install**. Nothing downloads before you do. **Later** closes the window; the menu keeps the update.
 
-2. The window shows **Updating to …**: **Download** with its progress, then **Check**, which checks the download
-   against the release's SHA256 (**SHA256 ok**). **Cancel** stops the download and deletes it.
+2. The window shows **Installing …**: **Download** with its progress, then **Check SHA256**, which checks the
+   download against the release's SHA256. **Cancel** stops the download and deletes it.
 
-3. **Ready to install**: press **Restart**. The app quits, swaps itself and opens again. The studio is offline for
-   about a minute.
+3. At **Install**, press **Restart**. The app quits, swaps itself and opens again. The studio is offline for about
+   a minute.
 
 </Steps>
 
-The first open after an update shows **Updating helmstudio**: VM, **Update the images** (with a progress bar for the
+The first open after an update shows **Updating**: VM, **Update the images** (with a progress bar for the
 new images), Services, Runners (the new runner code and packages), then **Remove old images**, which says how much
 it freed. The old images are removed only once the new version runs; if a step fails, they stay and the next open
 tries again. Your takes, models and settings stay.
 
-If something goes wrong, the window says so and nothing changes ("Nothing changed. You still have …"):
+If something goes wrong, the window says so and nothing changes (**Still on …**):
 
 | Message | Means |
 |---|---|
-| **Could not check for updates** | GitHub could not be reached. Check the internet connection and press **Try again**. |
+| **Could not check** | GitHub could not be reached. Check the internet connection and press **Try again**. |
 | **Download failed** | The download stopped. Check the internet connection and press **Try again**. |
 | **Check failed** | The download does not match its SHA256. It was deleted. **Try again** downloads it again. |
 | **Cannot install here** | The app runs from a place it cannot change, such as the `.dmg` itself. Drag it to Applications, open it from there, then update. |
@@ -124,13 +125,14 @@ Its menu:
 
 ## Settings
 
-**Settings…** (⌘,) sets the small VM that runs helmstudio's services. The models run on the Mac itself, not here.
+**Settings…** (⌘,) sets the **Virtual machine** that runs helmstudio's services, with a − and + for each. The models
+run on the Mac itself, not here.
 
 | Setting | Default | Range |
 |---|---|---|
 | **CPUs** | 4 | 2 to this Mac's cores |
-| **Memory (GB)** | 2 | 2 to this Mac's memory less 4 GB |
-| **Disk (GB)** | 60 | From its size now up to the free space. It can only grow. |
+| **Memory** (GB) | 2 | 2 to this Mac's memory less 4 GB |
+| **Disk** (GB) | 60 | From its size now up to the free space. It can only grow. |
 
 **Save** asks **Restart the VM now?** (running jobs stop). **Restart now** restarts it with the new values; **Later**
 keeps them for its next start.
@@ -143,7 +145,7 @@ is on, and starts again each time you open the app. Your own plugins go in `~/.h
 
 ## Remote models
 
-Remote model providers are on in the app. In [Hub](/studio/hub/) › **Providers**, pick a provider and paste its key.
+Remote model providers are on in the app. In [Settings › Providers](/studio/settings/#providers), pick a provider and paste its key.
 Remote providers only power text jobs, such as the [Assistant](/studio/assistant/) and pipeline agents. To use your
 own Claude plan instead of a key, see [Your Claude subscription](/plugins/#your-claude-subscription).
 

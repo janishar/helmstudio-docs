@@ -23,12 +23,12 @@ sheet guide and an edit checklist.
 
 ## Turn a skill on
 
-Skills are off until an admin turns them on, like every plugin. The Magic director is the exception: it is always on, and its switch in **Hub › Assistant** shows on and greyed.
+Skills are off until an admin turns them on, like every plugin. The Magic director is the exception: it is always on, and its switch in **Settings › Assistant** shows on and greyed.
 
-1. Open **Hub** in the rail, on the **Assistant** tab.
+1. Open **Settings › Assistant**.
 2. Under **Skills**, turn the skill on.
 
-To see when a skill is used, its files and how many recipes it has, click it in **Hub › Plugins**. Its status there
+To see when a skill is used, its files and how many recipes it has, click it in **Settings › Plugins**. Its status there
 reads **On**.
 
 Once on, every user's Assistant can use it.
@@ -54,8 +54,8 @@ You can add a skill without updating helmstudio:
 1. Make a folder named after the skill, with a `plugin.json` and a `SKILL.md` (see
    [Write a plugin](/plugins/writing-a-plugin/#a-skill)).
 2. Drop the folder, or a `.zip` of it, into `~/.helm/plugins/`.
-3. It appears in **Hub › Plugins** within a few seconds, **Off**. Press **Rescan** if you don't want to wait.
-4. Turn it on in **Hub › Assistant**.
+3. It appears in **Settings › Plugins** within a few seconds, **Off**. Press **Rescan** if you don't want to wait.
+4. Turn it on in **Settings › Assistant**.
 
 **Your copy wins.** A skill of yours with the same name as a built-in one is used instead of it. If your copy is
 broken or needs a newer helmstudio, the built-in one stays in use and its row says why, for example "Your copy is

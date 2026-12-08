@@ -58,7 +58,7 @@ The Timeline's **Export** is one screen. See [Export](/studio/timeline/#export).
 - **The Assistant** can delete takes, with a card; uses the **Code shots** skill; and shows **Cache 30d**, the
   model's 30-day cache rate. See [The Assistant](/studio/assistant/).
 - **Providers**: an **OpenAI-compatible** preset under **Local** for any local server. See
-  [Add a provider](/studio/hub/#add-a-provider).
+  [Add a provider](/studio/settings/#add-a-provider).
 - **Your Claude subscription** pays for each tool call once, so code shots spend far fewer tokens.
 - **Vertical (9:16) media** keeps its shape in the Timeline, Magic, the Gallery and the pickers.
 - **Dropdowns** open helmstudio's own menu, in the browser and the Mac app.
@@ -95,8 +95,8 @@ The Timeline's **Export** is one screen. See [Export](/studio/timeline/#export).
   host, a one-panel rail, and clearer error states.
 - **0.1.0-alpha.5:** a movable [Assistant](/studio/assistant/#move-it), setting popups and **All settings** on
   [Create](/studio/create/), **Clone** and self-named sequences on the [Timeline](/studio/timeline/), helmstudio's own
-  right-click menus across the app, and host memory **Automatic** or **Custom** in [System](/studio/system/#hosts).
-- **0.1.0-alpha.4:** [Hub](/studio/hub/) and [System](/studio/system/) in the rail for admins, the
+  right-click menus across the app, and host memory **Automatic** or **Custom** in [Settings › Hosts](/studio/settings/#hosts).
+- **0.1.0-alpha.4:** Hub and System (now [Settings](/studio/settings/)) in the rail for admins, the
   [Assistant](/studio/assistant/) for everyone with a one-step setup, a default model for pipelines (**Hub › In
   pipelines**), your Claude subscription with no key to paste, and install on Windows and Linux with Docker (one
   `compose.yml` per release; Windows is untested).

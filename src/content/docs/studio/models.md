@@ -5,7 +5,8 @@ sidebar:
   order: 7
 ---
 
-The **Models** screen has two tabs: **Models** and **LoRAs**. Everyone can see both. Only admins download or delete
+The **Models** screen has two tabs, **Models** and **LoRAs**, with search, a **Host** picker and, for admins, a
+**Downloads** chip while a download runs. Everyone can see both. Only admins download or delete
 model weights.
 
 For what each model is good at and its settings, see the [model pages](/models/).
@@ -31,14 +32,14 @@ Select a variant to see its folder, its parts and their sizes, and its state on 
   until the drive is back. See [Model folders](#model-folders).
 - A download in progress shows its progress.
 
-The host filter (**All hosts**) shows one machine at a time. Runs go only to a machine that has the weights; see
+The **Host** picker (**All hosts**) shows one machine at a time. Runs go only to a machine that has the weights; see
 [Run on](/studio/create/#run-on).
 
 ## Model folders
 
 A host can keep models in more than one folder, for example a folder on the Mac and an external drive. When a host
-has more than one, the Models screen shows a **Folders** strip for it: each folder's name, path and free space, and
-a **Downloads** tag on the folder new downloads go to.
+has more than one, the header shows a **Folders** chip for it. Its menu lists each folder with its free space and a
+**Downloads** tag on the folder new downloads go to.
 
 - A host chip shows which folder its copy is in, and **also on …** when another folder has a second copy.
 - Select a variant: **Copies on** the host, in the side panel, lists each copy, the one **used** and any **spare**.
@@ -54,12 +55,13 @@ part from the Mac.
 
 ### Edit the list (admins)
 
-1. Choose **Edit…** on the Folders strip.
-2. Drag the folders into the order you want, or use the row's right-click menu: **Move up** and **Move down**.
+1. Open the **Folders** chip and choose **Edit…**.
+2. Drag the folders into the order you want, or use a folder's entry in the chip's menu: **Move up** and **Move
+   down**.
 3. Pick the folder downloads go to with its **Downloads** choice (or **Use for downloads** in its menu). The order
    and the downloads folder are separate.
-4. To add a folder, type its path as the host sees it (absolute, or starting with `~/`), or press **Browse…** in the
-   Mac app. The host checks that it exists; the downloads folder must also be writable.
+4. To add a folder, type its path as the host sees it (absolute, or starting with `~/`) and press **Add**, or press
+   **Browse…** in the Mac app. The host checks that it exists; the downloads folder must also be writable.
 5. Press **Save**. The host looks through its folders again.
 
 A host takes up to 8 folders. **Remove** (✕, or **Remove…** in its menu) takes a folder off the list only; its files stay on disk. The last
@@ -74,18 +76,18 @@ not mounted shows as not connected.
 ## Download a model (admins)
 
 1. Select the variant, or an add-on.
-2. Choose **Download…**.
-3. Check where it goes (**To host**, and **Folder** when the host has more than one), its **Size** and the free
-   space, and read the licence text. The downloads folder is picked first; an unplugged folder is greyed.
-4. Tick **I accept this licence**. Some licences are non-commercial: read them.
-5. Start the download. It runs on that machine, and the list shows its progress.
+2. Choose **Download** in the side panel (or **Download…** in the variant's right-click menu).
+3. Check where it goes (the host, and **Folder** when the host has more than one), its size and the free space, and
+   read the licence text. The downloads folder is picked first; an unplugged folder is greyed.
+4. Tick **Accept licence**. Some licences are non-commercial: read them.
+5. Press **Download**. It runs on that machine, and the list shows its progress.
 
 Each machine downloads its own copy. To put a model on a second machine, download it again with that machine chosen.
 
 Some weights are gated on Hugging Face (LTX-2.5, for example). The dialog says so; the machine then needs a Hugging
 Face token. See [Hosts](/start/hosts/).
 
-To free disk space, choose **Delete from host**. When the model is in more than one folder of that host, pick which
+To free disk space, choose **Delete…**. When the model is in more than one folder of that host, pick which
 copy to delete, or **Both**. Each copy shows the space it gives back and the free space after; the copy in use is
 marked. A copy that is loaded or used by a run can't be deleted until it is free; the spare copy can always go.
 

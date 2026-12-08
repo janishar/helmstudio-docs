@@ -62,7 +62,7 @@ run is tried once more on another eligible host, or it fails with the reason.
 
 ## Memory settings
 
-An admin sets each host's memory in [System](/studio/system/) › **Hosts**. The settings apply to every runner on that host.
+An admin sets each host's memory in [Settings › Hosts](/studio/settings/#hosts). The settings apply to every runner on that host.
 
 | Setting | What it does |
 |---|---|
@@ -90,7 +90,7 @@ The stack runs in Docker and the runners run on the machine itself, from a clone
 
 - With the Docker stack the host is named `gpu` (`HELMSTUDIO_GPU_HOST` in `.env` names it otherwise). From source it
   is the name you give `make up GPU_HOSTS=<h>`.
-- [System](/studio/system/) › **Hosts** lists the host with its GPU and memory once its runners are up. Download models
+- [Settings › Hosts](/studio/settings/#hosts) lists the host with its GPU and memory once its runners are up. Download models
   to it in [Models](/studio/models/), or with `helm model pick --host <h>`.
 - To stop the host cleanly, run `make runners-nvidia-stop` on it. A host that drops off goes offline after about 30
   seconds.
@@ -149,7 +149,7 @@ TLS, with its own credentials. Its weights stay on its own disk.
 
    MiniMax H3 video and ZONOS3 need the `native` runner too: build and start with `--profile native`.
 
-6. **Check it in the studio.** [System](/studio/system/) › **Hosts** lists the new host with its GPU and memory.
+6. **Check it in the studio.** [Settings › Hosts](/studio/settings/#hosts) lists the new host with its GPU and memory.
    Download models to it in [Models](/studio/models/), or with `helm model pick --host <h>`.
 
 </Steps>

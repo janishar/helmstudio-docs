@@ -73,10 +73,10 @@ Production publishes its own ports, on `127.0.0.1` only:
 ## The admin and secrets
 
 - The admin comes from `auth_service/.env`. Its password is set only when the account is first made; change it later
-  in the app's [Settings](/studio/settings/), and the change survives a restart.
+  in the app's [Settings › Account](/studio/settings/#password), and the change survives a restart.
 - Production's secrets live in `deploy/secrets-prod/`. `make prod` makes them once and never overwrites them. The
   folder is ignored by git.
-- Keys for remote model providers, pasted in [Hub](/studio/hub/) › **Providers**, are kept in
+- Keys for remote model providers, pasted in [Settings › Providers](/studio/settings/#providers), are kept in
   `deploy/secrets-prod/providers/`.
 
 ## Use helm and MCP with production

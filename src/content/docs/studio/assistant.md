@@ -11,13 +11,14 @@ step on screen, where you can watch it.
 ## Open it
 
 Press **Assistant** in the rail, or **⌘J** (Ctrl+J). Every user has it. It opens over the right edge of any screen; on
-a phone it is a sheet at the bottom. For an admin, its header also has a **Hub** button.
+a phone it is a sheet at the bottom. For an admin, the header's **⋯** menu has **Settings**, which opens
+[Settings › Assistant](/studio/settings/#assistant).
 
 While it is closed or minimized, the rail's **Assistant** item shows a dot when it has something for you: yellow
 when a card waits for your answer, the accent colour for an answer you have not read yet.
 
-The **Sees** chips under its title say what it is reading now: the screen, the session, the workflow, Run on and
-your elements.
+A quiet line under its header names the screen it is reading, such as **Gallery**, and **this machine** when it runs
+on your own machine.
 
 ### Before it is set up
 
@@ -28,8 +29,8 @@ with.
 
 | You are | Not set up | Off |
 |---|---|---|
-| An admin | **Set up the Assistant**, with the providers it runs on and **Set up**, which opens [Hub › Assistant](/studio/hub/#assistant). | **The Assistant is off**, with **Turn on**, which turns it on for everyone. |
-| Anyone else | **The Assistant isn't set up yet · Ask your admin to set it up.** No button. | **Your admin turned it off.** No button. |
+| An admin | Three example asks, the providers it runs on (**Claude**, **DeepSeek**, **Local**) and **Set up**, which opens [Settings › Assistant](/studio/settings/#set-it-up). | **Off**, with **Turn on**, which turns it on for everyone. |
+| Anyone else | **Not set up · Ask your admin**. No button. | **Off · Ask your admin**. No button. |
 
 The first time an admin signs in to a helmstudio that was never set up, the drawer opens by itself, once. Close it
 and set it up later from **Assistant** or **⌘J**.
@@ -38,17 +39,18 @@ and set it up later from **Assistant** or **⌘J**.
 
 | Control | What it does |
 |---|---|
-| **Full screen** (⇧⌘J, Ctrl+Shift+J) | The chat fills the window. Press it again, or **Esc**, to go back to the drawer. |
-| **Relaxed** / **Compact** | In full screen, Relaxed (the default) shows text and controls a little bigger; Compact is the drawer's size. |
-| **Minimize** | Shrinks it to a small bar at the bottom right, so you can work on the screen. The bar shows **Working** with **Stop**, **Waiting** when a step needs you, or a dot for a new answer. Click it to open the chat as you left it. |
+| **Full screen** (⇧⌘J, Ctrl+Shift+J) | In the header's **⋯** menu. The chat fills the window. Choose **Back to the drawer**, or press **Esc**, to go back. |
+| **Relaxed** | In full screen, in the **⋯** menu. On (the default) shows text and controls a little bigger; off is the drawer's size. |
+| **Minimize** | In the **⋯** menu. Shrinks it to a small bar at the bottom right, so you can work on the screen. The bar shows **Working** with **Stop**, **Waiting** when a step needs you, or a dot for a new answer. Click it to open the chat as you left it. |
 | **Esc** or **⌘J** | Closes it. The work keeps going. |
 
 The bar moves up rather than cover a **Generate** button.
 
 ### Move it
 
-Drag the drawer's header (or its bar) to float it anywhere on the screen. **Dock**, or a double-click on the header,
-puts it back at the right edge. helmstudio remembers the place for you in this browser. **Close** stays on screen
+Drag the drawer's header (or its bar) to float it anywhere on the screen, or choose **Float** in the **⋯** menu.
+**Dock**, or a double-click on the header, puts it back at the right edge. Drag a floating drawer's bottom edge to set
+its height. helmstudio remembers the place and height for you in this browser. **Close** stays on screen
 while a chip shows. When a page opens a side form (for example Edit or Add), a docked drawer minimizes to make room.
 
 ## What it can do
@@ -162,8 +164,8 @@ board since it read it, the change says so, and the Assistant reads the board ag
 
 - **@**: type `@` in the message box to pick from a list: **Skills** first, then **Elements**, **Takes** (newest
   first) and **Uploads**. Keep typing to search. A take goes in as a chip.
-- **Attach**: press the paperclip, paste an image, or drop one on the chat. It uploads to your Uploads first, then goes
-  with your message, up to 8 at a time.
+- **Attach**: press the paperclip (**Attach an image**), paste an image, or drop one on the chat. PNG, JPEG or WebP. It
+  uploads to your Uploads first, then goes with your message, up to 8 at a time.
 
 ![Media in an answer: a video take with Open and Use in…](/screens/assistant-media.jpg)
 
@@ -188,7 +190,7 @@ Some things always stay yours. The Assistant points at them but never does them:
 
 - Saving files to or from your disk.
 - Signing in or out, your password and your theme.
-- Admin changes in Hub and System: users, API keys, model providers, host pins and settings.
+- Admin changes in Settings: users, API keys, model providers, host pins and settings.
 - The licence tick when downloading a model, and the voice rights tick when cloning a voice.
 - Messages to a pipeline's director chat.
 
@@ -208,7 +210,7 @@ deletes their takes; on a saved item it deletes the item. **Stop** ends the answ
 When a step still asks, its card shows with a line saying why, such as "Auto stops here: deleting needs you" or "Auto
 paused · 40 of 40 takes this hour". While it works, a chip under the chat counts the takes it has used this hour.
 
-The caps are per user, per hour. The admin sets them in [Hub › Assistant](/studio/hub/#caps-per-user):
+The caps are per user, per hour. The admin sets them in [Settings › Assistant](/studio/settings/#caps-per-user):
 
 | Cap | Default |
 |---|---|
@@ -270,7 +272,7 @@ exactly.
 
 ## Steer or stop it
 
-You do not have to wait for it to finish. While it works, the message box reads **Steer the answer…**: type and press
+You do not have to wait for it to finish. While it works, the message box reads **Steer…**: type and press
 **Enter** to steer the answer it is giving now. Your message waits at the bottom of the chat until the Assistant
 reads it at its next step.
 
@@ -285,17 +287,19 @@ While it works, a bubble at the bottom of the chat counts the seconds: **Thinkin
 - A failed step or a provider's error shows in plain words. **Details** opens the raw text.
 - If the model gives a broken answer twice, the chat says "The model gave a broken answer twice." **Retry** sends your
   last message again.
-- If you reach a per-user cap, the message box stays shut until the cap resets.
+- If you reach a per-user cap, the message box stays shut until the cap resets (**Daily limit · back at …**).
+- If your Claude subscription reaches its usage limit, the chat says **Claude limit reached · resets …** with the
+  time, and the message box stays shut until then.
 
 ## Chats and memory
 
-- **Chats** lists your conversations. **New chat** starts another. Type in its search field to find a chat by its
-  words, older ones too.
+- The chats icon in the header lists your conversations. **New chat** starts another. Type in its search field to find
+  a chat by its words, older ones too.
 - The Assistant remembers useful things across chats, such as your preferences and what worked. It shows a
   "Remembered: …" line with **Undo** when it saves one. Memories are in plain words.
-- **Memory** lists everything it remembers, in four tabs: **Likes**, **Projects**, **Worked** and **Chats**. Long items
-  are cut with a chevron to show all. Each item's **⋯** menu has **Edit** and **Delete**. **Clear all** removes
-  everything.
+- **Memory** (the brain icon in the header, or [Settings › Memory](/studio/settings/#memory)) lists everything it
+  remembers, in four tabs: **Likes**, **Projects**, **Worked** and **Summaries**. Long items are cut with a chevron to
+  show all. Each item's **⋯** menu has **Edit** and **Delete**. **Clear all** removes everything.
 
 If the chat is open in two browser tabs, only one acts; the other is **Read-only** until you press **Continue here**.
 
@@ -318,7 +322,7 @@ guessing.
 
 Skills are guides for a task, such as animation or cinematic film-making. The Assistant reads one when your ask
 fits, and a line "Using skill: …" says so. To make it use one, type `@` and pick it from **Skills**. An admin turns
-skills and tools on in [Hub › Assistant](/studio/hub/#assistant). See [Skills](/plugins/skills/).
+skills and tools on in [Settings › Assistant](/studio/settings/#assistant). See [Skills](/plugins/skills/).
 
 ## Long chats
 
@@ -328,12 +332,12 @@ of the chat for the model until the next fold.
 
 The start of each request stays the same from call to call, so providers that cache prompts (such as DeepSeek and
 OpenAI) read most of it from their cache: answers come faster and cost less. The admin sets each model's chat window
-and sees the cache hit rate in [Hub › Assistant](/studio/hub/#what-you-can-set).
+and sees the cache hit rate in [Settings › Assistant](/studio/settings/#what-you-can-set).
 
 ## Its model
 
-The Assistant runs on a text model your admin picks in [Hub › Assistant](/studio/hub/#set-it-up), from the
-providers in [Hub › Providers](/studio/hub/#providers). It can be a local server on your own network or a
+The Assistant runs on a text model your admin picks in [Settings › Assistant](/studio/settings/#set-it-up), from the
+providers in [Settings › Providers](/studio/settings/#providers). It can be a local server on your own network or a
 remote provider.
 
 With a remote provider, your messages and the screen summary go to that provider. If its model sees images, the

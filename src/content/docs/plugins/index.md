@@ -1,6 +1,6 @@
 ---
 title: Plugins
-description: Plugins add Assistant tools, skills, model providers and code shot styles to helmstudio. An admin turns each one on in Hub.
+description: Plugins add Assistant tools, skills, model providers and code shot styles to helmstudio. An admin turns each one on in Settings.
 sidebar:
   order: 1
 ---
@@ -32,33 +32,33 @@ adds **Edit** to the Gallery (crop, trim, resize and more) and the same edits fo
 The studio reads the plugins when it starts, when you press **Rescan**, and when `~/.helm/plugins/` changes. A new
 plugin is always added **Off**.
 
-## Hub › Plugins
+## Settings › Plugins
 
-Plugins are managed in [Hub](/studio/hub/), on the **Plugins** tab. Only admins see Hub.
+Plugins are managed in [Settings › Plugins](/studio/settings/#plugins). Only admins see it.
 
 ![Settings › Plugins: every plugin with its kind and status, and the picked plugin's details](/screens/plugins.jpg)
 
-The list shows each plugin with its **Kind**, what it **May do** and its **Status**. Click a row to open its side
-panel: its version, source and author, what it may do, any disclaimer, and, by kind, its tools, models, files or
+Each row shows the plugin's kind, its status and one line of what it does. Click a row to open its side panel:
+its version, source and author, what it may do, any disclaimer, and, by kind, its tools, models, files or
 recipes.
 
 | Control | What it does |
 |---|---|
 | **Rescan** | Reads the plugin folders again. It says what is new, for example "1 new plugin: Web search. It stays Off." |
 | **Add plugin** | Shows where plugins come from: **Built in** or **Yours** (`~/.helm/plugins/`). |
-| **Remove** | Drops the plugin from the list, with any provider made from it. The folder stays, so a **Rescan** finds it again, off. |
+| **Remove…** (in a row's **⋯**) | Drops the plugin from the list, with any provider made from it. The folder stays, so a **Rescan** finds it again, off. |
 
-This tab has no on/off switch for Assistant tools and skills. Their rows say **Turned on in Hub › Assistant**.
+There is no switch here for Assistant tools and skills. Their side panel says **Turned on in Settings › Assistant**.
 
 ## Turn a plugin on
 
 Assistant tools and skills:
 
-1. Open **Hub** in the rail, on the **Assistant** tab.
+1. Open **Settings › Assistant**.
 2. Turn on the tool under **Tools**, or the skill under **Skills**.
 
-To read what a plugin **May do** first, click it in **Hub › Plugins**. A model provider plugin keeps its own switch,
-in its side panel on the **Plugins** tab.
+To read what a plugin **May do** first, click it in **Settings › Plugins**. A model provider plugin keeps its own switch,
+in its side panel in **Plugins**.
 
 A plugin that is off is never called. Turning it off takes effect at once: the Assistant's next message no longer
 has its tools.
@@ -103,7 +103,7 @@ command to run, with **Copy** and **Try again**.
 When a model provider plugin is on and running, its side panel offers **Add as provider**. Paste the key (the panel
 says where to find it) and press **Add**; helmstudio checks it and adds the provider. Its row then says **Added**,
 with **Open in Providers** and **Open Assistant** in the side panel. Pick it for the Assistant in
-[Hub › Assistant](/studio/hub/#set-it-up).
+[Settings › Assistant](/studio/settings/#set-it-up).
 
 ## Your Claude subscription
 
@@ -117,9 +117,9 @@ A model provider plugin, in the Mac app from 0.1.0-alpha.3. It answers with your
 - **Personal:** only you see and use its provider, never other accounts. It is not offered as the pipelines model.
 - helmstudio never reads or stores your Claude credentials. It runs your own, unmodified `claude`.
 
-To use it, open **Hub › Assistant**, pick **Your Claude subscription** under **Who answers**, pick a model and save.
-That turns the plugin on and adds its provider. You can also turn it on in **Hub › Plugins** and press **Add as
-provider** in its side panel.
+To use it, open **Settings › Assistant**, pick **Your Claude subscription** under **Who answers**, pick a model and save.
+That turns the plugin on and adds its provider. You can also turn it on in **Settings › Plugins** and press **Add as
+provider** in its side panel (or its **⋯** menu).
 
 :::caution[Personal use only]
 Personal use only. Runs your own Claude login and plan, for you only. Never shared with other accounts.

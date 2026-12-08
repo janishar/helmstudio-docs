@@ -16,22 +16,24 @@ board. When it plays right, **Export** makes a video, and **Send to Timeline** o
 Magic is in the rail after **Create**. The board fills the page's height; its lanes scroll inside it.
 
 - **Top bar**: the board's name (open it to switch boards, search them or make a new one), its size, frame rate and
-  length (click it to change the [canvas](#change-the-size-or-frame-rate)), **Snapshots**, **History**, **Sends**, the
-  **Undo** and **Redo** icons, the **Send to Timeline** icon, and **Export**.
-- **Strip**: under the top bar once the board has scenes, assets or frames, each stage with its count: **Script ›
-  Breakdown › Look › Sheets › Storyboard › Animatic › Shots**. The next stage to do is ringed; click one to go there.
-- **Tools**: **Snap**, **Insert** or **Overwrite**, **+ Lane**, **Look** (the board's [Look book](#look-book), with its
-  colours), the side panel toggle, **Play**, **Run board** with
-  its estimate (such as **· ≈ 1:35**), **Stop runs (N)** while anything is queued or running, and the zoom group
-  (zoom out, a slider, zoom in, the span in view, **Fit**).
+  length (click it to change the [canvas](#change-the-size-or-frame-rate)), the **stage chip**, **Versions**, the
+  **Undo** and **Redo** icons, and **Send ▾** (**Send to Timeline**, **Open in Timeline**, **Export**).
+- **Stage chip**: the first stage not done, with its count, such as **Storyboard 0/5**. Click it for every stage:
+  **Script**, **Breakdown**, **Look**, **Sheets**, **Storyboard**, **Animatic**, **Shots**. Done ones are ticked; one
+  that can't start yet says why. Click a stage to open its page in the side panel.
+- **Tools**: **Snap**, **Insert** or **Overwrite**, **Lane**, **Look** (the board's [Look book](#look-book), with its
+  colours), the side panel toggle, **Play**, **Run N** with its estimate (such as **≈ 1:35**), **Stop** with the
+  number of runs while anything is queued or running, then at the right the warnings icon and the zoom icon (zoom
+  out, a slider, zoom in, the span in view, **Fit**).
 - **Assets row**: the board's characters, props, places and freeform assets, above the ruler. Click one to light up
   where it is used; double-click to open it.
 - **Lanes**: **Script** (always first), **Storyboard**, **Shots**, **Voice**, **Music**, **Sound**, and lanes you add
   and name yourself.
 - **Side panel**: the selected block's inputs, model, length, joins, ties and effects, with **Open** and **Run**.
-- **Player**: floats small at the bottom right of the window. Drag it, resize it or shrink it to a bar. Press **⛶**
-  or **F** for full screen; **Esc** comes back.
-- **Warnings**: an icon with a count at the bottom left when blocks need you. See
+- **Player**: floats small at the bottom right of the window. Drag it, resize it or shrink it to a bar. While the side
+  panel is open, **Float** and **Dock** move it between floating and the panel's top. Press **⛶** or **F** for full
+  screen; **Esc** comes back.
+- **Warnings**: a triangle icon with a count at the right of the tools when blocks need you. See
   [Blocks that need you](#blocks-that-need-you).
 
 Each board opens at the zoom and scroll you left it at, in this browser.
@@ -96,7 +98,7 @@ the size it was made at, such as **848 × 480**. Its menu has **Run again at 108
 6. Press **Next**, fill the request, then press **Generate**. A **Dialogue** or **Board frame** goes in as a draft
    with **Add**; open it to fill it.
 
-![Add at a point: the kinds, Length, Place and Make from The beam; then the request with Generate](/screens/magic-add.jpg)
+![Add at 0:11 on Storyboard: Frame, Copy, More kinds, Length, Insert and Add](/screens/magic-add.jpg)
 
 To place a take you already have, press **From Gallery** in Add, or right-click a lane and choose **From Gallery**.
 The take goes in at its own length.
@@ -190,7 +192,7 @@ The full-screen button opens a take big.
 
 ### Stop a run
 
-A running block's menu has **Stop** where **Run** was, and its dialog has **Stop** by the status. **Stop runs (N)** in
+A running block's menu has **Stop** where **Run** was, and its dialog has **Stop** by the status. **Stop** in
 the tools stops everything on the board, after you confirm. A queued run drops at once; a running one stops at its
 next safe point. Takes already made stay.
 
@@ -239,7 +241,9 @@ then upscale** in [Canvas](#change-the-size-or-frame-rate).
 ### What went in
 
 Right-click a block, a drawn panel or a take for **What went in**: the prompt sent, every picture, video and sound
-sent with its tag (a sheet cut is named, such as **Mara · back view**), the model, LoRAs, size, seed and render time.
+sent with its tag (a sheet cut is named, such as **Mara · back view**), a song's lyrics, the model, LoRAs, size, seed
+and render time. **Copy** copies the prompt or the lyrics, **Copy all** everything, and **Reuse settings** opens
+Create with them.
 Click an input to see it big; a cut shows the whole sheet with its box. A panel or shot with no take yet shows
 **Model reads**: what it would send.
 
@@ -251,10 +255,10 @@ An upscaled or revoiced take also has **Compare with original**: a wipe between 
 
 ## Blocks that need you
 
-When a block failed, is out of date or no longer fits, a warning icon with a count shows at the board's bottom left:
+When a block failed, is out of date or no longer fits, a warning icon with a count shows at the right of the tools:
 amber, or red once any block failed. Nothing on the board moves.
 
-Click it to open the list. Each row has the block's picture, why it needs you and its fixes:
+Click it to open **To fix**. Each row has the block's picture, why it needs you and its fixes:
 
 - A failed or out-of-date block: **Retry**, **Open** or **Run**, or a take to pin (**Pin newest**, **Pin take**,
   **Unpin**).
@@ -263,7 +267,7 @@ Click it to open the list. Each row has the block's picture, why it needs you an
 - A shot made at another size or frame rate, in grey: **Run**, or **Run again at the new size** for all of them.
   These don't count in the amber warning; with only them the icon stays grey. Above your run limit it asks first.
 
-Click a block's name to select it on the board; right-click it for the block's menu. **Run all (n)** runs every block
+Click a block's name to select it on the board; right-click it for the block's menu. **Run all N** runs every block
 in the list that can run.
 
 ![To fix: six out-of-date frames, each with Run, and Run all 6](/screens/magic-warnings.jpg)
@@ -280,7 +284,7 @@ A board follows a film's order. Each stage feeds the next:
 6. **[Animatic](#animatic)**: play the panels with the sound.
 7. **Shots**, made from the panels.
 
-![A board in pre-production: the strip, the assets, four scenes, frames of panels and shots](/screens/magic-preprod.jpg)
+![A board in pre-production: the stage menu, the lanes, and the Sheets panel with Make 5 sheets](/screens/magic-preprod.jpg)
 
 The [Assistant](#with-the-assistant) works the same order and looks at each stage before the next.
 
@@ -352,7 +356,7 @@ asset's note and the scenes it is in. It is the asset's reference everywhere, ne
 A character's layout follows its body; pick another under **Layout**. A scene adds boxes it needs, such as **Running,
 side · Scene 2**, or **Clasp open** for a prop. With no scenes yet, a sheet comes out as the layout's boxes.
 
-![A fairy on the Flying layout: Wings spread, then Front, Back and Face](/screens/sheet-layouts.jpg)
+![@ezra's sheet: the turnaround, the Tall layout's 7 boxes, + Box, Redraft, Save as layout and Redraw sheet](/screens/sheet-layouts.jpg)
 
 ![The lighthouse's place sheet: Wide, Reverse, two scene boxes, Key area and Plan, then Redraw sheet](/screens/sheet-place.jpg)
 
@@ -515,7 +519,7 @@ views, joins, ties, effects, snapshots and sends.
 ## Run and GPU time
 
 Run one block with **Run**, everything up to a block with **Run up to here**, a lane with **Run
-lane**, or every block that needs it with **Run board**. Each shows the GPU time first.
+lane**, or every block that needs it with **Run N** in the tools. Each shows the GPU time first.
 
 The estimate comes from your own recent runs of that model and variant, or from the model's own figures when you have
 none. With neither, it says the time is unknown.
@@ -525,22 +529,26 @@ with no estimate, asks first with the time, in a small popover on the button you
 
 ## Snapshots and history
 
-- **Save snapshot** keeps a named point to come back to. **Restore** makes a new revision, so nothing is lost.
-- **History** lists the last 30 changes, by you, by the Assistant or by helmstudio, each with a summary. Pick one and
-  choose **Restore rev N**.
+**Versions** in the top bar opens one popover with three tabs:
+
+- **Snapshots**: **Save now** keeps a named point to come back to. **Restore** makes a new revision, so nothing is
+  lost. Right-click a snapshot to rename or delete it.
+- **History**: the last 30 changes, by you, by the Assistant or by helmstudio, each with a summary and its age.
+  **Restore** goes back to that one.
+- **Sends**: see [Send to Timeline](#send-to-timeline).
 
 ## Export
 
-**Export** opens the Timeline's [Export dialog](/studio/timeline/#export) over the board, on the board's sequence: its
+**Send ▾ › Export** opens the Timeline's [Export dialog](/studio/timeline/#export) over the board, on the board's sequence: its
 presets, chips, plan and progress. If the board changed since its last send, it is sent first; the button's line
 follows (sending, baking). Your last preset is picked.
 
 ## Send to Timeline
 
-The **Send to Timeline** icon (a clapperboard), beside Export:
+**Send ▾** in the top bar has **Send to Timeline**, **Open in Timeline** and **Export**:
 
-- If the board hasn't changed since a send, it opens that sequence (**Open in Timeline**). Nothing new is made.
-- Otherwise it opens the send dialog, which makes a **new sequence**, named like **The Last Tide · send 3**.
+- **Open in Timeline** opens the latest send's sequence. Nothing new is made.
+- **Send to Timeline** opens the send dialog, which makes a **new sequence**, named like **The Last Tide · send 3**.
 
 A send never changes an existing sequence, and the board stays as it is.
 
@@ -559,7 +567,7 @@ What goes:
 The dialog shows what goes where and how long baking takes. Press **Send**; a note shows while it bakes, with **Open
 in Timeline** when it is done.
 
-**Sends** lists every send with the board revision it came from. Its menu has **Open in Timeline**, **Restore board
+The **Sends** tab in **Versions** lists every send with the board revision it came from. A row's menu has **Open in Timeline**, **Restore board
 to rev N** and **Remove from list** (the sequence stays). You can keep up to 100 sequences; delete one on the
 [Timeline](/studio/timeline/) to send again.
 

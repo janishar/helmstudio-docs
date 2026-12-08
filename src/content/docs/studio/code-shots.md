@@ -26,11 +26,11 @@ Rendering runs on a Mac for now: Windows and Linux hosts can't render code shots
 
 ## Make one
 
-1. In [Create](/studio/create/), pick **Video**, then the **Code** model.
-2. Pick a **Style** (below).
+1. In [Create](/studio/create/), click the **Video** orb in the top bar, then open the workflow chip and pick **Code**.
+2. Pick a **Style** in the Inspector (below).
 3. Fill the style's **Options** and **Text**, and add its inputs.
 4. Write the prompt.
-5. Set **Size**, **fps**, **Length** and **Sound** on the chips.
+5. Set **Size**, **fps** and **Length** on the chips, and **Sound** and **Stills first** in the Inspector's options.
 6. Press **Generate**. The key shows the time and tokens first, such as **≈ 3 min · 90k tokens**.
 
 While it works, the steps show **Writing**, **Preview**, **Fixing** and **Rendering**, with tokens so far and the time
@@ -117,7 +117,7 @@ It is on by default for 3D styles and shots over 20 s; the toggle changes it per
 
 ## Music and effects
 
-The **Sound** chip: **Off**, **Music**, or **Music + effects**. Music comes from ACE-Step and effects from Stable
+The **Sound** option (first in the Inspector's options): **Off**, **Music**, or **Music + effects**. Music comes from ACE-Step and effects from Stable
 Audio, timed to the page's cues and mixed under the shot. Each style has its own music line; a `Sound:` line in the
 prompt replaces it. Over an **Under** clip, the music plays at half under the clip's sound.
 
@@ -134,10 +134,11 @@ Tokens count toward the Assistant's daily caps. Re-rendering costs 0 tokens.
 
 ## Edit or re-render
 
-A code take has the **Code** mark. Its **Made with** shows the style and version, writer, tokens, render time and
-size, with **Edit…** and **Code** (downloads the page).
+A code take has the **Code** mark. On Create, **Made with** in the Inspector is one line (style, tokens, render time,
+host) with a **⋯** menu. In the [Gallery](/studio/gallery/), **Made with** shows the style and version, writer, tokens,
+render time and size, with **Edit…** and **Code** (downloads the page).
 
-![A code take: the Code mark, Made with (style, writer, tokens, render, size, Edit… and Code), and its menu with Edit code shot…, Re-render… and Download code](/screens/code-shots-done.jpg)
+![A code take in Create: the Brushtale style, Options, Text, Advanced, Made with and the run steps](/screens/code-shots-done.jpg)
 
 Right-click a code take in Create, the Gallery or the Timeline:
 
@@ -145,7 +146,7 @@ Right-click a code take in Create, the Gallery or the Timeline:
 - **Re-render…**: the same dialog without Change. New options, text, size, fps, length or sound, **0 tokens**.
 - **Download code**: the page and its files.
 
-![Edit code shot: Change, Options, Text, size, fps and length chips, and Edit with its time and tokens](/screens/code-shots-edit.jpg)
+![Edit code shot: Change, Options, Size, fps, Length, Sound and Re-render · 0 tokens](/screens/code-shots-edit.jpg)
 
 The new take stacks on the old one. A failed render's **Retry** keeps the parts already drawn.
 
@@ -163,7 +164,7 @@ Add it with **Add › Video › Code**, or switch a shot's model to **Code**.
   on.
 - Inputs are `@` picks: an asset's picture or a block's take.
 
-![The Code block dialog: the Cutline style card, Text, prompt, the Logo input and Brief, the sample, and Length, Size, options, Stills first and Run with its time and tokens](/screens/code-shots-magic-dialog.jpg)
+![The Code block dialog: the Routeworn style, Text, prompt, Brief, the takes, and Writer, Length, Size, Options, Stills first and Run](/screens/code-shots-magic-dialog.jpg)
 
 The block's badge shows **Writing**, **Stills · waiting**, **Rendering 3/8**, **Out of date · re-render**, **Failed**
 or **Done**. At the stills, the dialog has the change line, **Fix**, **Stop** and **Render**.
@@ -182,7 +183,7 @@ writes again. Many Code blocks share a few writers at once (about 4 with Your Cl
 Ask in a sentence: "make a 10 s title card for North Pier in Cutline", "add a lower third over this clip". The built-in
 **Code shots** skill teaches it when a code shot beats a video model, how to pick a style or Free, write the prompt,
 use Under, stills, sound, cost, edits and Magic's Code blocks. An admin turns it on in
-[Hub › Assistant](/studio/hub/#assistant) under **Skills**; see [Skills](/plugins/skills/).
+[Settings › Assistant](/studio/settings/#assistant) under **Skills**; see [Skills](/plugins/skills/).
 
 It shows the cost first, and asks before a run above your limit.
 
@@ -206,7 +207,7 @@ A style pack is a [plugin](/plugins/) of kind `code-styles`. Only admins add pac
 2. In each style folder: `GUIDE.md` (the writer's guide), `index.html` and its `.js` (a starter page that already
    draws), `thumb.webp` (16:9, 480 px), and optionally `loop.webp` (a 3 s loop the picker plays), `fonts/` and
    `assets/`.
-3. Drop the folder or a `.zip` into `~/.helm/plugins/`, press **Rescan** in **Hub › Plugins**, and turn it on.
+3. Drop the folder or a `.zip` into `~/.helm/plugins/`, press **Rescan** in [Settings › Plugins](/studio/settings/#plugins), and turn it on.
 
 `plugin.json` has the usual [plugin fields](/plugins/writing-a-plugin/), plus `kind: "code-styles"`, `format: 1`,
 `licence` and `styles` (up to 24). Each style has:

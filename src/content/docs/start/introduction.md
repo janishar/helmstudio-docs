@@ -52,10 +52,9 @@ film, camera, colour and lighting, set once and reused.
 ## The screens
 
 The rail on the left is one panel. At its top: **Create**, **Magic**, **Gallery**, **Timeline**, **Pipelines** and
-**Models**, then the **Assistant**. At its foot: **Settings**, and for admins **Hub**, for everything AI (the
-Assistant, the model pipelines use, providers and plugins), and **System**, for users, hosts and API keys. On a short
-window an admin's Hub, System and Settings fold into one **Setup** gear; its menu lists all three. On a phone the rail
-is a bar at the top, with Setup at its right end. See [Hub](/studio/hub/) and [System](/studio/system/).
+**Models**, then the **Assistant**. At its foot: **Settings**: your account, theme and memory, and for admins
+everything AI (the Assistant, the model pipelines use, providers and plugins) and the studio (users, hosts and API
+keys). On a phone the rail is a bar at the top, with Settings at its right end. See [Settings](/studio/settings/).
 
 The helmstudio logo above the rail also shows the studio's state. When a runner stops or the studio is down, it gets a
 red dot; click it to see what is down. See [Troubleshooting](/help/troubleshooting/#a-red-dot-on-the-logo).

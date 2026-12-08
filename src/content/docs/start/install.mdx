@@ -113,8 +113,8 @@ You need Docker with Compose 2.26 or later, about 3 GB of disk for the images (p
 </Tabs>
 
 The first start makes the stack's secrets and your admin account. The admin is read on the first start only: after
-that, `docker compose up -d` is enough, and a password you change in the app's [Settings](/studio/settings/) is kept.
-There is no public sign-up: add other people in [System](/studio/system/) › **Users**.
+that, `docker compose up -d` is enough, and a password you change in the app's [Settings › Account](/studio/settings/#password) is kept.
+There is no public sign-up: add other people in [Settings › Users](/studio/settings/#users).
 
 Every port is on `127.0.0.1`. To reach the studio from another machine, use an SSH tunnel or a reverse proxy, and set
 `PUBLIC_BASE_URL` and `WEB_COOKIE_SECURE` (see [Settings](#settings)).
@@ -221,7 +221,7 @@ of the repository, on the card's own driver. Run the stack either way:
    A host name is short: lower-case letters and digits.
 
 6. Open `http://localhost:8300`. The first start downloads PyTorch's CUDA libraries (a few GB). The host shows in
-   [System](/studio/system/) › **Hosts** only after that.
+   [Settings › Hosts](/studio/settings/#hosts) only after that.
 
 </Steps>
 
@@ -375,13 +375,13 @@ card, see [An NVIDIA card](#an-nvidia-card).
 
 5. Open the studio at `http://localhost:8300` and sign in as the admin.
 
-6. Add accounts for other people in [System](/studio/system/) › **Users**.
+6. Add accounts for other people in [Settings › Users](/studio/settings/#users).
 
 </Steps>
 
 <Aside>
   The admin password from `auth_service/.env` is set only when the account is first made. After that, change it in
-  the app's [Settings](/studio/settings/).
+  the app's [Settings › Account](/studio/settings/#password).
 </Aside>
 
 The local stack also runs a small test host with an Echo workflow, so you can try the studio before any model is
@@ -414,7 +414,7 @@ HELMSTUDIO_MODELS=~/helmstudio-models make runners
 runner on its own with `make runner-torch`, `make runner-mlx` or `make runner-native`.
 
 Each runner writes a log to `runner_service/.run/runner-mac-<env>.log`. A runner that stalls or is stopped by the
-system restarts on its own. Once they are up, the Mac shows as host `mac` in [System](/studio/system/) › **Hosts**.
+system restarts on its own. Once they are up, the Mac shows as host `mac` in [Settings › Hosts](/studio/settings/#hosts).
 
 Stop them with:
 
@@ -449,6 +449,6 @@ Everything is published on `127.0.0.1` only. The ports are set in `deploy/.env`.
 
 - Take a tour of [Create](/studio/create/).
 - Download models in [Models](/studio/models/) (admins only).
-- Set up the [Assistant](/studio/assistant/) in [Hub](/studio/hub/) (admins).
+- Set up the [Assistant](/studio/assistant/) in [Settings › Assistant](/studio/settings/#assistant) (admins).
 - Add an NVIDIA machine: [An NVIDIA card](#an-nvidia-card), and [Hosts and runners](/start/hosts/).
 - Use the studio from Claude: [MCP](/mcp/).

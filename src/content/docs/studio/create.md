@@ -10,13 +10,16 @@ shows on the stage, joins the session's strip and lands in the [Gallery](/studio
 
 ## The screen
 
-- **Top bar**: the session menu, the workflow chip, the **Studio | Graph** switch and the memory chip.
+- **Top bar**: the session menu, the kind tabs, the workflow chip, the **Studio | Graph** switch, **All settings**
+  (the sliders icon) and the memory chip.
 - **Stage**: the take you are looking at, or the run in progress.
 - **Takes strip**: this session's takes and runs.
-- **Composer** (bottom): the **Image / Video / Voice / Music / Sound** tabs on a raised panel, each with its kind's orb, the model chip, **Run on**, the prompt, the seed count
-  and **Generate**.
+- **Kind tabs**: one orb for each of Image, Video, Voice, Music and Sound. Hover an orb for its name.
+- **Composer** (bottom): the prompt, the setting chips (model, **Run on**, size and so on), the seed count and
+  **Generate**.
 - **Inspector** (right): the **Preset** chips and the workflow's settings, grouped in sections. It is open by default;
-  the **All settings** button (the sliders icon) in the composer closes and opens it.
+  **All settings** in the top bar closes and opens it. While a take is on the stage it has two tabs, **Settings** and
+  **Take**; **Take** is the take's panel, as in the [Gallery](/studio/gallery/#the-side-panel).
 
 Each setting chip under the prompt (model · precision, **Run on**, size, length · fps, audio) opens a small popup for
 just that setting, so a quick change needs no trip to the Inspector. Create offers only the variants that a host
@@ -38,9 +41,9 @@ Image is text to image without references and an edit with them.
 
 To pick one:
 
-1. Choose **Image**, **Video**, **Voice**, **Music** or **Sound** in the composer. The tabs filter which workflows you
-   are offered.
-2. Open the workflow chip in the top bar and pick one. **Templates** are the ones that ship; **Mine** are your own.
+1. Click the **Image**, **Video**, **Voice**, **Music** or **Sound** orb in the top bar. The tabs filter which
+   workflows you are offered.
+2. Open the workflow chip beside them and pick one. **Templates** are the ones that ship; **Mine** are your own.
 3. To pick a variant of the model (for example Base or Turbo, and its precision), open the model chip in the
    composer.
 
@@ -110,7 +113,7 @@ keeps your own prompt.
 
 A session is a project on Create: your prompts and their takes.
 
-- **Names**: a new session names itself from its first prompt when your admin has set a model for it. A short
+- **Names**: a new session names itself from its first prompt when your admin has set a model for it in [Settings › Assistant](/studio/settings/#session-names). A short
   "named by …" note appears once under the title.
 - **Open or start one**: open the session menu (the title chip) and pick a session, or choose **New session**.
 - **Find one**: type in the menu's search field (press **/** on Create to open it, **Esc** to clear). Every word must
@@ -126,22 +129,27 @@ start of the run to the file, for example **Take · ⏱ 1:14**.
 
 On the stage you can:
 
-- **Star** it.
+- **Star** it (a star also marks it in the strip).
 - **Compare** it with another take (a wipe between two takes, or a grid of seeds).
 - **Explain run**: see the settings after defaults, the preset, what each element or look added, the model and the
   planned memory.
-- **What went in** (the take's menu): the prompt and every input sent, with its tag. **Compare with original** on an
-  upscaled, revoiced or edited take. See [the Gallery](/studio/gallery/#what-went-in-and-compare-with-original).
+- **What went in** (the take's menu): the prompt, a song's lyrics (each with a Copy button) and every input sent,
+  with its tag. **Compare with original** on an upscaled, revoiced or edited take. See
+  [the Gallery](/studio/gallery/#what-went-in-and-compare-with-original).
 - Open it **Full screen** (**F**). Esc closes it; the arrow keys step through the takes.
 
-**Use in…** in the strip puts the take into another workflow's input: an image to edit or animate, a video to extend
-or retake, a sound to drive a video. A video take also offers its **Last frame in…** and **First frame in…**.
+**Use in ›** at the head of the strip puts the take into another workflow's input: an image to edit or animate, a
+video to extend or retake, a sound to drive a video. A video take also offers its **Last frame in…** and **First
+frame in…**. **Add to timeline** and **Extend** sit beside it.
 
-To delete a take, open its **⋯** menu in the strip and choose **Delete**. It leaves the Gallery and Create and cannot
-be undone. A failed or stopped run has a small ✕; **Clear** after the strip removes all of them at once.
+Right-click a take in the strip (or use **⋯** in the **Take** tab) for its menu: **Show**, **Full screen**,
+**Compare**, **Reuse settings**, **Extend**, **What went in**, **Explain run**, **Use in ›**, **Add to timeline**,
+**Star** and **Delete**. **Reuse settings** fills the form with the take's settings, a song's lyrics included.
+**Delete** removes the take from the Gallery and Create and cannot be undone. A failed or stopped run has a small ✕;
+the **N failed · Clear** chip at the start of the strip removes all of them at once.
 
-More take actions, such as **Reuse settings**, **Save as element** and **Save as look**, are in the
-[Gallery](/studio/gallery/)'s side panel.
+The **Take** tab also has **Star**, **Rename** and **Download**. **Save as…** (element, look, pipeline) is in the
+[Gallery](/studio/gallery/)'s menu.
 
 ## References
 

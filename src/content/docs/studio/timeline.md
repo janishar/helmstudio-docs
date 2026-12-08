@@ -10,8 +10,10 @@ lines where they belong, and export a video.
 
 ## Sequences
 
-The sequence bar at the top shows the open sequence with its size, frame rate and length, the render time of its
-shots in all (for example ⏱ 12:40), its cast and look defaults, undo and redo, **New sequence** and **Export**.
+The sequence bar at the top shows the open sequence's name (open it for **Sequences**), its size, frame rate and
+length, a link back to the Magic board it was sent from (if any), the undo and redo icons (↶ ↷), **Sequences**,
+**New sequence** and **Export**. With no clip selected, the side panel shows the sequence's length, frame rate, size,
+clip count and the render time of its shots in all (**Render**, for example 12:40).
 
 - **New sequence**: give it a name. Its width, height and frame rate come from the first clip; with no clip yet it is
   1280 × 720 at 24 fps. Sound is 48 kHz.
@@ -23,7 +25,8 @@ shots in all (for example ⏱ 12:40), its cast and look defaults, undo and redo,
   too.
 - **Names**: a sequence with no name is named from its shots' prompts, like Create's sessions. A name you type is
   kept.
-- **Side panel**: the sliders button in the tracks tool bar opens and closes the panel on the right.
+- **Side panel**: the sliders button in the tool row opens and closes the panel on the right. It has two tabs:
+  **Inspect** (the selected clip, track, marker or the sequence) and **Add** (**Browse gallery** and your latest takes).
 - **Defaults for new shots**: a sequence can carry a cast (elements) and a look. Every new shot starts with them.
 
 Right-click a clip, a gap, a track, the ruler or a selection for its actions, with their shortcuts. Shift +
@@ -31,7 +34,7 @@ right-click gives the browser's menu.
 
 ### Sequence settings
 
-The size chip (such as **1280 × 720 · 24 fps**) opens **Sequence settings**, the same dialog as Magic's
+The size chip (such as **1280×720 · 24 · 0:12**) opens **Sequence settings**, the same dialog as Magic's
 [Canvas](/studio/magic/#change-the-size-or-frame-rate):
 
 - **Size**: a preset (16:9, 9:16 or 1:1) or **Custom**, in steps of 8.
@@ -53,8 +56,9 @@ a workflow made shows a grey badge with its size (such as **1280 × 720**), and 
 
 - In the Gallery, choose **Add to timeline** on a take, or on several selected takes in order. They go to the
   sequence you opened last.
-- On the Timeline, choose **Browse gallery** under **Add clips**. With nothing selected it lists every kind: pictures
-  go to V1, sound to the first audio track. With a clip selected it lists what that clip's track takes.
+- On the Timeline, open the side panel's **Add** tab and choose **Browse gallery**. With nothing selected it lists
+  every kind: pictures go to V1, sound to the first audio track. With a clip selected it lists what that clip's track
+  takes. Your latest takes show as thumbnails above it: click one to add it.
 
 Images become clips with a duration you set. A clip whose take was deleted shows as offline and never breaks the
 sequence.
@@ -72,7 +76,8 @@ The preview plays across cuts without rendering anything.
 
 ## Editing tools
 
-Pick a tool from the tool row, or press its key. **Esc** goes back to Select.
+Pick a tool from the tool row, or press its key. The row also has split, snapping, hover scrub, the side panel, **Add**
+(**Shot** or **Line**), and zoom. **Esc** goes back to Select.
 
 | Tool | Key | What it does |
 |---|---|---|
@@ -171,7 +176,7 @@ Playback and Export use all of it.
 Four things generate from the timeline. Each queues a normal run; while it works, the slot shows a placeholder with
 progress, and the new take also lands in the Gallery.
 
-**New shot.** At the playhead, in a gap, or from a selected clip, choose **New shot**. Create's composer opens docked
+**New shot.** At the playhead, in a gap, or from a selected clip, choose **Add › Shot** (or **New shot** in the right-click menu). Create's composer opens docked
 in the timeline, with the sequence's cast and look. Where the workflow has keyframes, you can start from the previous
 clip's last frame or end on the next clip's first frame. Press **Generate shot**. Close it with the **×** or **Esc**.
 
@@ -179,7 +184,7 @@ clip's last frame or end on the next clip's first frame. Press **Generate shot**
 over the marked range or Extend. Choose where the result goes: **Replace** (keeps the clip's in and out; nothing
 moves), **Insert after** or **Insert before**.
 
-**New line.** Choose **New line** to open the voice composer at the playhead. Write a **Voice-over** or a
+**New line.** Choose **Add › Line** (or **New line** in the right-click menu) to open the voice composer at the playhead. Write a **Voice-over** or a
 **Dialogue** for the sequence's cast, then press **Generate line**. The line lands on an audio track at the playhead.
 
 **Re-render.** Select clips (or none, for the whole sequence) and choose **Re-render**. Pick a preset, for example a

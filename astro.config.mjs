@@ -5,7 +5,7 @@ import starlightOpenAPI, { openAPISidebarGroups } from 'starlight-openapi';
 
 export default defineConfig({
   site: 'https://helmstudio.in',
-  redirects: { '/studio/admin': '/studio/system/' },
+  redirects: { '/studio/admin': '/studio/settings/', '/studio/hub': '/studio/settings/', '/studio/system': '/studio/settings/' },
   integrations: [
     starlight({
       title: 'helmstudio',

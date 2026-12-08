@@ -15,7 +15,7 @@ machine and no GPU is used.
 
 It is off until an admin turns it on.
 
-1. Open **Hub** in the rail, on the **Assistant** tab.
+1. Open **Settings › Assistant**.
 2. Under **Tools**, turn on **Media tools**.
 
 It runs inside helmstudio itself, the same in the [Mac app](/start/mac-app/) and on a Linux server. There is nothing
@@ -23,7 +23,7 @@ to install. Once it shows **Running**, **Edit** appears in the Gallery.
 
 ## Edit a take
 
-![The Edit panel for an image (crop at 16:9), a video (trim bar and tabs) and a sound (trim on the waveform)](/screens/gallery-edit.jpg)
+![Edit for an image: crop at 16:9, Resize, Rotate, Flip, Extend, Convert, Changes and Save as new](/screens/gallery-edit.jpg)
 
 1. Open the **Gallery** and click a take.
 2. Press **Edit** in the side panel. The tabs depend on the kind of take.

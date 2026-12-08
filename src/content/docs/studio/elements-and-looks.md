@@ -25,12 +25,13 @@ Each element has:
 
 From the composer:
 
-1. Press **Elements** in the composer.
+1. Press **Elements** in the composer, or the **@** button (**Insert element**) beside the prompt.
 2. Choose **New element**.
 3. Fill in the name, group and text, and add 1 to 4 images with **Add from gallery**.
 4. Press **Save**.
 
-From the Gallery: select an image take (or select up to 4 with **Select**) and choose **Save as element**.
+From the Gallery: right-click an image take and choose **Save as… › Element**, or select up to 4 images with
+**Select** and press **Save as element**.
 
 ### Use an element
 
@@ -74,7 +75,7 @@ A look nudges a result. It does not guarantee it: a camera look is a description
 
 - From scratch: in the look picker, choose **New look**. Give it a name and the words to add after the prompt. You
   can also add LoRAs with **Add LoRA** and images with **Add from gallery**.
-- From a take: in the Gallery, select a take and choose **Save as look**. Pick a name and group, and what to copy
+- From a take: in the Gallery, right-click a take and choose **Save as… › Look**. Pick a name and group, and what to copy
   from the take: its prompt as typed, its LoRAs at their strengths, and the take itself as a reference image. A look
   needs at least one of them.
 
