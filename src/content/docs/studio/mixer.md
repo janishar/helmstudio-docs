@@ -184,6 +184,8 @@ A regenerated clip keeps every version. In the Inspector's **Versions**:
 
 Right-click the clip › **Versions ›** to pick one, or **Back to original**.
 
+A regenerated range becomes its own clip, with a short crossfade at each edge (drawn as **✕**).
+
 ### New part
 
 **New part** makes a new instrument that fits the song over the range, on a new track. It uses ACE-Step's Lego.

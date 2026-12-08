@@ -16,15 +16,17 @@ A multitrack mixer, in the rail after Magic. See [Mixer](/studio/mixer/).
 
 - Channel strips with a live spectrum, **EQ**, **Comp**, **Dly** and **Lim**, pan, **S**, **M**, **A**, a fader and
   an LED meter.
-- An 8-band parametric EQ: drag the dots.
+- An 8-band parametric EQ on tracks, groups, returns and the master: drag the dots.
 - Up to 4 FX buses (Reverb **Room**, **Hall** or **Plate**, Delay, Chorus) with pre- or post-fader sends, and up to 4
-  groups.
+  groups (a group can feed a group).
 - **Split stems**: 4 stems with htdemucs, or 6 with BS-Roformer-SW.
-- **Regenerate part**: Repaint, Cover or New take on a range, kept as versions with A/B. **New part** adds an
-  instrument that fits the song, on ACE-Step's 2B base or XL base.
-- Loop a clip (×2, ×4, ×8, **To end**), automation lanes, zoom, and the Inspector and console toggles (**I**, **C**).
+- **Regenerate part**: Repaint, Cover or New take on a range of a stem or song, kept as versions with A/B (**B**) and
+  crossfades. **New part** adds an instrument that fits the song on a new track, on ACE-Step's 2B base or XL base.
+- Add a track from the **+** row, turn a track off and on, and loop a clip (×2, ×4, ×8, **To end**).
+- Automation of volume, pan, bus faders, sends and effect settings.
+- Zoom, and the Inspector and console toggles (**I**, **C**).
 - The master: loudness target, limiter, and A/B against the mastered mix or a reference.
-- **Export** the mix or its stems, **Send to Timeline** and **Send to Magic**.
+- **Export** the mix or its stems, **Send to Timeline**, and **Send to Magic** (the mix or its stems as music blocks).
 
 ![The Mixer: six stem tracks with waveforms under the ruler, the console of channel strips with a Reverb bus, the master, and the Inspector on Vocals](/screens/mixer.jpg)
 
@@ -35,7 +37,7 @@ A multitrack mixer, in the rail after Magic. See [Mixer](/studio/mixer/).
 - The **Image → SVG** template on Create, and **To SVG…** on image takes. See
   [Image to SVG](/studio/create/#image-to-svg).
 - The SVG view: **Preview**, **Code** and **Original**, with **Copy SVG** and **Download** (SVG or PNG).
-- Code shots' new **Vector** style animates an SVG: **Draw**, **Assemble**, **Morph** or **Pop**. See
+- Code shots' new **Vector** style animates an SVG on the beat: **Draw**, **Assemble**, **Morph** or **Pop**, with **Keep**, **Mono** or **Palette** colours. See
   [Vector](/studio/code-shots/#vector).
 
 ## The Assistant attaches video and any PDF
@@ -47,7 +49,7 @@ See [Attach takes and files](/studio/assistant/#attach-takes-and-files).
 
 ## Elsewhere
 
-- **ACE-Step 1.5**: **2B base** and **XL base** for songs, Repaint, Cover and Extend: the most varied takes. See
+- **ACE-Step 1.5**: **2B base** and **XL base** for songs, Repaint, Cover, Extend and **New part**: the most varied takes. See
   [ACE-Step 1.5](/models/ace-step/).
 - **Code shots**: single-line texts, such as narration, get one box per line. Only Cutline's credits keep **Role** and
   **Name**.
@@ -56,9 +58,9 @@ See [Attach takes and files](/studio/assistant/#attach-takes-and-files).
   `star_take`), `save_workflow`, `upload_lora`, `edit_lora`, `sessions`, `get_run`, `hosts`, `models` and
   `read_model_guide`. `design_voice` and `save_voice` work without a board; `upload` takes video.
 - The Assistant runs workflows, and deletes sessions and runs with a card.
-- **Fixes**: a Qwen3-TTS voice-design take no longer runs past its line or distorts. Magic's side panel shows 4 lines
-  of a long prompt, then **More**. **Add from Gallery** shows at most 5 takes a row. The Mac app's menu opens over a
-  full-screen app.
+- **Fixes**: waveforms and playback load on `127.0.0.1` as on `localhost`. A Qwen3-TTS voice-design take no longer runs past its line or distorts. Magic's side panel shows 4 lines
+  of a long prompt, then **More**. **Add from Gallery** shows at most 5 takes a row. A long error in a dialog wraps. The Mac
+  app's menu opens over a full-screen app.
 - The Assistant and helm mcp can do all of the above.
 
 ## Known limits in 0.1.0-alpha.13
@@ -66,9 +68,6 @@ See [Attach takes and files](/studio/assistant/#attach-takes-and-files).
 - Image → SVG and the ACE-Step bases are tested on a Mac only, not on NVIDIA.
 - The Mixer's EQ has no 12 or 48 dB cut slopes yet.
 - Code shots render only on a Mac, not yet with the Windows and Linux `compose.yml`; 3D styles need a GPU host.
-- After updating, restart Your Claude subscription: in the Mac app's menu bar (the **h** icon), choose **Restart
-  runners**; from source, run `make runners`. Then check that [Settings › Plugins](/studio/settings/) shows it
-  **Running**.
 - The rest are as in 0.1.0-alpha.10.
 
 ## Earlier releases
