@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: helmstudio API
-  version: 1.147.0
+  version: 1.158.0
   description: The HTTP API of helmstudio, served through its gateway. See the API overview for authentication, errors and live updates.
 servers:
   - url: http://localhost:8300
@@ -1370,6 +1370,7 @@ paths:
               - frame
               - tool
               - bake
+              - mix
               - magic
           description: A TakeSource
         - name: starred
@@ -1378,6 +1379,12 @@ paths:
           schema:
             type: boolean
           description: True = only starred, false = only unstarred
+        - name: format
+          in: query
+          required: false
+          schema:
+            $ref: "#/components/schemas/TakeFormat"
+          description: Only image takes of this format
         - name: place
           in: query
           required: false
@@ -1883,6 +1890,38 @@ paths:
           $ref: "#/components/responses/Unprocessable"
         "503":
           $ref: "#/components/responses/Unavailable"
+  /v1/studio/takes/{take_id}/stems:
+    post:
+      tags:
+        - Takes and uploads
+      operationId: studioSplitStems
+      summary: Split an audio take into stems (a run whose takes are the stems)
+      description: "`htdemucs` (default): 4 stems, vocals, drums, bass, other; `bs-roformer-sw`: 6, adding guitar and piano. Runs `split` or `split-6` (the stems pack's; the fakes `echo-split`, `echo-split-6`) in the take's session, else the caller's newest. Each stem is a take of the run in that order: an audio take (sound class `music`) titled `<original> · <Stem>`, `parents` the take, `audio.stem` its part and `audio.stem_of` the take. 404 the take unknown, another user's, deleted or not ready; 409 `Can't split: no runner that can split is on; start the Mac's runner and ask again.`, `Can't split: <model> is not on this Mac; download it in Models and ask again.`, `open Create once first: Split needs a session`, the open-runs cap; 422 `Not audio`, `Over 600 s`, `Already a stem`."
+      parameters:
+        - $ref: "#/components/parameters/TakeId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/StemSplit"
+      responses:
+        "202":
+          description: The split run, queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Run"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /v1/studio/takes/{take_id}/upscale:
     post:
       tags:
@@ -1973,7 +2012,7 @@ paths:
         - Takes and uploads
       operationId: studioCreateUpload
       summary: Start an upload
-      description: 'Stores a pending take (source `upload`, invisible until completed) and signs a single-use `PUT` link for the key `u/<caller>/uploads/<take_id>.<png|jpg|webp|wav|mp3|m4a>`, valid 15 minutes (`PUT /files/{path}`): `image/png`, an audio take; `duration_s` required, at most 600 s), at most 50 MB (52428800 bytes). 422 for any other type or size ("only png, jpeg and webp images or wav, mp3 and m4a audio can be uploaded", "file is larger than 50 MB", "audio is longer than 600 s"). A pending upload not completed within an hour is discarded. optimises a file before this call: `bytes` is the file it uploads.'
+      description: 'Stores a pending take (source `upload`, invisible until completed) and signs a single-use `PUT` link for the key `u/<caller>/uploads/<take_id>.<png|jpg|webp|wav|mp3|m4a>`, valid 15 minutes (`PUT /files/{path}`): `image/png`, an audio take; `duration_s` required, at most 600 s), at most 50 MB (52428800 bytes). 422 for any other type or size ("only png, jpeg and webp images, wav, mp3 and m4a audio or mp4 video can be uploaded", "file is larger than 50 MB", "audio is longer than 600 s"). A pending upload not completed within an hour is discarded. optimises a file before this call: `bytes` is the file it uploads. fps, frames, sound and poster) required, at most 2 GB (2147483648 bytes); the key is `u/<caller>/uploads/<take_id>.mp4` and `poster_upload_url` signs its poster (`u/<caller>/uploads/<take_id>.poster.<png|jpg|webp>`). 422 "file is larger than 2 GB", "video is longer than 600 s", "a video needs width, height and video".'
       requestBody:
         required: true
         content:
@@ -5886,6 +5925,62 @@ paths:
           $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/Unprocessable"
+  /v1/studio/voices/design:
+    post:
+      tags:
+        - Other
+      operationId: studioDesignVoice
+      summary: "Alpha.13 row 11: design_voice without a board, for helm mcp: a designed library voice and one design run of the line"
+      description: "As the board's route with no asset: a designed voice named `name` (or, with `voice_id`, that voice with these words) and one run of the voice design workflow saying `line`, in `session_id` or a new session. It starts at once whatever the estimate (the MCP client's own ask is the Yes). 202 {voice_id, session_id, started, seconds}. 409 when no voice design model is installed; 404 for another user's voice or session; 422 for a design, line or name out of range."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VoiceDesignRun"
+      responses:
+        "202":
+          description: Started
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoiceDesigned"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/voices/save:
+    post:
+      tags:
+        - Other
+      operationId: studioSaveVoice
+      summary: "Alpha.13 row 11: save_voice without a board, for helm mcp: the picked take becomes its designed voice's clip"
+      description: "`consent: true` is the voice-rights OK; without it 422 `consent: say you have the right to use this voice (consent: true)`. 200 {voice_id, name}. 404 for another user's take; 422 for a take not made by design_voice or under 3 s."
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/VoiceSave"
+      responses:
+        "200":
+          description: Kept
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/VoiceSaved"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
   /v1/studio/magic/boards/{board_id}/send:
     post:
       tags:
@@ -5963,6 +6058,406 @@ paths:
       responses:
         "204":
           description: Removed
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes:
+    get:
+      tags:
+        - Other
+      operationId: studioListMixes
+      summary: The caller's mixes, newest `updated_at` first (then `id`), paginated
+      description: "`q` matches the name; `cursor` / `limit` page the list (default 100: a user has at most 100 mixes)."
+      parameters:
+        - $ref: "#/components/parameters/Q"
+        - $ref: "#/components/parameters/Cursor"
+        - $ref: "#/components/parameters/ListLimit"
+      responses:
+        "200":
+          description: The mixes
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MixList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+    post:
+      tags:
+        - Other
+      operationId: studioCreateMix
+      summary: "A new mix (revision 1): empty, from takes, or from a document"
+      description: "An empty body is \"Untitled mix\" with no tracks, the master at −14 LUFS with its limiter on. With no `name`, a mix with a take is named from its first take (a stem's: \"<song> · mix\"); an \"Untitled mix\" names itself so on its first edit that leaves it a take. `takes` (your ready audio takes, at most 16) makes one track per take, named by its title, its clip the whole take at 0:00. `doc` starts it from a whole document (the mix rules must hold; every take it names must be your audio take). 409 at 100 mixes (`You have 100 mixes; delete some first.`). 422 `name must be 1-80 characters`, `doc and takes are not allowed together`, a mix rule (`tracks[2].clips[1]: it overlaps the clip before it`), `take <id> not found`, `<title> is not audio.` or `<clip> runs past its take's end.`"
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MixCreate"
+      responses:
+        "201":
+          description: The mix
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mix"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}:
+    get:
+      tags:
+        - Other
+      operationId: studioGetMix
+      summary: One mix at its current revision, with its takes
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+      responses:
+        "200":
+          description: The mix
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mix"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+    patch:
+      tags:
+        - Other
+      operationId: studioPatchMix
+      summary: Rename (no revision; not undone)
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MixPatch"
+      responses:
+        "200":
+          description: The mix
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mix"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+    delete:
+      tags:
+        - Other
+      operationId: studioDeleteMix
+      summary: "Delete a mix (soft): gone from every answer at once, with its revisions; its takes stay"
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+      responses:
+        "204":
+          description: Deleted
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}/edits:
+    post:
+      tags:
+        - Other
+      operationId: studioEditMix
+      summary: "Named ops applied in order, all or nothing (or tried: dry_run)"
+      description: "Applies `ops` (at most 200) in order with the mix rules to the current document, which must be `base_revision`, and stores the result as one revision (one undo undoes the call). `dry_run: true` answers the same and stores nothing (`revision` = the current one). An op that makes a track, clip or section and leaves out its id gets one from studio (`t<n>`, `c<n>`, `s<n>`; answered in `diff`). `X-Helm-Client` labels the revision's `via`. 409 `mix changed since you opened it (now revision <n>)` when `base_revision` is not the current one (a dry run too). 422 `MagicEditError` when an op cannot apply (`op_index` and the reason, `That track is gone.`), `take <id> not found`, `<title> is not audio.`, `<clip> runs past its take's end.`, or `{detail}` for a body that does not fit (`ops[1]: unknown field x`; `too_many_ops` past 200). Nothing is stored on any error."
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MixEdits"
+      responses:
+        "200":
+          description: The result
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MixEditResult"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/MagicEditUnprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}/revisions:
+    get:
+      tags:
+        - Other
+      operationId: studioListMixRevisions
+      summary: The kept revisions (the last 100), newest first
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+        - name: before
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+          description: Only revisions below this one (paging)
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        "200":
+          description: The history
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MixRevisionList"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}/restore:
+    post:
+      tags:
+        - Other
+      operationId: studioRestoreMix
+      summary: Write a kept revision's document forward as a new revision (Versions' Restore)
+      description: The document of `to` stored as revision + 1 (`undo` goes back to the current one, redo is cleared); history is never rewritten. 409 when `revision` is not the current one; 422 `revision <n> is not kept`.
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MagicRestore"
+      responses:
+        "200":
+          description: The mix
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mix"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}/undo:
+    post:
+      tags:
+        - Other
+      operationId: studioUndoMix
+      summary: Undo the latest edit (written forward as a new revision)
+      description: 409 when `revision` is not the current one, or `nothing to undo`.
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MagicRevision"
+      responses:
+        "200":
+          description: The mix
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mix"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}/redo:
+    post:
+      tags:
+        - Other
+      operationId: studioRedoMix
+      summary: Redo the latest undo (written forward as a new revision)
+      description: 409 when `revision` is not the current one, or `nothing to redo` (any edit after an undo clears redo).
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MagicRevision"
+      responses:
+        "200":
+          description: The mix
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Mix"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}/render:
+    post:
+      tags:
+        - Other
+      operationId: studioRenderMix
+      summary: Render the mix (mix, master, stems or send) as a media job of kind `mix`
+      description: "The current revision rendered offline by ffmpeg: `mix` the tracks and the master fader as an audio take (source `mix`, sound music); `master` with the master's reference match, loudness target (`lufs`, else the master's, else the reference's) and limiters; `stems` each unmuted track alone as a WAV in one ZIP (`MediaJob.url` once it succeeded); `send` the stems as audio takes, then a new sequence with each on its own audio track (`MediaJob.timeline_id` once it succeeded; at most 8 tracks). 202 the job (GET /v1/studio/media-jobs/{job_id}). 409 when `revision` is not the current one, no live host can run it, or the open media jobs limit; 422 when nothing plays, the reference take is gone, a take is not ready, or a send has more than 8 tracks."
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MixRender"
+      responses:
+        "202":
+          description: The job
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MediaJob"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}/frame:
+    get:
+      tags:
+        - Other
+      operationId: studioMixFrame
+      summary: "The mix at a time: each track's clip, level, pan and sends, the loudness estimated from the takes' measured loudness"
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+        - name: at
+          in: query
+          required: true
+          schema:
+            type: number
+            minimum: 0
+            maximum: 3600
+          description: Mix seconds
+      responses:
+        "200":
+          description: The mix at that time
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MixFrame"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}/regenerate:
+    post:
+      tags:
+        - Other
+      operationId: studioRegenerateMix
+      summary: "Make a range (or the whole) of a clip again: its runs, then the result placed as its own clip"
+      description: "Repaint, Cover or New take on one clip, or one range on several stems of one song (one run serves them all). A stem goes Via song by default (its source song repainted or covered, split again, the stem's part kept); Stem only, and a track that is not a stem, work on the clip's take. 202 `MixRegen` (state running); the result is placed at the mix's latest revision as one revision by studio (⌘Z takes it back). 409 `mix changed since you opened it (now revision <n>)`, `Can't regenerate: …` (no runner that can, the model not on this Mac; as Split stems). 422 `Music only`, `Range 3-90 s`, `Outside the clip`, `Source deleted`, `Clips of different songs`, `That clip is gone.`. makes `track` against the clip's song in the range, on a new track; `via: lego` makes a stem's part again against its song's other stems. 422 `Name the part`, `One clip for a new part`, `16 tracks at most`, `Lego can't cover`, `Lego can't make other`, `No other parts on the mix`, `Clips out of line`."
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/MixRegenerate"
+      responses:
+        "202":
+          description: The regenerate (running)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/MixRegen"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+  /v1/studio/mixer/mixes/{mix_id}/regenerate/{regen_id}:
+    delete:
+      tags:
+        - Other
+      operationId: studioStopRegenerate
+      summary: Stop a running regenerate (its open runs cancelled) or clear a failed one; takes already made stay
+      parameters:
+        - $ref: "#/components/parameters/MixId"
+        - name: regen_id
+          in: path
+          required: true
+          schema:
+            type: string
+          description: A MixRegen's id (unknown or malformed = 404)
+      responses:
+        "204":
+          description: Stopped
         "401":
           $ref: "#/components/responses/Unauthorized"
         "404":
@@ -6768,6 +7263,13 @@ components:
       schema:
         type: string
       description: A send's UUID (malformed = 404)
+    MixId:
+      name: mix_id
+      in: path
+      required: true
+      schema:
+        type: string
+      description: A mix's UUID (another user's or malformed = 404)
   responses:
     Unauthorized:
       description: Missing or invalid x-api-key (Kong), or missing/invalid/expired/revoked bearer token
@@ -7043,7 +7545,8 @@ components:
         - Duration
         - Media
         - Audio
-      description: "An input accepts an output of the same type; an input of type `Media` (the output node's `media`; never an `Video` is an MP4 that may carry an audio track; `Audio` is speech, a WAV (PCM 16-bit, mono, the model's own rate); `Duration` is `{frames, fps}`. Model, Conditioning and Latent are family-scoped handles: they wire nodes of one family inside one workflow and never cross a process (`Latent` of ltx carries video and audio latents together)."
+        - Svg
+      description: "An input accepts an output of the same type; an input of type `Media` (the output node's `media`; never an `Video` is an MP4 that may carry an audio track; `Audio` is speech, a WAV (PCM 16-bit, mono, the model's own rate); `Duration` is `{frames, fps}`; `Svg` is a drawing `{svg, width, height}` the output node stores as an SVG take. Model, Conditioning and Latent are family-scoped handles: they wire nodes of one family inside one workflow and never cross a process (`Latent` of ltx carries video and audio latents together)."
     Port:
       type: object
       required:
@@ -11058,6 +11561,25 @@ components:
         - image
         - video
         - audio
+    TakeFormat:
+      type: string
+      enum:
+        - png
+        - svg
+      description: What an image take holds; svg = an SVG drawing (`Take.svg`) with its PNG poster as the take's file (`url`, `width`, `height`, `content_type` image/png), so everything that reads an image reads the poster; a format on kind image, never a take kind of its own
+    TakeSvg:
+      type: object
+      required:
+        - url
+        - bytes
+      additionalProperties: false
+      description: "A take of format svg: its SVG file (sanitised by the runner: no scripts, event handlers, foreignObject or outside links), served as image/svg+xml with a strict Content-Security-Policy; show it through <img> only"
+      properties:
+        url:
+          $ref: "#/components/schemas/SignedUrl"
+        bytes:
+          type: integer
+          minimum: 1
     SoundClass:
       type: string
       enum:
@@ -11076,7 +11598,8 @@ components:
         - frame
         - tool
         - bake
-      description: "Create: an output of a Create run; upload: a file the user uploaded; pipeline: an output of a batch run; import: an item of the old helmstudio gallery, brought in by `helm import` (`legacy`); export: a sequence's export (`export`); frame: a video take's first or last frame (`frame_of`); tool: made by a plugin tool from takes of yours; bake: a short clip a Magic send baked"
+        - mix
+      description: "Create: an output of a Create run; upload: a file the user uploaded; pipeline: an output of a batch run; import: an item of the old helmstudio gallery, brought in by `helm import` (`legacy`); export: a sequence's export (`export`); frame: a video take's first or last frame (`frame_of`); tool: made by a plugin tool from takes of yours; bake: a short clip a Magic send baked; mix: a mix's render or a stem its send made"
     Take:
       type: object
       description: "One item of the caller's gallery: a run output or an upload, pointing at an immutable object (its key is never shown). `title` starts as the first line of the prompt (at most 80 characters; the workflow title when the prompt is empty) for a run output, the file name without its extension for an upload."
@@ -11122,12 +11645,34 @@ components:
             not:
               required:
                 - sound
+        - if:
+            properties:
+              format:
+                const: svg
+            required:
+              - format
+          then:
+            required:
+              - svg
+            properties:
+              kind:
+                const: image
+          else:
+            not:
+              required:
+                - svg
       properties:
         id:
           type: string
           format: uuid
         kind:
           $ref: "#/components/schemas/TakeKind"
+        format:
+          $ref: "#/components/schemas/TakeFormat"
+          description: "Kind image only: svg for an SVG take (sent then); absent = png"
+        svg:
+          $ref: "#/components/schemas/TakeSvg"
+          description: "Format svg only: the SVG file (Download offers it beside the PNG poster at `url`)"
         source:
           $ref: "#/components/schemas/TakeSource"
         title:
@@ -11400,7 +11945,10 @@ components:
                 type: integer
                 minimum: 1
                 maximum: 200
-                description: "A list of lines (credits): at most this many"
+                description: "A list of lines: at most this many"
+              credits:
+                type: boolean
+                description: '(alpha.13 row 1), rows only: each line is a role and a name, sent "Role: Name" (the form: Role and Name boxes); absent: a line of text (one box per line)'
         stills_first:
           type: boolean
           description: "Absent: on for 3d and shots over 20 s"
@@ -11914,6 +12462,13 @@ components:
           items:
             $ref: "#/components/schemas/AudioSection"
           description: "A song with tagged lyrics only: its parts in order; the stage draws them as section markers (a click seeks; Repaint takes a section's range)"
+        stem:
+          $ref: "#/components/schemas/MixStem"
+          description: "A stem only: its part"
+        stem_of:
+          type: string
+          format: uuid
+          description: "A stem only: the take it was split from (its first parent)"
     AudioSection:
       type: object
       description: "One part of a song (defs `section`): its lyrics tag, [start_s, end_s) in the take's own seconds"
@@ -13075,22 +13630,46 @@ components:
         - content_type
         - bytes
       additionalProperties: false
-      if:
-        properties:
-          content_type:
-            enum:
-              - audio/wav
-              - audio/mpeg
-              - audio/mp4
-        required:
-          - content_type
-      then:
-        required:
-          - duration_s
-      else:
-        not:
-          required:
-            - duration_s
+      allOf:
+        - if:
+            properties:
+              content_type:
+                enum:
+                  - audio/wav
+                  - audio/mpeg
+                  - audio/mp4
+            required:
+              - content_type
+          then:
+            required:
+              - duration_s
+          else:
+            not:
+              required:
+                - duration_s
+        - if:
+            properties:
+              content_type:
+                const: video/mp4
+            required:
+              - content_type
+          then:
+            required:
+              - width
+              - height
+              - video
+          else:
+            properties:
+              bytes:
+                maximum: 52428800
+            not:
+              anyOf:
+                - required:
+                    - width
+                - required:
+                    - height
+                - required:
+                    - video
       properties:
         filename:
           type: string
@@ -13106,10 +13685,73 @@ components:
             - audio/wav
             - audio/mpeg
             - audio/mp4
+            - video/mp4
         bytes:
           type: integer
           minimum: 1
-          maximum: 52428800
+          maximum: 2147483648
+          description: At most 52428800 (50 MB); a video at most 2 GB
+        width:
+          type: integer
+          minimum: 1
+          maximum: 16384
+          description: "A video only (required then): its upright width"
+        height:
+          type: integer
+          minimum: 1
+          maximum: 16384
+          description: A video only (required then)
+        video:
+          type: object
+          description: "A video only (required then): its facts as the browser (or helm, with ffprobe) read them and its poster (frame 0); complete stores the facts read from the file's moov box instead"
+          required:
+            - duration_s
+            - fps
+            - frames
+            - has_audio
+            - poster
+          additionalProperties: false
+          properties:
+            duration_s:
+              type: number
+              exclusiveMinimum: 0
+              maximum: 600
+            fps:
+              type: number
+              exclusiveMinimum: 0
+              maximum: 240
+            frames:
+              type: integer
+              minimum: 1
+            has_audio:
+              type: boolean
+            poster:
+              type: object
+              required:
+                - content_type
+                - bytes
+                - width
+                - height
+              additionalProperties: false
+              properties:
+                content_type:
+                  type: string
+                  enum:
+                    - image/png
+                    - image/jpeg
+                    - image/webp
+                bytes:
+                  type: integer
+                  minimum: 1
+                  maximum: 52428800
+                width:
+                  type: integer
+                  minimum: 1
+                  maximum: 16384
+                height:
+                  type: integer
+                  minimum: 1
+                  maximum: 16384
         duration_s:
           type: number
           exclusiveMinimum: 0
@@ -13154,6 +13796,9 @@ components:
         expires_at:
           type: string
           format: date-time
+        poster_upload_url:
+          type: string
+          description: "A video only: the poster's signed single-use PUT link (its declared type and bytes)"
     LoraSource:
       type: string
       enum:
@@ -17194,7 +17839,10 @@ components:
             - board_edit
             - magic_run
             - send
-          description: "Plugin: a plugin tool with a risk flag"
+            - mix_edit
+            - generate
+            - library
+          description: "Plugin: a plugin tool with a risk flag; from alpha.13 generate (run_workflow) and library (add_to_library's cloned voice, save_voice without a board)"
         title:
           type: string
           minLength: 1
@@ -17257,6 +17905,29 @@ components:
               maxItems: 200
               items:
                 $ref: "#/components/schemas/MagicOp"
+            to:
+              type: integer
+              minimum: 1
+              description: "A restore: the revision it brings back"
+        mix:
+          type: object
+          required:
+            - mix_id
+            - base_revision
+          additionalProperties: false
+          description: "Mix_edit: the mix the change is set on (the Mixer page with it open reads the mix again once it is answered; Apply is Yes, Discard is Not now); a restore carries `to` and no ops"
+          properties:
+            mix_id:
+              type: string
+              format: uuid
+            base_revision:
+              type: integer
+              minimum: 1
+            ops:
+              type: array
+              maxItems: 200
+              items:
+                $ref: "#/components/schemas/MixOp"
             to:
               type: integer
               minimum: 1
@@ -21782,6 +22453,7 @@ components:
         - mux
         - bake
         - audio
+        - mix
       description: "Mux: Save with the video (POST /v1/studio/takes/{take_id}/mux)"
     MediaJobStatus:
       type: string
@@ -21833,6 +22505,19 @@ components:
             - "null"
           minimum: 1
           description: "Export: the revision exported"
+        mix_id:
+          type: string
+          format: uuid
+          description: "Mix only (absent otherwise): the mix"
+        url:
+          type: string
+          description: "A mix's stems once it succeeded (absent otherwise): stems.zip, signed"
+        take_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: "A mix's send or takes once it succeeded (absent otherwise): the stem takes, in track order"
         source_take_id:
           type:
             - string
@@ -21894,6 +22579,11 @@ components:
           enum:
             - copy
             - conform
+            - mix
+            - master
+            - stems
+            - send
+            - takes
             - null
           description: "Export: what was planned (copy = picture stream copy); once it ended, what the runner did (copy can fall back to conform)"
         reason:
@@ -24100,6 +24790,1951 @@ components:
           maxItems: 100
           items:
             $ref: "#/components/schemas/MagicRevisionItem"
+    MixId:
+      type: string
+      pattern: ^[A-Za-z0-9_-]{1,40}$
+      description: A track's, clip's, section's or bus's id, unique on the mix (one namespace; `master` is the master's); studio makes `t<n>`, `c<n>`, `s<n>`, `b<n>`
+    MixSeconds:
+      type: number
+      minimum: 0
+      maximum: 3600
+      description: Seconds on the mix (or in a take), kept to the millisecond
+    MixGain:
+      type: number
+      minimum: -60
+      maximum: 12
+      description: DB
+    MixStem:
+      type: string
+      enum:
+        - vocals
+        - drums
+        - bass
+        - guitar
+        - piano
+        - other
+      description: A stem's part (Split stems)
+    LegoTrack:
+      type: string
+      enum:
+        - vocals
+        - backing_vocals
+        - drums
+        - bass
+        - guitar
+        - keyboard
+        - percussion
+        - strings
+        - synth
+        - fx
+        - brass
+        - woodwinds
+      description: A part ACE-Step's Lego makes (its twelve tracks; a piano stem is keyboard)
+    StemModel:
+      type: string
+      enum:
+        - htdemucs
+        - bs-roformer-sw
+      default: htdemucs
+      description: Htdemucs 4 stems (vocals, drums, bass, other); bs-roformer-sw 6 (plus guitar, piano)
+    StemSplit:
+      type: object
+      additionalProperties: false
+      description: POST /v1/studio/takes/{take_id}/stems
+      properties:
+        model:
+          $ref: "#/components/schemas/StemModel"
+    MixColour:
+      type: string
+      enum:
+        - teal
+        - amber
+        - rose
+        - sky
+        - emerald
+        - indigo
+      description: "The strip's and clips' colour; absent: by stem, else by place"
+    MixLane:
+      type: string
+      pattern: ^(volume|pan|delay|send:[A-Za-z0-9_-]{1,40}|fx:(size|mix|time|feedback|rate|depth))$
+      description: "(the `reverb` lane is `send:<bus>`): volume dB -60..12 (any strip); pan -100..100 and delay its mix 0..100 % (tracks, groups); send:<fx bus> the send, dB -60..0 (tracks, groups); fx:<param> an FX bus's effect: size 50..200 % and mix 0..100 % (reverb), time 1..2000 ms and feedback 0..95 % (delay), rate 0.1..10 Hz and depth 0..100 % (chorus); time and rate step, the others ramp"
+    MixLanes:
+      type: object
+      description: Lanes by MixLane, each whole; a lane's points replace its control while it plays
+      propertyNames:
+        $ref: "#/components/schemas/MixLane"
+      additionalProperties:
+        $ref: "#/components/schemas/MixPoints"
+    MixLUFS:
+      type: number
+      enum:
+        - -14
+        - -16
+        - -9
+      description: The master's loudness target
+    MixNote:
+      type: string
+      enum:
+        - 1/4
+        - 1/8
+        - 1/8.
+        - 1/16
+      description: A delay synced to the bpm
+    MixDoc:
+      type: object
+      required:
+        - buses
+        - sections
+        - tracks
+        - master
+      additionalProperties: false
+      description: "One mix: sections in time order, tracks in order with their clips and strips, the buses, the master"
+      properties:
+        bpm:
+          type: number
+          minimum: 20
+          maximum: 300
+          description: "The tempo a synced delay follows; absent: 120"
+        buses:
+          type: array
+          maxItems: 8
+          items:
+            $ref: "#/components/schemas/MixBus"
+          description: At most 4 fx and 4 group; their order is the strips' order; a new mix has FX 1 Reverb (Room)
+        sections:
+          type: array
+          maxItems: 64
+          items:
+            $ref: "#/components/schemas/MixSection"
+        tracks:
+          type: array
+          maxItems: 16
+          items:
+            $ref: "#/components/schemas/MixTrack"
+        master:
+          $ref: "#/components/schemas/MixMaster"
+    MixSection:
+      type: object
+      required:
+        - id
+        - name
+        - at
+      additionalProperties: false
+      description: A named marker; it runs to the next one (or the mix's end)
+      properties:
+        id:
+          $ref: "#/components/schemas/MixId"
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
+        at:
+          $ref: "#/components/schemas/MixSeconds"
+    MixTrack:
+      type: object
+      required:
+        - id
+        - name
+        - gain_db
+        - pan
+        - mute
+        - solo
+        - clips
+      additionalProperties: false
+      description: "A track and its strip; an effect absent is off (no chip value), `on: false` is bypassed"
+      properties:
+        id:
+          $ref: "#/components/schemas/MixId"
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        stem:
+          $ref: "#/components/schemas/MixStem"
+        colour:
+          $ref: "#/components/schemas/MixColour"
+        gain_db:
+          $ref: "#/components/schemas/MixGain"
+        pan:
+          type: number
+          minimum: -100
+          maximum: 100
+          description: -100 left, 0 centre, 100 right (L12, C, R18)
+        mute:
+          type: boolean
+        solo:
+          type: boolean
+          description: "Any soloed track: only soloed tracks play (Play and the render)"
+        off:
+          type: boolean
+          default: false
+          description: "Turned off: kept in place, silent in Play, the render, Export and Send (stems too); absent: on"
+        out:
+          $ref: "#/components/schemas/MixId"
+          description: "A group's id; absent: the master"
+        clips:
+          type: array
+          items:
+            $ref: "#/components/schemas/MixClip"
+          description: In time order, never overlapping
+        eq:
+          $ref: "#/components/schemas/MixEQ"
+        compressor:
+          $ref: "#/components/schemas/MixCompressor"
+        delay:
+          $ref: "#/components/schemas/MixDelay"
+        limiter:
+          $ref: "#/components/schemas/MixLimiter"
+        sends:
+          $ref: "#/components/schemas/MixSends"
+        automation:
+          $ref: "#/components/schemas/MixLanes"
+    MixSends:
+      type: object
+      description: "(replaces `reverb`): a send per FX bus, by its id"
+      propertyNames:
+        $ref: "#/components/schemas/MixId"
+      additionalProperties:
+        $ref: "#/components/schemas/MixSend"
+    MixSend:
+      type: object
+      required:
+        - on
+        - send_db
+        - pre
+      additionalProperties: false
+      description: "A send to an FX bus (new: on, -18 dB, post); post taps after the pan, pre after the limiter (before the fader, volume lane and pan)"
+      properties:
+        on:
+          type: boolean
+        send_db:
+          type: number
+          minimum: -60
+          maximum: 0
+        pre:
+          type: boolean
+    MixBus:
+      type: object
+      required:
+        - id
+        - kind
+        - name
+        - gain_db
+        - mute
+      additionalProperties: false
+      description: "An FX bus (kind fx: its sends summed through its effect, EQ and fader into the master; mute, no solo; effect required) or a group (kind group: the tracks and groups routed to it summed through a strip like a track's into its out); fields of the other kind absent"
+      properties:
+        id:
+          $ref: "#/components/schemas/MixId"
+        kind:
+          type: string
+          enum:
+            - fx
+            - group
+        name:
+          type: string
+          minLength: 1
+          maxLength: 40
+        colour:
+          $ref: "#/components/schemas/MixColour"
+        gain_db:
+          $ref: "#/components/schemas/MixGain"
+        pan:
+          type: number
+          minimum: -100
+          maximum: 100
+          description: "A group's; absent: 0"
+        mute:
+          type: boolean
+          description: A group's silences everything under it, their sends too
+        solo:
+          type: boolean
+          description: "A group's: solos everything under it"
+        off:
+          type: boolean
+          description: Kept in place, silent
+        out:
+          $ref: "#/components/schemas/MixId"
+          description: "A group's parent group (never itself or one under it); absent: the master"
+        effect:
+          $ref: "#/components/schemas/MixEffect"
+        eq:
+          $ref: "#/components/schemas/MixEQ"
+        compressor:
+          $ref: "#/components/schemas/MixCompressor"
+        delay:
+          $ref: "#/components/schemas/MixDelay"
+        limiter:
+          $ref: "#/components/schemas/MixLimiter"
+        sends:
+          $ref: "#/components/schemas/MixSends"
+        automation:
+          $ref: "#/components/schemas/MixLanes"
+    MixEffect:
+      type: object
+      required:
+        - type
+      additionalProperties: false
+      description: "An FX bus's effect, its type's fields only: reverb room, size, mix (new: Room 100 % 100 %); delay at 100 % wet, exactly one of time_ms and note, feedback, ping_pong (new: 1/4, 35 %, off); chorus rate_hz, depth (new: 0.8 Hz, 40 %)"
+      properties:
+        type:
+          type: string
+          enum:
+            - reverb
+            - delay
+            - chorus
+        room:
+          type: string
+          enum:
+            - room
+            - hall
+            - plate
+        size:
+          type: number
+          minimum: 50
+          maximum: 200
+          description: "% of the room's decay"
+        mix:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: "% wet against the bus's own input"
+        time_ms:
+          type: number
+          minimum: 1
+          maximum: 2000
+        note:
+          $ref: "#/components/schemas/MixNote"
+        feedback:
+          type: number
+          minimum: 0
+          maximum: 95
+          description: "%"
+        ping_pong:
+          type: boolean
+        rate_hz:
+          type: number
+          minimum: 0.1
+          maximum: 10
+        depth:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: "%"
+    MixPoints:
+      type: array
+      minItems: 1
+      maxItems: 500
+      items:
+        $ref: "#/components/schemas/MixPoint"
+      description: In time order, one per time
+    MixPoint:
+      type: object
+      required:
+        - t
+        - v
+      additionalProperties: false
+      properties:
+        t:
+          $ref: "#/components/schemas/MixSeconds"
+        v:
+          type: number
+          minimum: -100
+          maximum: 2000
+          description: In the lane's range (MixLane)
+    MixClip:
+      type: object
+      required:
+        - id
+        - take_id
+        - at
+        - in
+        - out
+      additionalProperties: false
+      description: "A take from `in` to `out` seconds, playing from `at` on the mix (its end: at + out - in); `out` within the take"
+      properties:
+        id:
+          $ref: "#/components/schemas/MixId"
+        take_id:
+          type: string
+          format: uuid
+          description: Your audio take
+        at:
+          $ref: "#/components/schemas/MixSeconds"
+        in:
+          $ref: "#/components/schemas/MixSeconds"
+        out:
+          $ref: "#/components/schemas/MixSeconds"
+        gain_db:
+          $ref: "#/components/schemas/MixGain"
+        fade_in:
+          type: number
+          minimum: 0
+          maximum: 10
+          description: Seconds; both fades within the clip
+        fade_out:
+          type: number
+          minimum: 0
+          maximum: 10
+        crossfade:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 1
+          description: An equal-power crossfade of this many seconds into the clip that starts at its end on its track, centred on the cut (each plays d/2 past it); dropped when no clip starts there
+    MixEQ:
+      type: object
+      required:
+        - on
+        - bands
+      additionalProperties: false
+      description: "An 8-band parametric EQ (was 3 bands; migrated as bands 1-3): new: 1 low shelf 120 Hz, 2 bell 1.2 kHz, 3 high shelf 8 kHz at 0 dB (on), 4 low cut 30 Hz, 5 bell 250 Hz, 6 bell 3 kHz, 7 notch 6 kHz Q 4, 8 high cut 18 kHz (off); shelves and cuts Q 0.707, bells Q 1"
+      properties:
+        on:
+          type: boolean
+        bands:
+          type: array
+          minItems: 8
+          maxItems: 8
+          items:
+            $ref: "#/components/schemas/MixEQBand"
+    MixEQBand:
+      type: object
+      required:
+        - type
+        - hz
+        - db
+        - q
+        - on
+      additionalProperties: false
+      description: One RBJ biquad; cuts and notch ignore db; a shelf at Q 0.707 is the old slope 1
+      properties:
+        type:
+          type: string
+          enum:
+            - bell
+            - low_shelf
+            - high_shelf
+            - low_cut
+            - high_cut
+            - notch
+        hz:
+          type: number
+          minimum: 20
+          maximum: 20000
+        db:
+          type: number
+          minimum: -18
+          maximum: 18
+        q:
+          type: number
+          minimum: 0.1
+          maximum: 18
+        on:
+          type: boolean
+    MixCompressor:
+      type: object
+      required:
+        - on
+        - threshold_db
+        - ratio
+        - makeup_db
+      additionalProperties: false
+      description: "New: -18 dB, 3:1, +0 dB"
+      properties:
+        on:
+          type: boolean
+        threshold_db:
+          type: number
+          minimum: -60
+          maximum: 0
+        ratio:
+          type: number
+          minimum: 1
+          maximum: 20
+        makeup_db:
+          type: number
+          minimum: 0
+          maximum: 24
+    MixDelay:
+      type: object
+      required:
+        - on
+        - feedback
+        - mix
+        - ping_pong
+      additionalProperties: false
+      description: "Exactly one of time_ms and note (new: 1/8, 35 %, 20 %)"
+      properties:
+        on:
+          type: boolean
+        time_ms:
+          type: number
+          minimum: 1
+          maximum: 2000
+        note:
+          $ref: "#/components/schemas/MixNote"
+        feedback:
+          type: number
+          minimum: 0
+          maximum: 95
+          description: "%"
+        mix:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: "%"
+        ping_pong:
+          type: boolean
+    MixLimiter:
+      type: object
+      required:
+        - on
+        - ceiling_db
+        - release_ms
+      additionalProperties: false
+      description: "New: -1 dB, 50 ms"
+      properties:
+        on:
+          type: boolean
+        ceiling_db:
+          type: number
+          minimum: -12
+          maximum: 0
+        release_ms:
+          type: number
+          minimum: 1
+          maximum: 1000
+    MixReference:
+      type: object
+      required:
+        - take_id
+        - strength
+        - match
+      additionalProperties: false
+      description: "A track whose tone, width and loudness the master matches (new: 70 %, match on)"
+      properties:
+        take_id:
+          type: string
+          format: uuid
+          description: Your audio take
+        strength:
+          type: number
+          minimum: 0
+          maximum: 100
+          description: "%"
+        match:
+          type: boolean
+    MixMaster:
+      type: object
+      required:
+        - gain_db
+        - lufs
+      additionalProperties: false
+      description: "The master strip: B in A/B (Mix vs Master) plays it"
+      properties:
+        gain_db:
+          $ref: "#/components/schemas/MixGain"
+        lufs:
+          oneOf:
+            - $ref: "#/components/schemas/MixLUFS"
+            - type: "null"
+          description: "Null: as mixed"
+        eq:
+          $ref: "#/components/schemas/MixEQ"
+          description: On the sum, before the fader and the master's chain (mix and master)
+        limiter:
+          $ref: "#/components/schemas/MixLimiter"
+        reference:
+          $ref: "#/components/schemas/MixReference"
+    MixTake:
+      type: object
+      required:
+        - id
+        - title
+        - url
+        - duration_s
+      properties:
+        id:
+          type: string
+          format: uuid
+        title:
+          type: string
+        url:
+          type: string
+          description: Signed
+        sound:
+          $ref: "#/components/schemas/SoundClass"
+        duration_s:
+          type: number
+          minimum: 0
+        sections:
+          type: array
+          items:
+            $ref: "#/components/schemas/AudioSection"
+          description: A song's tagged parts
+        stem:
+          $ref: "#/components/schemas/MixStem"
+          description: A stem's part (AudioInfo.stem)
+        stem_of:
+          type: string
+          format: uuid
+          description: A stem's source take; the page groups tracks whose takes share it
+    Mix:
+      type: object
+      required:
+        - id
+        - name
+        - revision
+        - doc
+        - duration_s
+        - takes
+        - can_undo
+        - can_redo
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        revision:
+          type: integer
+          minimum: 1
+        doc:
+          $ref: "#/components/schemas/MixDoc"
+        duration_s:
+          type: number
+          minimum: 0
+          description: Its last clip's end
+        takes:
+          type: object
+          additionalProperties:
+            $ref: "#/components/schemas/MixTake"
+          description: The takes the document names, by id (one deleted since is left out)
+        versions:
+          type: object
+          additionalProperties:
+            type: array
+            minItems: 2
+            items:
+              type: string
+              format: uuid
+          description: A clip take's versions, oldest first (its stack's audio takes of the same stem part and length within 10 ms), only for a take that has more than itself; the `clip` op's `take_id` picks one
+        regens:
+          type: array
+          items:
+            $ref: "#/components/schemas/MixRegen"
+          description: Its regenerates running or failed, oldest first (always sent)
+        can_undo:
+          type: boolean
+        can_redo:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+    MixRegenerate:
+      type: object
+      required:
+        - base_revision
+        - clips
+        - mode
+      additionalProperties: false
+      description: What to make again
+      properties:
+        base_revision:
+          type: integer
+          minimum: 1
+          description: The mix's current revision
+        clips:
+          type: array
+          minItems: 1
+          maxItems: 16
+          uniqueItems: true
+          items:
+            $ref: "#/components/schemas/MixId"
+          description: One clip, or stems of one song (one run serves them all; Via song only)
+        mode:
+          type: string
+          enum:
+            - repaint
+            - cover
+            - new_take
+            - new_part
+          description: "Repaint: the range made again; cover: in a new style (Keep); new_take: another take in the same style (a cover at Keep 0.9 with the source's own words); new_part (1.156, Lego): `track` made to fit the clip's song in the range, on a new track"
+        from:
+          $ref: "#/components/schemas/MixSeconds"
+          description: "Mix seconds, with `to` (3-90 s, inside every clip); absent: the whole clip (cover and new_take only)"
+        to:
+          $ref: "#/components/schemas/MixSeconds"
+        text:
+          type: string
+          maxLength: 2000
+          description: "The style (absent: the source song's own caption); Lego: the part's character (absent: the part's name)"
+        keep:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: "Cover only: how close to stay"
+        via:
+          type: string
+          enum:
+            - song
+            - stem
+            - lego
+          description: "A stem: song (its source repainted, split again; the default), stem (the stem itself; may add other instruments) or lego (1.156: the part made anew against the song's other stems on the mix; repaint and new_take); ignored for a track that is not a stem"
+        variant:
+          type: string
+          enum:
+            - turbo-2b
+            - xl-turbo
+            - xl-sft
+            - base-2b
+            - xl-base
+          description: "The ACE-Step model (absent: xl-turbo). Lego: base-2b (absent, or any other value) or xl-base; the two bases are for Lego only (422 `variant is turbo-2b, xl-turbo or xl-sft`)"
+        takes:
+          type: integer
+          enum:
+            - 1
+            - 2
+          description: "Runs at once (absent: 1): the first done is placed, the other kept as a version"
+        track:
+          $ref: "#/components/schemas/LegoTrack"
+          description: New_part's part (required there; else not allowed)
+    MixRegen:
+      type: object
+      required:
+        - id
+        - state
+        - step
+        - progress
+        - mode
+        - via
+        - clips
+        - from
+        - to
+        - run_ids
+        - estimate_s
+        - created_at
+      additionalProperties: false
+      description: One regenerate as it goes
+      properties:
+        id:
+          type: string
+          format: uuid
+        state:
+          type: string
+          enum:
+            - running
+            - failed
+          description: A done one leaves the list (its result is on the mix)
+        step:
+          type: string
+          enum:
+            - repaint
+            - split
+            - place
+          description: "Repaint: the ACE-Step runs (a cover too); split: the new song split again; place: the result going on the mix"
+        progress:
+          type: number
+          minimum: 0
+          maximum: 1
+          description: Of the current step's run
+        mode:
+          type: string
+          enum:
+            - repaint
+            - cover
+            - new_take
+            - new_part
+        via:
+          type: string
+          enum:
+            - song
+            - stem
+            - lego
+          description: Stem also for a track that is not a stem (its own take); lego for new_part
+        track:
+          $ref: "#/components/schemas/LegoTrack"
+          description: The part Lego makes (new_part, via lego)
+        clips:
+          type: array
+          items:
+            $ref: "#/components/schemas/MixId"
+        from:
+          type:
+            - number
+            - "null"
+          description: "Mix seconds; null: the whole clip"
+        to:
+          type:
+            - number
+            - "null"
+        run_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          description: Its runs so far, in order
+        estimate_s:
+          type: number
+          minimum: 0
+          description: GPU seconds it should take when warm
+        error:
+          type: string
+          description: "Failed: why (a run's error, or `Clip changed · in Gallery` when the clip moved on: its takes stay)"
+        created_at:
+          type: string
+          format: date-time
+    MixRender:
+      type: object
+      required:
+        - revision
+        - mode
+      additionalProperties: false
+      description: What to render
+      properties:
+        revision:
+          type: integer
+          minimum: 1
+          description: The mix's current revision
+        mode:
+          type: string
+          enum:
+            - mix
+            - master
+            - stems
+            - send
+            - takes
+          description: "Mix: as mixed; master: through the master; stems: a ZIP of each track; send: a new sequence of the stems; takes: the stems as takes only (`MediaJob.take_ids`)"
+        lufs:
+          oneOf:
+            - $ref: "#/components/schemas/MixLUFS"
+            - type: "null"
+          description: "Master only: the target (absent: the master's, else the reference's when it matches; null, alpha.13 row 7: none, as mixed, the reference match and limiters kept)"
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: "Send only: the sequence's name (absent: <mix>)"
+    MixFrame:
+      type: object
+      required:
+        - at_s
+        - section
+        - tracks
+        - buses
+        - master
+      additionalProperties: false
+      description: "The mix at a time; loudness is an estimate: a take's measured integrated loudness (Take facts) plus its level, no effects or pan law"
+      properties:
+        at_s:
+          type: number
+          minimum: 0
+        section:
+          type:
+            - string
+            - "null"
+          description: The section playing
+        tracks:
+          type: array
+          maxItems: 16
+          items:
+            $ref: "#/components/schemas/MixFrameTrack"
+        buses:
+          type: array
+          maxItems: 8
+          description: Each bus then
+          items:
+            type: object
+            required:
+              - id
+              - name
+              - kind
+              - audible
+              - level_db
+              - pan
+              - out
+            additionalProperties: false
+            properties:
+              id:
+                $ref: "#/components/schemas/MixId"
+              name:
+                type: string
+              kind:
+                type: string
+                enum:
+                  - fx
+                  - group
+              audible:
+                type: boolean
+                description: Not off or muted, nor a group it goes through (FX returns are solo-safe)
+              level_db:
+                type: number
+                description: Its fader or volume lane
+              pan:
+                type:
+                  - number
+                  - "null"
+                description: "A group's (or its lane); null: an FX bus"
+              out:
+                oneOf:
+                  - $ref: "#/components/schemas/MixId"
+                  - type: "null"
+                description: "A group's parent; null: the master"
+        master:
+          type: object
+          required:
+            - gain_db
+            - lufs
+            - target
+          additionalProperties: false
+          properties:
+            gain_db:
+              $ref: "#/components/schemas/MixGain"
+            lufs:
+              type:
+                - number
+                - "null"
+              description: The audible tracks' loudness summed with the master fader; null when none is measured
+            target:
+              oneOf:
+                - $ref: "#/components/schemas/MixLUFS"
+                - type: "null"
+    MixFrameTrack:
+      type: object
+      required:
+        - track
+        - name
+        - audible
+        - clip
+        - take_id
+        - offset_s
+        - level_db
+        - pan
+        - out
+        - sends
+        - delay_mix
+        - lufs
+      additionalProperties: false
+      properties:
+        track:
+          $ref: "#/components/schemas/MixId"
+        name:
+          type: string
+        audible:
+          type: boolean
+          description: Not off or muted, nor a group it goes through; soloed (itself or a group it goes through) when any track or group is
+        clip:
+          oneOf:
+            - $ref: "#/components/schemas/MixId"
+            - type: "null"
+          description: "The clip playing; null: none"
+        take_id:
+          type:
+            - string
+            - "null"
+          format: uuid
+        offset_s:
+          type:
+            - number
+            - "null"
+          description: Seconds into the take
+        level_db:
+          type:
+            - number
+            - "null"
+          description: Fader or volume lane, clip gain and fades (-60 floor); null when no clip plays
+        pan:
+          type: number
+          minimum: -100
+          maximum: 100
+        out:
+          oneOf:
+            - $ref: "#/components/schemas/MixId"
+            - type: "null"
+          description: "Its group; null: the master"
+        sends:
+          type: object
+          additionalProperties:
+            type: number
+          description: "(was reverb_db): each send that is on, dB (or its lane), by FX bus id"
+        delay_mix:
+          type:
+            - number
+            - "null"
+          description: "The delay's mix % (or its lane); null: no delay on"
+        lufs:
+          type:
+            - number
+            - "null"
+          description: "The take's measured loudness plus level_db; null: not measured or nothing plays"
+    MixSummary:
+      type: object
+      required:
+        - id
+        - name
+        - revision
+        - tracks
+        - clips
+        - duration_s
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        name:
+          type: string
+        revision:
+          type: integer
+          minimum: 1
+        tracks:
+          type: integer
+          minimum: 0
+        clips:
+          type: integer
+          minimum: 0
+        duration_s:
+          type: number
+          minimum: 0
+        updated_at:
+          type: string
+          format: date-time
+    MixList:
+      type: object
+      required:
+        - mixes
+        - next_cursor
+      properties:
+        mixes:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/MixSummary"
+        next_cursor:
+          type:
+            - string
+            - "null"
+          description: Pass as `cursor` for the next page; null on the last page
+    MixCreate:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: "Absent: named from its first take (a stem's: \"<song> · mix\"), else Untitled mix"
+        takes:
+          type: array
+          minItems: 1
+          maxItems: 16
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
+          description: A track per take, its clip the whole take at 0:00
+        doc:
+          $ref: "#/components/schemas/MixDoc"
+    MixPatch:
+      type: object
+      required:
+        - name
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+    MixTrackNew:
+      type: object
+      required:
+        - name
+      additionalProperties: false
+      properties:
+        id:
+          $ref: "#/components/schemas/MixId"
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+        stem:
+          $ref: "#/components/schemas/MixStem"
+        colour:
+          $ref: "#/components/schemas/MixColour"
+        gain_db:
+          $ref: "#/components/schemas/MixGain"
+        pan:
+          type: number
+          minimum: -100
+          maximum: 100
+    MixClipNew:
+      type: object
+      required:
+        - take_id
+        - at
+        - out
+      additionalProperties: false
+      properties:
+        id:
+          $ref: "#/components/schemas/MixId"
+        take_id:
+          type: string
+          format: uuid
+        at:
+          $ref: "#/components/schemas/MixSeconds"
+        in:
+          $ref: "#/components/schemas/MixSeconds"
+          description: "Absent: 0"
+        out:
+          $ref: "#/components/schemas/MixSeconds"
+        gain_db:
+          $ref: "#/components/schemas/MixGain"
+        fade_in:
+          type: number
+          minimum: 0
+          maximum: 10
+        fade_out:
+          type: number
+          minimum: 0
+          maximum: 10
+    MixOp:
+      description: One named edit; every op's fields are closed; a set's fields absent are kept
+      oneOf:
+        - type: object
+          required:
+            - op
+            - track
+          additionalProperties: false
+          description: "A track (after `after`, absent: last)"
+          properties:
+            op:
+              const: track_add
+            track:
+              $ref: "#/components/schemas/MixTrackNew"
+            after:
+              $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - id
+            - set
+          additionalProperties: false
+          description: A track's name, look, level, pan, mute, solo and off (null takes stem or colour off)
+          properties:
+            op:
+              const: track
+            id:
+              $ref: "#/components/schemas/MixId"
+            set:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 80
+                stem:
+                  oneOf:
+                    - $ref: "#/components/schemas/MixStem"
+                    - type: "null"
+                colour:
+                  oneOf:
+                    - $ref: "#/components/schemas/MixColour"
+                    - type: "null"
+                gain_db:
+                  $ref: "#/components/schemas/MixGain"
+                pan:
+                  type: number
+                  minimum: -100
+                  maximum: 100
+                mute:
+                  type: boolean
+                solo:
+                  type: boolean
+                off:
+                  type: boolean
+        - type: object
+          required:
+            - op
+            - id
+            - by
+          additionalProperties: false
+          description: A track one place up (-1) or down (1)
+          properties:
+            op:
+              const: track_move
+            id:
+              $ref: "#/components/schemas/MixId"
+            by:
+              type: integer
+              enum:
+                - -1
+                - 1
+        - type: object
+          required:
+            - op
+            - id
+          additionalProperties: false
+          description: A track with its clips
+          properties:
+            op:
+              const: track_delete
+            id:
+              $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - id
+          additionalProperties: false
+          description: A copy of a track under it, `<name> copy`, its clips with new ids
+          properties:
+            op:
+              const: track_duplicate
+            id:
+              $ref: "#/components/schemas/MixId"
+            new_id:
+              $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - track
+            - clip
+          additionalProperties: false
+          description: A clip on a track where it is free (`<track> is taken there.`)
+          properties:
+            op:
+              const: clip_add
+            track:
+              $ref: "#/components/schemas/MixId"
+            clip:
+              $ref: "#/components/schemas/MixClipNew"
+        - type: object
+          required:
+            - op
+            - id
+            - at
+          additionalProperties: false
+          description: "A clip to `at`, on `track` (absent: its own)"
+          properties:
+            op:
+              const: clip_move
+            id:
+              $ref: "#/components/schemas/MixId"
+            at:
+              $ref: "#/components/schemas/MixSeconds"
+            track:
+              $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - id
+          additionalProperties: false
+          description: "A clip's head (`in`: its start moves with it, the sound stays where it plays) or tail (`out`)"
+          properties:
+            op:
+              const: clip_trim
+            id:
+              $ref: "#/components/schemas/MixId"
+            in:
+              $ref: "#/components/schemas/MixSeconds"
+            out:
+              $ref: "#/components/schemas/MixSeconds"
+        - type: object
+          required:
+            - op
+            - id
+            - set
+          additionalProperties: false
+          description: A clip's level and fades (0 or null takes one off)
+          properties:
+            op:
+              const: clip
+            id:
+              $ref: "#/components/schemas/MixId"
+            set:
+              type: object
+              additionalProperties: false
+              properties:
+                gain_db:
+                  oneOf:
+                    - $ref: "#/components/schemas/MixGain"
+                    - type: "null"
+                fade_in:
+                  oneOf:
+                    - type: number
+                      minimum: 0
+                      maximum: 10
+                    - type: "null"
+                fade_out:
+                  oneOf:
+                    - type: number
+                      minimum: 0
+                      maximum: 10
+                    - type: "null"
+                crossfade:
+                  oneOf:
+                    - type: number
+                      minimum: 0
+                      maximum: 1
+                    - type: "null"
+                  description: Seconds into the clip starting at its end (0 or null takes it off)
+                take_id:
+                  type: string
+                  format: uuid
+                  description: Another of its versions (Mix.versions; else 422 `Not a version of this clip`)
+        - type: object
+          required:
+            - op
+            - id
+            - at
+          additionalProperties: false
+          description: A clip in two at mix time `at` (inside it); the second `new_id`
+          properties:
+            op:
+              const: clip_split
+            id:
+              $ref: "#/components/schemas/MixId"
+            at:
+              $ref: "#/components/schemas/MixSeconds"
+            new_id:
+              $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - id
+          additionalProperties: false
+          description: A copy of a clip right after it on its track; to loop a clip N times, chain N-1 of them, each from the last copy (id the previous new_id)
+          properties:
+            op:
+              const: clip_duplicate
+            id:
+              $ref: "#/components/schemas/MixId"
+            new_id:
+              $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - ids
+          additionalProperties: false
+          description: Clips
+          properties:
+            op:
+              const: clip_delete
+            ids:
+              type: array
+              minItems: 1
+              maxItems: 1000
+              uniqueItems: true
+              items:
+                $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - track
+          additionalProperties: false
+          description: "The 8-band EQ of a track, group, FX bus or `master` (absent: a new one): set {on} (null takes it off), reset (the new EQ's bands), band (1-8) with band_set (its fields over what it has); one of set, band_set, reset"
+          properties:
+            op:
+              const: eq
+            track:
+              $ref: "#/components/schemas/MixId"
+            set:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  properties:
+                    on:
+                      type: boolean
+                - type: "null"
+            band:
+              type: integer
+              minimum: 1
+              maximum: 8
+            band_set:
+              type: object
+              additionalProperties: false
+              properties:
+                type:
+                  type: string
+                  enum:
+                    - bell
+                    - low_shelf
+                    - high_shelf
+                    - low_cut
+                    - high_cut
+                    - notch
+                hz:
+                  type: number
+                  minimum: 20
+                  maximum: 20000
+                db:
+                  type: number
+                  minimum: -18
+                  maximum: 18
+                q:
+                  type: number
+                  minimum: 0.1
+                  maximum: 18
+                on:
+                  type: boolean
+            reset:
+              type: boolean
+        - type: object
+          required:
+            - op
+            - track
+            - set
+          additionalProperties: false
+          description: A track's or group's compressor (Gentle, Vocal, Punch are values); null takes it off
+          properties:
+            op:
+              const: compressor
+            track:
+              $ref: "#/components/schemas/MixId"
+            set:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  properties:
+                    on:
+                      type: boolean
+                    threshold_db:
+                      type: number
+                      minimum: -60
+                      maximum: 0
+                    ratio:
+                      type: number
+                      minimum: 1
+                      maximum: 20
+                    makeup_db:
+                      type: number
+                      minimum: 0
+                      maximum: 24
+                - type: "null"
+        - type: object
+          required:
+            - op
+            - track
+            - set
+          additionalProperties: false
+          description: "A track's or group's delay: time_ms unsyncs it, note syncs it to the bpm; null takes it off"
+          properties:
+            op:
+              const: delay
+            track:
+              $ref: "#/components/schemas/MixId"
+            set:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  properties:
+                    on:
+                      type: boolean
+                    time_ms:
+                      type: number
+                      minimum: 1
+                      maximum: 2000
+                    note:
+                      $ref: "#/components/schemas/MixNote"
+                    feedback:
+                      type: number
+                      minimum: 0
+                      maximum: 95
+                    mix:
+                      type: number
+                      minimum: 0
+                      maximum: 100
+                    ping_pong:
+                      type: boolean
+                - type: "null"
+        - type: object
+          required:
+            - op
+            - track
+            - set
+          additionalProperties: false
+          description: A track's or group's limiter; null takes it off
+          properties:
+            op:
+              const: limiter
+            track:
+              $ref: "#/components/schemas/MixId"
+            set:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  properties:
+                    on:
+                      type: boolean
+                    ceiling_db:
+                      type: number
+                      minimum: -12
+                      maximum: 0
+                    release_ms:
+                      type: number
+                      minimum: 1
+                      maximum: 1000
+                - type: "null"
+        - type: object
+          required:
+            - op
+            - track
+            - lane
+            - points
+          additionalProperties: false
+          description: "A lane of a track, group or FX bus, whole (empty or null clears it); a lane the strip lacks is refused (`Echo is a delay: no Size lane.`)"
+          properties:
+            op:
+              const: automation
+            track:
+              $ref: "#/components/schemas/MixId"
+            lane:
+              $ref: "#/components/schemas/MixLane"
+            points:
+              oneOf:
+                - type: array
+                  maxItems: 500
+                  items:
+                    $ref: "#/components/schemas/MixPoint"
+                - type: "null"
+        - type: object
+          required:
+            - op
+            - set
+          additionalProperties: false
+          description: "The master: level, loudness target (null: as mixed), limiter and reference (null takes either off; given fields over what it has)"
+          properties:
+            op:
+              const: master
+            set:
+              type: object
+              additionalProperties: false
+              properties:
+                gain_db:
+                  $ref: "#/components/schemas/MixGain"
+                lufs:
+                  oneOf:
+                    - $ref: "#/components/schemas/MixLUFS"
+                    - type: "null"
+                limiter:
+                  oneOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        on:
+                          type: boolean
+                        ceiling_db:
+                          type: number
+                          minimum: -12
+                          maximum: 0
+                        release_ms:
+                          type: number
+                          minimum: 1
+                          maximum: 1000
+                    - type: "null"
+                reference:
+                  oneOf:
+                    - type: object
+                      additionalProperties: false
+                      properties:
+                        take_id:
+                          type: string
+                          format: uuid
+                        strength:
+                          type: number
+                          minimum: 0
+                          maximum: 100
+                        match:
+                          type: boolean
+                    - type: "null"
+        - type: object
+          required:
+            - op
+            - section
+          additionalProperties: false
+          description: A section marker (one per time)
+          properties:
+            op:
+              const: section_add
+            section:
+              type: object
+              required:
+                - name
+                - at
+              additionalProperties: false
+              properties:
+                id:
+                  $ref: "#/components/schemas/MixId"
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 40
+                at:
+                  $ref: "#/components/schemas/MixSeconds"
+        - type: object
+          required:
+            - op
+            - id
+            - set
+          additionalProperties: false
+          description: A section's name or time
+          properties:
+            op:
+              const: section
+            id:
+              $ref: "#/components/schemas/MixId"
+            set:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 40
+                at:
+                  $ref: "#/components/schemas/MixSeconds"
+        - type: object
+          required:
+            - op
+            - id
+          additionalProperties: false
+          description: A section marker
+          properties:
+            op:
+              const: section_delete
+            id:
+              $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - set
+          additionalProperties: false
+          description: "The mix's tempo (null: 120)"
+          properties:
+            op:
+              const: mix
+            set:
+              type: object
+              additionalProperties: false
+              properties:
+                bpm:
+                  oneOf:
+                    - type: number
+                      minimum: 20
+                      maximum: 300
+                    - type: "null"
+        - type: object
+          required:
+            - op
+            - bus
+          additionalProperties: false
+          description: "An FX bus (its effect over its type's defaults; absent: Reverb) or a group, after bus `after` (absent: last); named by its effect or `Group <n>` when no name; `A mix has at most 4 FX buses.` / `… 4 groups.`"
+          properties:
+            op:
+              const: bus_add
+            bus:
+              type: object
+              required:
+                - kind
+              additionalProperties: false
+              properties:
+                id:
+                  $ref: "#/components/schemas/MixId"
+                kind:
+                  type: string
+                  enum:
+                    - fx
+                    - group
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 40
+                colour:
+                  $ref: "#/components/schemas/MixColour"
+                effect:
+                  $ref: "#/components/schemas/MixEffectSet"
+            after:
+              $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - id
+            - set
+          additionalProperties: false
+          description: "A bus's name, colour, level, mute, off; a group's pan and solo; an FX bus's effect (its fields over what it has; another type starts at its defaults and drops its fx: lanes)"
+          properties:
+            op:
+              const: bus
+            id:
+              $ref: "#/components/schemas/MixId"
+            set:
+              type: object
+              additionalProperties: false
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                  maxLength: 40
+                colour:
+                  oneOf:
+                    - $ref: "#/components/schemas/MixColour"
+                    - type: "null"
+                gain_db:
+                  $ref: "#/components/schemas/MixGain"
+                pan:
+                  type: number
+                  minimum: -100
+                  maximum: 100
+                mute:
+                  type: boolean
+                solo:
+                  type: boolean
+                off:
+                  type: boolean
+                effect:
+                  $ref: "#/components/schemas/MixEffectSet"
+        - type: object
+          required:
+            - op
+            - id
+            - by
+          additionalProperties: false
+          description: A bus one place left (-1) or right (1)
+          properties:
+            op:
+              const: bus_move
+            id:
+              $ref: "#/components/schemas/MixId"
+            by:
+              type: integer
+              enum:
+                - -1
+                - 1
+        - type: object
+          required:
+            - op
+            - id
+          additionalProperties: false
+          description: A bus; a group's tracks and groups go to its own out, an FX bus's sends and send lanes go
+          properties:
+            op:
+              const: bus_delete
+            id:
+              $ref: "#/components/schemas/MixId"
+        - type: object
+          required:
+            - op
+            - tracks
+            - to
+          additionalProperties: false
+          description: "The output of tracks and groups: a group, or null for the master; a loop is refused (`That makes a loop: Drums feeds Perc.`); Group selected is bus_add group then route in one call"
+          properties:
+            op:
+              const: route
+            tracks:
+              type: array
+              minItems: 1
+              maxItems: 24
+              uniqueItems: true
+              items:
+                $ref: "#/components/schemas/MixId"
+            to:
+              oneOf:
+                - $ref: "#/components/schemas/MixId"
+                - type: "null"
+        - type: object
+          required:
+            - op
+            - from
+            - bus
+            - set
+          additionalProperties: false
+          description: "(replaces op reverb): a track's or group's send to an FX bus: the fields given over what it has (a new one: on, -18 dB, post); null takes it off"
+          properties:
+            op:
+              const: send
+            from:
+              $ref: "#/components/schemas/MixId"
+            bus:
+              $ref: "#/components/schemas/MixId"
+            set:
+              oneOf:
+                - type: object
+                  additionalProperties: false
+                  properties:
+                    on:
+                      type: boolean
+                    send_db:
+                      type: number
+                      minimum: -60
+                      maximum: 0
+                    pre:
+                      type: boolean
+                - type: "null"
+    MixEffectSet:
+      type: object
+      additionalProperties: false
+      description: An FX bus's effect fields to set (MixEffect's; time_ms unsyncs a delay, note syncs it)
+      properties:
+        type:
+          type: string
+          enum:
+            - reverb
+            - delay
+            - chorus
+        room:
+          type: string
+          enum:
+            - room
+            - hall
+            - plate
+        size:
+          type: number
+          minimum: 50
+          maximum: 200
+        mix:
+          type: number
+          minimum: 0
+          maximum: 100
+        time_ms:
+          type: number
+          minimum: 1
+          maximum: 2000
+        note:
+          $ref: "#/components/schemas/MixNote"
+        feedback:
+          type: number
+          minimum: 0
+          maximum: 95
+        ping_pong:
+          type: boolean
+        rate_hz:
+          type: number
+          minimum: 0.1
+          maximum: 10
+        depth:
+          type: number
+          minimum: 0
+          maximum: 100
+    MixEdits:
+      type: object
+      required:
+        - base_revision
+        - ops
+      additionalProperties: false
+      properties:
+        base_revision:
+          type: integer
+          minimum: 1
+          description: The revision the ops were planned on (409 when it is not the current one)
+        ops:
+          type: array
+          minItems: 1
+          maxItems: 200
+          items:
+            $ref: "#/components/schemas/MixOp"
+        dry_run:
+          type: boolean
+          default: false
+          description: "Try it: the same answer, nothing stored"
+    MixDiff:
+      type: object
+      required:
+        - tracks
+        - clips
+        - sections
+        - buses
+      additionalProperties: false
+      description: What changed, by id, in document order (studio-made ids in `added`); `tracks` are strips (a clip's change is in `clips`)
+      properties:
+        tracks:
+          $ref: "#/components/schemas/MagicIdDiff"
+        clips:
+          $ref: "#/components/schemas/MagicIdDiff"
+        sections:
+          $ref: "#/components/schemas/MagicIdDiff"
+        buses:
+          $ref: "#/components/schemas/MagicIdDiff"
+    MixEditResult:
+      type: object
+      required:
+        - revision
+        - dry_run
+        - mix
+        - diff
+        - summary
+        - warnings
+      properties:
+        revision:
+          type: integer
+          minimum: 1
+          description: "The stored revision; a dry run: the current one"
+        dry_run:
+          type: boolean
+        mix:
+          $ref: "#/components/schemas/Mix"
+          description: "As GET answers it (a dry run: what it would be)"
+        diff:
+          $ref: "#/components/schemas/MixDiff"
+        summary:
+          type: string
+          description: What it changes in the mixer's words (`Drums volume −1.5 → −4.5 dB`)
+        warnings:
+          type: array
+          items:
+            type: string
+          description: Never a refusal
+    MixRevisionItem:
+      type: object
+      required:
+        - revision
+        - by
+        - via
+        - saved_at
+        - ops_summary
+        - tracks
+      properties:
+        revision:
+          type: integer
+          minimum: 1
+        by:
+          type: string
+          enum:
+            - user
+            - studio
+        via:
+          type:
+            - string
+            - "null"
+          enum:
+            - web
+            - api
+            - mcp
+            - assistant
+            - null
+        saved_at:
+          type: string
+          format: date-time
+        ops_summary:
+          type: string
+          description: "The op names of an /edits call, else the write's kind (create, undo, redo, restore); an Assistant's edit: its summary"
+        tracks:
+          type: integer
+          minimum: 0
+    MixRevisionList:
+      type: object
+      required:
+        - revisions
+      properties:
+        revisions:
+          type: array
+          maxItems: 100
+          items:
+            $ref: "#/components/schemas/MixRevisionItem"
     MagicSnapshot:
       type: object
       required:
@@ -24784,6 +27419,93 @@ components:
           type: integer
           minimum: 1
         summary:
+          type: string
+    VoiceDesignRun:
+      type: object
+      required:
+        - name
+        - design
+        - line
+      additionalProperties: false
+      description: "Alpha.13 row 11: design_voice's input without a board"
+      properties:
+        name:
+          type: string
+          minLength: 1
+          maxLength: 80
+          description: The voice's name in the library (kept with voice_id)
+        design:
+          type: string
+          minLength: 1
+          maxLength: 2000
+        line:
+          type: string
+          minLength: 1
+          maxLength: 500
+        language:
+          type: string
+          pattern: ^[a-z]{2,3}(-[A-Za-z0-9]{2,8}){0,3}$
+        voice_id:
+          type: string
+          format: uuid
+          description: "A voice made before: these words, no new voice"
+        session_id:
+          type: string
+          format: uuid
+          description: "The run's session; absent: a new one"
+    VoiceDesigned:
+      type: object
+      required:
+        - voice_id
+        - session_id
+        - started
+        - seconds
+      properties:
+        voice_id:
+          type: string
+          format: uuid
+        session_id:
+          type: string
+          format: uuid
+        started:
+          type: array
+          items:
+            type: object
+            required:
+              - run_id
+            properties:
+              run_id:
+                type: string
+                format: uuid
+        seconds:
+          type:
+            - number
+            - "null"
+          description: "The estimate, GPU seconds (null: unknown)"
+    VoiceSave:
+      type: object
+      required:
+        - take_id
+        - consent
+      additionalProperties: false
+      description: "Alpha.13 row 11: save_voice's input without a board, with the voice-rights OK"
+      properties:
+        take_id:
+          type: string
+          format: uuid
+        consent:
+          type: boolean
+          description: "True: you have the right to use this voice"
+    VoiceSaved:
+      type: object
+      required:
+        - voice_id
+        - name
+      properties:
+        voice_id:
+          type: string
+          format: uuid
+        name:
           type: string
     MagicViewsCreate:
       type: object
