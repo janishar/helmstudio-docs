@@ -1,33 +1,23 @@
 ---
-// Site-wide notice while helmstudio is in alpha. Used by the home/Tour layout and, via the Banner override, every docs page.
+// Site-wide notice while helmstudio is in alpha. Used by the showcase layout and, via the Banner override, every docs page.
+// A plain NoticeBar in the Design System: t1b on s3, the Alpha badge in a1, links as link chips.
 ---
 <div class="alpha-banner" role="note" data-pagefind-ignore>
-  <span class="tag">Alpha</span><span class="msg">helmstudio is early software: things will change, and some will break.</span><span class="links"><a href="/start/whats-new/">What's new</a><span aria-hidden="true">·</span><a href="https://github.com/janishar/helmstudio/issues">Report an issue</a></span>
+  <span class="tag">Alpha</span><span class="msg">helmstudio is early software: things will change, and some will break.</span><span class="links"><a class="lk" href="/start/whats-new/">What's new</a><a class="lk" href="https://github.com/janishar/helmstudio/issues">Report an issue</a></span>
 </div>
 
 <style>
   .alpha-banner {
-    --lime: var(--a1, var(--hs-a1));
-    --orange: var(--a2, var(--hs-a2));
-    --ink: var(--on1, var(--hs-on1));
-    --text: var(--t1, var(--sl-color-white));
-    --soft: var(--t2, var(--sl-color-gray-3));
     display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 12px;
-    padding: 9px max(16px, env(safe-area-inset-left, 0px));
-    background:
-      linear-gradient(90deg, color-mix(in srgb, var(--lime) 16%, transparent), color-mix(in srgb, var(--orange) 16%, transparent));
-    border-bottom: 1px solid color-mix(in srgb, var(--lime) 22%, transparent);
-    color: var(--text);
-    font-size: 13.5px; line-height: 1.4; text-align: center; text-wrap: balance;
+    padding: 8px max(16px, env(safe-area-inset-left, 0px));
+    background: var(--s1);
+    color: var(--t1b);
+    font: 400 13px/18px var(--font-sans); text-align: center; text-wrap: balance;
   }
   .tag {
-    padding: 2px 9px; border-radius: 999px;
-    background: linear-gradient(120deg, var(--lime), var(--orange));
-    color: var(--ink);
-    font: 700 11px/1.5 var(--mono, var(--sl-font-mono)); letter-spacing: .08em; text-transform: uppercase;
+    display: inline-flex; align-items: center; height: 22px; padding: 0 9px; border-radius: var(--r-pill);
+    background: var(--a1); color: var(--on1);
+    font: 700 11px/14px var(--font-sans); letter-spacing: 0.04em;
   }
-  .msg { color: var(--text); }
-  .links { display: inline-flex; gap: 8px; color: var(--soft); }
-  .links a { color: var(--text); text-decoration: none; border-bottom: 1px solid color-mix(in srgb, var(--lime) 55%, transparent); }
-  .links a:hover { border-bottom-color: var(--lime); }
+  .links { display: inline-flex; gap: 6px; }
 </style>

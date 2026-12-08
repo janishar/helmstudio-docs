@@ -1,145 +1,168 @@
-/* helmstudio's own themes (web_service/styles/tokens.css): Forest ink for dark, Parchment for light.
-   Headings in Bricolage Grotesque, text in Inter, code in JetBrains Mono, the app's organic radius. */
-:root {
-  --sl-font: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
-  --sl-font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
-  --hs-display: 'Bricolage Grotesque Variable', 'Inter Variable', sans-serif;
-  --hs-radius: 18px 18px 18px 8px;
+/* The docs (Starlight) in helmstudio's Design System (alpha.12): Forest ink for dark, Parchment for light.
+   Headings in Bricolage Grotesque, text in Inter, code in JetBrains Mono; tonal surfaces, the organic radius, link chips. */
+@import './tokens.css';
 
-  /* Forest ink */
-  --hs-g: #0e1512;
-  --hs-p0: #131c17;
-  --hs-s1: #16201b;
-  --hs-s2: #1e2a24;
-  --hs-ln: #3d5146;
-  --hs-a1: #b9e37a;
-  --hs-on1: #17200a;
-  --hs-a2: #ff8552;
-
-  --sl-color-accent-low: #26351a;
-  --sl-color-accent: #b9e37a;
-  --sl-color-accent-high: #e2f4c4;
-  --sl-color-white: #f0f2e8;
-  --sl-color-gray-1: #dfe5d8;
-  --sl-color-gray-2: #cfdacb;
-  --sl-color-gray-3: #a9b8ab;
-  --sl-color-gray-4: #5a7265;
-  --sl-color-gray-5: #3d5146;
-  --sl-color-gray-6: #1e2a24;
-  --sl-color-black: #0e1512;
-  --sl-color-bg-nav: #0e1512;
-  --sl-color-bg-sidebar: #0e1512;
-  --sl-color-hairline-light: #26342d;
-  --sl-color-hairline: #26342d;
-  --sl-color-hairline-shade: #090e0c;
-  --sl-color-text-accent: #b9e37a;
-}
-
+/* Starlight's names on the Design System's tokens (unlayered, so they win in both themes) */
+:root,
 :root[data-theme='light'] {
-  /* Parchment */
-  --hs-g: #f3ede2;
-  --hs-p0: #f8f3ea;
-  --hs-s1: #fbf7ef;
-  --hs-s2: #ffffff;
-  --hs-ln: #cdbfa8;
-  --hs-a1: #c8553d;
-  --hs-on1: #ffffff;
-  --hs-a2: #2f5d8a;
+  --sl-font: var(--font-sans);
+  --sl-font-mono: var(--font-mono);
 
-  --sl-color-accent-low: #f2d8cc;
-  --sl-color-accent: #c8553d;
-  --sl-color-accent-high: #7d2f1f;
-  --sl-color-white: #1f1a14;
-  --sl-color-gray-1: #3a3228;
-  --sl-color-gray-2: #554b3e;
-  --sl-color-gray-3: #6e6455;
-  --sl-color-gray-4: #a8987f;
-  --sl-color-gray-5: #cdbfa8;
-  --sl-color-gray-6: #efe7d9;
-  --sl-color-gray-7: #f8f3ea;
-  --sl-color-black: #f3ede2;
-  --sl-color-bg-nav: #f3ede2;
-  --sl-color-bg-sidebar: #f3ede2;
-  --sl-color-hairline-light: #e6ddcd;
-  --sl-color-hairline: #dcd1be;
-  --sl-color-hairline-shade: #cdbfa8;
-  --sl-color-text-accent: #b04a33;
+  --sl-color-white: var(--t1);
+  --sl-color-gray-1: var(--t1b);
+  --sl-color-gray-2: var(--t1b);
+  --sl-color-gray-3: var(--t2);
+  --sl-color-gray-4: var(--dash);
+  --sl-color-gray-5: var(--ln);
+  --sl-color-gray-6: var(--s3);
+  --sl-color-gray-7: var(--s2);
+  --sl-color-black: var(--g);
+  --sl-color-bg: var(--g);
+  --sl-color-bg-nav: color-mix(in srgb, var(--s1) 88%, transparent);
+  --sl-color-bg-sidebar: transparent;
+  --sl-color-bg-inline-code: var(--s3);
+  --sl-color-hairline-light: var(--s3);
+  --sl-color-hairline: var(--s3);
+  --sl-color-hairline-shade: transparent;
+
+  --sl-color-accent-low: color-mix(in srgb, var(--a1) 18%, var(--s1));
+  --sl-color-accent: var(--a1);
+  --sl-color-accent-high: color-mix(in srgb, var(--a1) 50%, var(--t1));
+  --sl-color-text-accent: var(--a2);
+  --sl-color-text-invert: var(--on1);
+
+  /* state colours for asides, badges and cards */
+  --sl-color-green: var(--ok);
+  --sl-color-green-high: var(--ok);
+  --sl-color-green-low: color-mix(in srgb, var(--ok) 12%, var(--s1));
+  --sl-color-orange: var(--warn);
+  --sl-color-orange-high: var(--warn);
+  --sl-color-orange-low: color-mix(in srgb, var(--warn) 12%, var(--s1));
+  --sl-color-red: var(--bad);
+  --sl-color-red-high: var(--bad);
+  --sl-color-red-low: color-mix(in srgb, var(--bad) 12%, var(--s1));
+  --sl-color-blue: var(--kind-sound);
+  --sl-color-blue-high: var(--kind-sound);
+  --sl-color-blue-low: color-mix(in srgb, var(--kind-sound) 12%, var(--s1));
+  --sl-color-purple: var(--kind-music);
+  --sl-color-purple-high: var(--kind-music);
+  --sl-color-purple-low: color-mix(in srgb, var(--kind-music) 12%, var(--s1));
 }
 
-body {
-  background-color: var(--hs-g);
-}
-
-/* the app's faint warm light from the top left */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1100px 620px at 14% -12%, rgba(255, 196, 120, 0.09), transparent 62%),
-    radial-gradient(900px 640px at 108% 112%, color-mix(in srgb, var(--hs-a1) 6%, transparent), transparent 60%);
-}
+body { background-color: var(--g); }
 .page,
-.main-frame,
-header.header {
-  background: transparent;
-}
-header.header {
-  backdrop-filter: blur(10px);
-  background-color: color-mix(in srgb, var(--hs-g) 82%, transparent);
-}
+.main-frame { background: transparent; }
+header.header { backdrop-filter: blur(10px); }
 
 h1,
 h2,
 h3,
 h4,
-.sl-markdown-content :is(h1, h2, h3, h4),
-.hero h1 {
-  font-family: var(--hs-display);
+.sl-markdown-content :is(h1, h2, h3, h4) {
+  font-family: var(--font-display);
+  font-weight: 700;
   letter-spacing: -0.02em;
 }
-.sl-markdown-content h2 {
-  font-weight: 700;
+
+/* search: the Field look */
+site-search button[data-open-modal] {
+  border: 0;
+  border-radius: var(--r-field);
+  background: var(--s4);
+}
+site-search button[data-open-modal]:hover { background: var(--s5); }
+
+/* sidebar: menu rows; the current page an s3 pill (no inverted fill) */
+.sidebar-pane { background: color-mix(in srgb, var(--s1) 55%, transparent); }
+.sidebar-content a {
+  border-radius: var(--r-menu-row);
+  transition: background-color 120ms ease, color 120ms ease;
+}
+.sidebar-content a:hover { background: var(--s3); color: var(--t1); }
+.sidebar-content a[aria-current='page'],
+.sidebar-content a[aria-current='page']:hover,
+.sidebar-content a[aria-current='page']:focus {
+  background: var(--s3);
+  color: var(--t1);
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 var(--a1);
 }
 
-/* cards, asides and link cards take the organic radius */
+/* links in prose are link chips (alpha.12: no underlined links) */
+.sl-markdown-content a:not(:where(.not-content *)):not(.sl-anchor-link, .sl-link-button) {
+  color: var(--a2);
+  font-weight: 500;
+  text-decoration: none;
+  padding: 0 4px;
+  margin: 0 -1px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--a2) 11%, transparent);
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  transition: background-color 120ms ease;
+}
+.sl-markdown-content a:not(:where(.not-content *)):not(.sl-anchor-link, .sl-link-button):hover {
+  color: var(--a2);
+  background: color-mix(in srgb, var(--a2) 20%, transparent);
+}
+.sl-markdown-content a:not(:where(.not-content *)) code { background: transparent; padding: 0; }
+
+/* screenshots in the docs sit like the app's floating panels */
+.sl-markdown-content img {
+  border-radius: var(--r-pop);
+  box-shadow: var(--shadow-pop);
+}
+
+/* cards, link cards, asides, pagination: surfaces told apart by tone and shadow, not borders */
 .card,
 .sl-link-card,
+.pagination-links a {
+  border: 0;
+  border-radius: var(--r-pop);
+  background: var(--s1) var(--sheen);
+  box-shadow: var(--shadow-bevel);
+}
+.sl-link-card:hover,
+.pagination-links a:hover {
+  background: var(--s2) var(--sheen);
+  box-shadow: var(--shadow-pop);
+}
+.card .icon { border: 0; border-radius: var(--r-field); }
 .starlight-aside {
-  border-radius: var(--hs-radius);
+  border: 0;
+  border-radius: var(--r-pop);
+  box-shadow: inset 3px 0 0 var(--sl-color-asides-border);
 }
-.card {
-  background: var(--hs-s1);
-  border-color: var(--hs-ln);
-}
-.sl-link-card {
-  background: var(--hs-s1);
-}
+.sl-markdown-content :is(table) { border-radius: var(--r-field); }
 
-/* the hero: wordmark-sized title with the lime-to-orange accent */
-.hero h1 {
-  font-size: clamp(2.6rem, 6vw, 4.2rem);
-  line-height: 1.04;
-  letter-spacing: -0.025em;
-}
-.hero .hs-grad {
-  background: linear-gradient(155deg, var(--hs-a1), var(--hs-a2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-}
-.hero .tagline {
-  color: var(--sl-color-gray-2);
+/* buttons: the key and the bevel chip */
+.sl-link-button {
+  font-weight: 500;
+  transition: background-color 120ms ease, transform 120ms ease, filter 120ms ease;
 }
 .sl-link-button.primary {
-  background: linear-gradient(155deg, var(--hs-a1), var(--hs-a2));
   border: 0;
-  color: var(--hs-on1);
-  border-radius: 999px 999px 999px 6px;
-  font-weight: 600;
+  border-radius: var(--r-key);
+  background: var(--a1) linear-gradient(180deg, rgba(255, 255, 255, 0.35), rgba(255, 255, 255, 0) 55%);
+  box-shadow: var(--shadow-key);
+  color: var(--on1);
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.04em;
 }
-.sl-link-button.secondary {
-  border-radius: 999px 999px 999px 6px;
+.sl-link-button.primary:hover { filter: brightness(1.07); transform: translateY(-1px); }
+.sl-link-button.secondary,
+.sl-link-button.minimal {
+  border: 0;
+  border-radius: var(--r-pill);
+  background: var(--s3);
+  box-shadow: var(--shadow-bevel);
+  color: var(--t1);
+}
+.sl-link-button.secondary:hover,
+.sl-link-button.minimal:hover { background: var(--s4); }
+@media (prefers-reduced-motion: reduce) {
+  .sidebar-content a,
+  .sl-link-button,
+  .sl-markdown-content a { transition-duration: 0.01ms; }
 }

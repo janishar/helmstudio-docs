@@ -1,5 +1,5 @@
 ---
-// The approved helmstudio Tour design: its own nav and footer, outside the docs theme.
+// The showcase pages in helmstudio's Design System: their own nav and footer, outside the docs theme.
 import '@fontsource-variable/inter';
 import '@fontsource-variable/bricolage-grotesque';
 import '@fontsource-variable/jetbrains-mono';
@@ -7,6 +7,8 @@ import '../styles/showcase.css';
 import AlphaBanner from '../components/AlphaBanner.astro';
 interface Props { title: string; description: string; image?: string; imageAlt?: string }
 const { title, description, image = 'assistant-create', imageAlt = "Create in helmstudio with the Assistant drawer open" } = Astro.props;
+const path = Astro.url.pathname;
+const links = [['/assistant/', 'Assistant'], ['/magic/', 'Magic'], ['/code-shots/', 'Code shots'], ['/tour/', 'Tour'], ['/start/introduction/', 'Docs']];
 ---
 <!doctype html>
 <html lang="en">
@@ -42,22 +44,14 @@ const { title, description, image = 'assistant-create', imageAlt = "Create in he
         helmstudio
       </a>
       <div class="navlinks">
-        <a href="/assistant/">Assistant</a>
-        <a href="/magic/">Magic</a>
-        <a href="/code-shots/">Code shots</a>
-        <a href="/tour/">Tour</a>
-        <a href="/start/introduction/">Docs</a>
-        <a href="https://github.com/janishar/helmstudio">GitHub</a>
+        {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+        <a href="https://github.com/janishar/helmstudio"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
       </div>
       <details class="navmenu">
         <summary aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
         <div class="navmenu-panel">
-          <a href="/assistant/">Assistant</a>
-          <a href="/magic/">Magic</a>
-          <a href="/code-shots/">Code shots</a>
-          <a href="/tour/">Tour</a>
-          <a href="/start/introduction/">Docs</a>
-          <a href="https://github.com/janishar/helmstudio">GitHub</a>
+          {links.map(([href, label]) => <a href={href} aria-current={path === href ? 'page' : undefined}>{label}</a>)}
+          <a href="https://github.com/janishar/helmstudio"><svg class="gh" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 .3a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2c-3.3.7-4-1.6-4-1.6-.6-1.4-1.4-1.8-1.4-1.8-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 0-.8.4-1.3.7-1.6-2.7-.3-5.5-1.3-5.5-6 0-1.2.5-2.3 1.3-3.1-.2-.4-.6-1.6 0-3.2 0 0 1-.3 3.4 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.6.2 2.8 0 3.2.9.8 1.3 1.9 1.3 3.2 0 4.6-2.8 5.6-5.5 5.9.5.4.9 1.1.9 2.2v3.3c0 .3.1.7.8.6A12 12 0 0 0 12 .3"/></svg>GitHub</a>
         </div>
       </details>
       <script is:inline>
@@ -84,7 +78,7 @@ const { title, description, image = 'assistant-create', imageAlt = "Create in he
   </script>
   <div class="wrap">
     <footer>
-      <span>helmstudio · Apache-2.0 · <a href="/start/introduction/" style="color:inherit">Docs</a></span>
+      <span>helmstudio · Apache-2.0 · <a class="lk" href="/start/introduction/">Docs</a></span>
       <span>Every take in these screens was made with helmstudio.</span>
     </footer>
   </div>
