@@ -21,7 +21,7 @@ helmstudio runs open models on your own machines. Models come in **families**. E
 | [MiniMax H3](/models/minimax-h3/) | Video with sound | Native (h3 on a Mac, SGLang on NVIDIA) | Base | Base fp8 |
 | [Qwen3-TTS](/models/qwen3-tts/) | Voice | PyTorch | Custom voice, Voice design | Custom voice, Voice design |
 | [ZONOS3](/models/zonos3/) | Voice | Native | Mini | Mini |
-| [ACE-Step 1.5](/models/ace-step/) | Music, song edits | PyTorch | 2B turbo, XL turbo, XL sft | Listed, not tested yet |
+| [ACE-Step 1.5](/models/ace-step/) | Music, song edits | PyTorch | 2B turbo, XL turbo, XL sft, 2B base, XL base | Listed, not tested yet |
 | [MiniMax Music 3](/models/minimax-music3/) | Music | PyTorch | Base | Listed, not tested yet |
 | [Stable Audio 3](/models/stable-audio-3/) | Sound effects | PyTorch | Small SFX | Listed, not tested yet |
 | [MMAudio](/models/mmaudio/) | Sound effects, sound for a video | PyTorch | Large 44k v2 | Listed, not tested yet |
@@ -29,6 +29,7 @@ helmstudio runs open models on your own machines. Models come in **families**. E
 | [Qwen Omni](/models/qwen-omni/) | Listens to a take and answers | MLX | Q8_0 (30B), 3B Q8_0 | Not offered |
 | [SeedVR2](/models/seedvr2/) | Bigger video (Upscale) | PyTorch | 3B, 7B | Listed, not tested yet |
 | [Revoice](/models/revoice/) | New voices on a take's speakers | PyTorch | One pack | Listed, not tested yet |
+| [Unlimited-SVG](/models/unlimited-svg/) | An image redrawn as an SVG | Native | Unlimited-SVG | Listed, not tested yet |
 
 A workflow can do more than one task. Qwen Image and MiniMax H3 Image make an image from text, and turn into an edit
 as soon as you add reference images. The mode shows as a badge on Create.
@@ -90,6 +91,7 @@ the size, the machine and the licence. Some licences must be accepted before the
 | Qwen Omni | Apache License 2.0 (Qwen3-Omni 30B); Qwen Research License Agreement (Qwen2.5-Omni 3B) |
 | SeedVR2 | Apache License 2.0 (weights); ComfyUI, which runs it, GPL-3.0 |
 | Revoice | CC BY-NC 4.0 (DiariZen, non-commercial), GPL-3.0 (Seed-VC), MIT (htdemucs) |
+| Unlimited-SVG | MIT License |
 
 <Aside type="note">
 LTX-2.5 and Stable Audio 3 are gated on Hugging Face. The host that downloads them needs a Hugging Face access token.
@@ -128,6 +130,7 @@ preset for the final.
 | Listening to a take's sound for the Assistant | [Qwen Omni](/models/qwen-omni/) |
 | A bigger, sharper video | [SeedVR2](/models/seedvr2/) |
 | New voices on a take, with lips still in sync | [Revoice](/models/revoice/) |
+| A logo, icon or title art as an editable SVG | [Unlimited-SVG](/models/unlimited-svg/) |
 
 **Mind memory.** Larger sizes, longer clips, `bf16` and Base variants raise the peak. If a run does not fit, lower
 the size, the length or the precision, or pick another host.

@@ -66,6 +66,8 @@ the same greying and reasons. Its replies are short: the result or the question 
 - **Pipelines**: turn a brief into a pipeline, test a judge, and start, pause, resume, retry or stop a batch.
 - **Magic**: build a board from a brief, change blocks, run them, compare and pin takes, and send the board to the
   Timeline. See [On a Magic board](#on-a-magic-board).
+- **Mixer**: add and split tracks, set strips, effects, buses, groups, sends and automation, regenerate a part,
+  master, export, and send to the Timeline or Magic. See [Mixer](/studio/mixer/).
 - **Timeline**: place, trim, split and order clips, make shots and voice lines, re-render, and export with a preset
   or its own settings.
 - **Gallery**: find takes, filter, sort, star, rename and delete them, with a card for each delete (such as exports
@@ -165,9 +167,12 @@ board since it read it, the change says so, and the Assistant reads the board ag
 - **@**: type `@` in the message box to pick from a list: **Skills** first, then **Elements**, **Takes** (newest
   first) and **Uploads**. Keep typing to search. A take goes in as a chip.
 - **Attach**: press the paperclip (**Attach a file**), paste, or drop files on the chat.
-  - Pictures (PNG, JPEG, WebP) and audio upload to your Uploads first, then go with your message: up to 8.
+  - Pictures (PNG, JPEG, WebP), audio and video upload to your Uploads first, then go with your message: up to 8.
+  - Video: MP4, MOV, WebM or M4V, up to 10 minutes and 2 GB. One that is not an H.264 MP4 is converted in the browser
+    first (**Optimising**). It goes with its length and facts.
   - Text files (txt, md, csv, json, srt, vtt, fountain, fdx, yaml) and PDFs go in as their text: up to 4.
-  - Video can't be attached yet.
+  - A long PDF is cut at a page, with a note such as **40 of 120 pages**. A scanned PDF (no text) sends its first 4
+    pages as pictures, counted in the 8. PDFs up to 100 MB.
 
 ![Media in an answer: a video take with Open and Use in…](/screens/assistant-media.jpg)
 

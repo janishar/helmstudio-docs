@@ -1,75 +1,80 @@
 ---
-title: What's new in 0.1.0-alpha.12
-description: "A redesigned studio, a star on every take, files for the Assistant, and a new Export dialog."
+title: What's new in 0.1.0-alpha.13
+description: "The Mixer, Image → SVG, the Vector code style, and video and any PDF for the Assistant."
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.12 is out, released on 8 December 2026 as a pre-release. Get it from
+0.1.0-alpha.13 is out, released on 9 December 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs: [Install and run](/start/install/).
 
-## A redesigned studio
+## The Mixer
 
-Every screen is rebuilt to one design system: the rail, buttons, dialogs, menus and cards, and Create, Gallery, Magic,
-Timeline, Pipelines, Settings, Models and the Assistant.
+A multitrack mixer, in the rail after Magic. See [Mixer](/studio/mixer/).
 
-- **Create**: the kinds are icons, and the page never scrolls.
-- **Settings**: Hub and System are now one [Settings](/studio/settings/), in three groups: **You**, **AI** and
-  **Studio**. Pages are at most 960 px wide, with icons in the left panel.
-- The rail answers a click at once.
+- Channel strips with a live spectrum, **EQ**, **Comp**, **Dly** and **Lim**, pan, **S**, **M**, **A**, a fader and
+  an LED meter.
+- An 8-band parametric EQ: drag the dots.
+- Up to 4 FX buses (Reverb **Room**, **Hall** or **Plate**, Delay, Chorus) with pre- or post-fader sends, and up to 4
+  groups.
+- **Split stems**: 4 stems with htdemucs, or 6 with BS-Roformer-SW.
+- **Regenerate part**: Repaint, Cover or New take on a range, kept as versions with A/B. **New part** adds an
+  instrument that fits the song, on ACE-Step's 2B base or XL base.
+- Loop a clip (×2, ×4, ×8, **To end**), automation lanes, zoom, and the Inspector and console toggles (**I**, **C**).
+- The master: loudness target, limiter, and A/B against the mastered mix or a reference.
+- **Export** the mix or its stems, **Send to Timeline** and **Send to Magic**.
 
-## Star anywhere
+![The Mixer: the track lanes, the console of channel strips, the master and the Inspector](/screens/mixer.jpg)
 
-A star on every take, clip, block and picker tile, and **Star** in every right-click menu. The Gallery's **Starred**
-filter and sort find them.
+## Image → SVG
 
-## The Assistant attaches files
+[Unlimited-SVG](/models/unlimited-svg/) redraws a logo, icon or title art as an editable SVG.
 
-- Pictures, audio, text files (txt, md, csv, json, srt, fountain…) and the text of PDFs. Not video yet. See
-  [Attach takes and files](/studio/assistant/#attach-takes-and-files).
-- A provider's limit says why, such as **Claude limit reached · resets 4:30**.
-- A 200k-token window by default, and each screen sends only its own tools.
-- The floating Assistant's height drags.
+- The **Image → SVG** template on Create, and **To SVG…** on image takes. See
+  [Image to SVG](/studio/create/#image-to-svg).
+- The SVG view: **Preview**, **Code** and **Original**, with **Copy SVG** and **Download** (SVG or PNG).
+- Code shots' new **Vector** style animates an SVG: **Draw**, **Assemble**, **Morph** or **Pop**. See
+  [Vector](/studio/code-shots/#vector).
 
-## Export dialog
+## The Assistant attaches video and any PDF
 
-The Timeline's [Export](/studio/timeline/#export) is redesigned:
+- Video: MP4, MOV, WebM or M4V, up to 10 minutes. It goes with its facts.
+- A long PDF is cut at a page with a note; a scanned one sends its first 4 pages as pictures.
 
-- A preview strip: the first frame, length, size, frame rate and estimated file size.
-- Presets as tiles, settings as cards, and the plan's warnings as chips.
-- Big exports finish: the upload no longer encodes again.
-
-![The Export dialog: the first frame with the length, the output size, frame rate and estimated file size, five preset tiles with YouTube 4K picked, the settings cards, and the plan: Re-encode and three warnings](/screens/timeline-export.jpg)
+See [Attach takes and files](/studio/assistant/#attach-takes-and-files).
 
 ## Elsewhere
 
-- **Code shots**: an `Effects:` line adds sound effects, such as a gull or waves, placed as cues. See
-  [Write the prompt](/studio/code-shots/#write-the-prompt). Cached prompt tokens count a tenth against the budget. A
-  code take names its prompt in **What went in**.
-- **Magic**: **Play** shows the transitions as **Send** makes them (wipe, fade through black, morph). The player
-  floats while the side panel stays open.
-- **Create**: audio and video inputs are named as such. **What went in** shows a song's lyrics, with **Copy**.
-- **Upscale** shows each model's peak memory against the host's budget.
-- **Local LLM servers** hold their memory only while they run.
-- **Mac app**: the studio runs over https with HTTP/2. **Connect Claude Code** in Settings adds helmstudio's MCP
-  server to Claude Code, signed in from the app.
-- **[helm mcp](/mcp/tools/)**: `upload` takes sound (WAV, MP3, M4A), and new tools `batch_control`, `stop_batch`,
-  `manage_timeline`, `delete_timeline` and `star_take`.
+- **ACE-Step 1.5**: **2B base** and **XL base** for songs, Repaint, Cover and Extend: the most varied takes. See
+  [ACE-Step 1.5](/models/ace-step/).
+- **Code shots**: single-line texts, such as narration, get one box per line. Only Cutline's credits keep **Role** and
+  **Name**.
+- **[helm mcp](/mcp/tools/)**: the Mixer's tools (`create_mix`, `edit_mix`, `split_stems`, `regenerate_part`,
+  `render_mix` and more); `add_to_library`, `edit_library_item`, `frame_take`, `mux_take`, `edit_take` (in place of
+  `star_take`), `save_workflow`, `upload_lora`, `edit_lora`, `sessions`, `get_run`, `hosts`, `models` and
+  `read_model_guide`. `design_voice` and `save_voice` work without a board; `upload` takes video.
+- The Assistant runs workflows, and deletes sessions and runs with a card.
+- **Fixes**: a Qwen3-TTS voice-design take no longer runs past its line or distorts. Magic's side panel shows 4 lines
+  of a long prompt, then **More**. **Add from Gallery** shows at most 5 takes a row. The Mac app's menu opens over a
+  full-screen app.
 - The Assistant and helm mcp can do all of the above.
 
-## Known limits in 0.1.0-alpha.12
+## Known limits in 0.1.0-alpha.13
 
-- The Assistant can't attach video yet.
-- Code shots: a one-line text (such as narration) gets the credits' role and name boxes. They render only on a Mac,
-  not yet with the Windows and Linux `compose.yml`; 3D styles need a GPU host.
+- Image → SVG and the ACE-Step bases are tested on a Mac only, not on NVIDIA.
+- The Mixer's EQ has no 12 or 48 dB cut slopes yet.
+- Code shots render only on a Mac, not yet with the Windows and Linux `compose.yml`; 3D styles need a GPU host.
 - After updating, restart Your Claude subscription: in the Mac app's menu bar (the **h** icon), choose **Restart
   runners**; from source, run `make runners`. Then check that [Settings › Plugins](/studio/settings/) shows it
   **Running**.
 - The rest are as in 0.1.0-alpha.10.
 
 ## Earlier releases
+
+- **0.1.0-alpha.12:** a redesigned studio, a **Star** on every take, files for the
+  [Assistant](/studio/assistant/#attach-takes-and-files), and a new [Export](/studio/timeline/#export) dialog.
 
 - **0.1.0-alpha.11:** [Code shots](/studio/code-shots/), videos an AI writes as code in 16 styles; Export settings
   with presets; Gallery [name stacks](/studio/gallery/#name-stacks); and Magic's **Send** and **Export**.
@@ -102,4 +107,4 @@ The Timeline's [Export](/studio/timeline/#export) is redesigned:
   [Web search](/plugins/web-search/), [skills](/plugins/skills/) and [Media tools](/plugins/media-tools/), render
   times on every take, a faster Gallery, and a Mac app that updates itself.
 
-Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.11/CHANGELOG.md).
+Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.13/CHANGELOG.md).

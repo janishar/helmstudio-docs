@@ -32,10 +32,14 @@ Repaint, Cover and Extend show on a music take as **Repaint**, **Cover** and **E
 | 2B turbo | The default. Fast drafts and edits. About 10 GB to download. |
 | XL turbo | The larger 4B model, better sound. It shares the planner, text encoder and decoder with 2B turbo, and adds about 20 GB. |
 | XL sft | The best detail and closest to the style, for final takes: 50 steps with guidance, about 2.5 times XL turbo's time. Adds about 20 GB. |
+| 2B base | The untuned 2B model: the most varied takes, looser to the style. 50 steps with guidance. Adds about 4.5 GB beside 2B turbo. |
+| XL base | The untuned XL model: as varied as 2B base, richer sound. 50 steps with guidance. Adds about 20 GB. |
 
 Each needs about 24 GB of memory for 30 s of song, and about 26 GB for 2 minutes. On a Mac, 30 s of song takes
-about 16 s on a turbo and 36 s on XL sft; 2 minutes take about 2 min 9 s on XL sft. Use a turbo for drafts and XL sft
-for the final take.
+about 16 s on a turbo, 35 s on 2B base, 36 s on XL sft and 38 s on XL base; 2 minutes take about 2 min 9 s on XL sft.
+Use a turbo for drafts and XL sft for the final take; use a base for variety.
+
+The [Mixer](/studio/mixer/#new-part)'s **New part** runs on 2B base or XL base.
 
 ## Planner
 
@@ -57,8 +61,8 @@ Turn on **No rewrite** under **Advanced** to keep your style as written. The len
 | Time | Auto, 2/4, 3/4, 4/4, 6/8 | Auto | Beats per bar. |
 | Vocal language | Auto, or one of 20 languages | Auto | The language sung. Auto tells it from the lyrics. |
 | Reference | one song | none | A song, voice or sound whose sound the new song borrows. The first 30 s are used. |
-| Steps | Auto, or 1 to 100 | Auto | Auto is 8 on the turbos (made for 8) and 50 on XL sft. More steps take longer. |
-| Guidance | 1 to 15 | 7 | XL sft only. Higher keeps closer to the style, but too high overdoes it. |
+| Steps | Auto, or 1 to 100 | Auto | Auto is 8 on the turbos (made for 8) and 50 on XL sft and the bases. More steps take longer. |
+| Guidance | 1 to 15 | 7 | XL sft and the bases only. Higher keeps closer to the style, but too high overdoes it. |
 | Seed | -1 or a number | -1 | -1 is random. |
 
 ## Edits

@@ -1,15 +1,15 @@
 ---
 title: MCP tools
-description: The 52 tools and two resources helm mcp offers, by group, with what each one does and whether it writes.
+description: The 84 tools and two resources helm mcp offers, by group, with what each one does and whether it writes.
 sidebar:
   order: 2
 ---
 
-`helm mcp` offers 52 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
+`helm mcp` offers 84 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
 depending on your client. **Destructive** tools are marked so your client can ask before each call. See
 [Use helmstudio from Claude](/mcp/) to set it up.
 
-Inputs such as images and clips are passed as **take ids**. `upload` turns a local image into a take.
+Inputs such as images and clips are passed as **take ids**. `upload` turns a local file into a take.
 
 ## Workflows and runs
 
@@ -18,11 +18,23 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `list_workflows` | Read | The workflows you can run (templates and your own), with their params. |
 | `get_workflow` | Read | One workflow and its node schemas: params, types, ranges and defaults. |
 | `plan_run` | Read | What a run would cost before it starts: the host, its planned memory, or why it cannot run. |
-| `run_workflow` | Write | Starts a run and returns at once. At most 4 of this server's runs wait or run at a time. |
+| `run_workflow` | Write | Starts a run and returns at once. At most 4 of this server's runs wait or run at a time. `use` puts a take in the workflow's input (**Use in**), `again` repeats a take's settings (**Retry**), `preset` applies a Create preset, `count` queues 1 to 4 on consecutive seeds. |
 | `wait_run` | Read | Waits for a run to end, up to 10 minutes, with progress. Returns its take ids; `out_dir` also saves the files; `format` saves audio as `mp3` or `wav`. |
 | `cancel_run` | Write | Cancels a queued or running run. |
 | `delete_run` | Destructive | Deletes a finished run. Its takes stay in the gallery. Cannot be undone. |
 | `delete_session` | Destructive | Deletes a session with nothing running. Its takes stay. Cannot be undone. |
+| `sessions` | Read | Your Create sessions, newest first; with a session id, its runs and takes. |
+| `rename_session` | Write | Renames a Create session. |
+| `get_run` | Read | One run: status, stage, error, the enhanced prompt and its takes. |
+| `save_workflow` | Destructive | Saves a workflow variant: copies a template or yours, changes yours (title or graph, checked first), or deletes yours. |
+
+## Machines and models
+
+| Tool | Kind | What it does |
+|---|---|---|
+| `hosts` | Read | The machines: up, busy, memory, and how many runs wait on each. |
+| `models` | Read | The models: variants, add-ons, licences, and which machine has each downloaded. |
+| `read_model_guide` | Read | A model family's whole guide (good and weak at, settings, pitfalls) and its recipes, to write prompts from. |
 
 ## Takes and library
 
@@ -35,10 +47,16 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `find_speakers` | Read | Finds the speakers in a video or audio take: who speaks when, other sound and overlaps. Use before `revoice`. |
 | `revoice` | Write | Gives a take's speakers new voices, timing kept, as a new take. See [Revoice](/studio/revoice-upscale/#revoice). |
 | `upscale` | Write | Makes a video take bigger with SeedVR2 as a new take. `plan: true` returns the time and memory only. See [Upscale](/studio/revoice-upscale/#upscale). |
-| `star_take` | Write | Stars or unstars a take, as the menus' **Star** does. |
-| `upload` | Write | Uploads a local PNG, JPEG or WebP image, or a WAV, MP3 or M4A sound (up to 10 minutes), as a take, to use as an input. |
+| `edit_take` | Write | Renames a take, or stars or unstars it, as the menus' **Rename** and **Star** do. |
+| `frame_take` | Write | A video take's first or last frame as an image take, to chain keyframes. |
+| `mux_take` | Write | Saves an audio take with a video take: a new video take with that sound, cut or padded to the video. |
+| `upload` | Write | Uploads a local PNG, JPEG or WebP image, a WAV, MP3 or M4A sound, or an H.264 MP4 video (up to 2 GB), up to 10 minutes, as a take, to use as an input. |
 | `delete_take` | Destructive | Deletes a take from your gallery. Cannot be undone. |
 | `list_library` | Read | Your elements, looks, voices and LoRAs. With a pipeline id, that pipeline's memory. |
+| `add_to_library` | Write | Adds an element (`@handle`) from 1 to 4 image takes, a look (words, images, LoRAs, or a take's settings), or a voice cloned from 3 to 30 s of a take (`consent: true`). |
+| `edit_library_item` | Destructive | Changes a library item's name, notes, handle, pictures, or a character's voice; `delete: true` deletes it. Cannot be undone. |
+| `upload_lora` | Write | Uploads a local `.safetensors` LoRA (up to 2 GB) as yours. It is checked before it is ready. |
+| `edit_lora` | Destructive | Renames one of your LoRAs, or deletes it. Cannot be undone. |
 
 ## Code shots
 
@@ -106,8 +124,8 @@ write does what it says when it is called, and your client's own ask is the Yes.
 | `run_blocks` | Write | Runs named blocks, a lane's, every block not done, or a frame's `panels`. It plans first and answers the plan with the runs. |
 | `cancel_runs` | Write | Stops a board's runs still going: of named blocks, a lane, named runs, or all. A queued run drops at once, a running one at its next safe point. |
 | `make_views` | Write | With no `views`, the asset's sheet: one 2K picture, first on its sheet. Named `views` ("Front", "smiling") make single 1K pictures beside it. `detail` names a prop's or place's key part; `reference: false` makes them from their words only. `layout` (tall, wide, flying, serpent, tiny, prop, place), `saved_layout` or `spec` (up to 12 boxes, each with a name, tags, pose and size in fractions) sets the sheet's boxes. For a freeform asset, `prompts` gives each picture's words, one per view. |
-| `design_voice` | Write | Designs a character's voice from words and starts one run saying a line. |
-| `save_voice` | Write | Keeps the take you picked as that voice's clip and sets it on the asset. Needs `consent: true`: you have the right to use this voice. |
+| `design_voice` | Write | Designs a voice from words and starts one run saying a line: a character's on a board, or a library voice with a `name` and no board. |
+| `save_voice` | Write | Keeps the take you picked as that voice's clip; on a board it also sets it on the asset. Needs `consent: true`: you have the right to use this voice. |
 | `send_to_timeline` | Write | The board as a new sequence; the answer says what went and what it bakes. A board unchanged since its last send answers that send (`reused`), and nothing new is made. |
 | `edit_board` | Destructive | Applies edits in order, all or nothing, as one undo step. A block's `gain_db` sets its level, `fade_in` and `fade_out` its fades; a `crossfade` join blends two sound blocks; a block's `fit` and `speed` set how its take fits and fills; `canvas` changes the board's size, frame rate and fit (and Draft, then upscale); `off` turns a block or lane off; `mute` and `detach` set a shot's own sound; `request.refs` sets MiniMax H3 References; `look_book` sets the board's Look; scenes go on the Script lane; a frame's `request.panels` sets its panels; `ducking` sets Duck music. |
 | `restore_board` | Destructive | Brings back a kept revision as a new one. |
@@ -121,6 +139,30 @@ write does what it says when it is called, and your client's own ask is the Yes.
 
 Runs add their takes to the board as they finish. An edit made on an older revision still applies when only new
 takes came in since; if anything else changed, it is refused with the new revision number: read the board again.
+
+## Mixer
+
+The same tools the [Mixer](/studio/mixer/)'s Assistant has. Over MCP there is no card: a write does what it says when
+it is called.
+
+| Tool | Kind | What it does |
+|---|---|---|
+| `list_mixes` | Read | Your mixes, newest first; `q` finds them by name. |
+| `show_mix` | Read | One mix: its revision, tracks and clips, strips, effects, sends, automation, buses, master, sections, versions and running regenerates. |
+| `mix_frame` | Read | A mix at a time: the section, each track's clip, level, pan, output and sends, each bus's level, and the estimated loudness. |
+| `create_mix` | Write | A new mix: empty, or a track per audio take. |
+| `split_stems` | Write | Splits an audio take into stems, each a new take: htdemucs (vocals, drums, bass, other) or `bs-roformer-sw` (adds guitar and piano). |
+| `try_mix_edit` | Read | Tries edits without saving: the diff and warnings, or the edit that fails and why. |
+| `edit_mix` | Destructive | Applies edits (tracks, clips, strips, effects, buses, groups, sends, automation, master), all or nothing, as one undo step. |
+| `regenerate_part` | Write | Makes part of a clip again (repaint a 3 to 90 s range, cover, new take; a stem via the song, the stem or Lego), or `new_part`: a new instrument on a new track. `variant` picks the model; `wait: true` waits for the end. |
+| `render_mix` | Write | Renders the mix, the master, the stems (a ZIP) or a take per track. `out` waits and saves the file. |
+| `send_mix_to_timeline` | Write | Each track rendered through its strip, then a new sequence with each on its own audio track (up to 8). |
+| `mix_revisions` | Read | A mix's history: the last 100 revisions. |
+| `restore_mix` | Destructive | Brings back a kept revision as a new one. |
+| `rename_mix` | Write | Renames a mix. |
+| `delete_mix` | Destructive | Deletes a mix and its history. Its takes stay in the gallery. Cannot be undone. |
+
+To send a mix to Magic, `render_mix`, then `edit_board` adds each take as a music block.
 
 ## Resources
 

@@ -151,6 +151,27 @@ the **N failed · Clear** chip at the start of the strip removes all of them at 
 The **Take** tab also has **Star**, **Rename** and **Download**. **Save as…** (element, look, pipeline) is in the
 [Gallery](/studio/gallery/)'s menu.
 
+## Image to SVG
+
+**Image → SVG** redraws an image take as an SVG: shapes, paths and real text you can edit. It runs
+[Unlimited-SVG](/models/unlimited-svg/).
+
+1. Click the **Image** orb and pick the **Image → SVG** template, or choose **To SVG…** on an image take (in its
+   menu here or in the [Gallery](/studio/gallery/#take-actions)).
+2. Put the image in the **Take** input.
+3. Set **Detail**: **Exact** for logos, text and diagrams (the same drawing every time), **Loose** for photos and art.
+4. Press **Generate**.
+
+While it draws, the run's tile shows its tokens. A drawing past its **Length cap** fails as **Incomplete SVG**: try
+**Loose**, or crop the image.
+
+An SVG take has an **SVG** badge. **Full screen** (**F**) opens its view:
+
+- **Preview**, **Code** (the SVG text) and **Original** (the image it was drawn from).
+- **Copy SVG** and **Download ›** **SVG** or **PNG**.
+
+Use an SVG take in a [code shot](/studio/code-shots/#vector) to animate it.
+
 ## References
 
 Workflows that take images (and, for MiniMax H3, videos and sounds) have a references list in the Inspector.
@@ -205,7 +226,8 @@ Choose **Music** to make a song or an instrumental from a style and lyrics. Thre
   second of song on a Mac. It has no BPM, key, reference song or editing.
 - **ACE-Step 1.5**, **2B turbo** or **XL turbo**, is fast (about 16 s for 30 s of song on a Mac) and can set BPM, key
   and time, borrow the sound of a reference song, and edit songs. **XL sft** sounds richer and takes about 2.5 times
-  as long: use it for the final take.
+  as long: use it for the final take. **2B base** and **XL base** give the most varied takes, at about XL sft's
+  time; XL base sounds richer.
 
 Generate shows the time before you run. See [MiniMax Music 3](/models/minimax-music3/) and
 [ACE-Step 1.5](/models/ace-step/).

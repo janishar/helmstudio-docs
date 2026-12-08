@@ -1,6 +1,6 @@
 ---
 title: Code shots
-description: "Videos drawn by code: a model writes a web page and your Mac renders it frame by frame. Exact text, maps, titles, credits and explainers in 16 styles; re-renders use no tokens."
+description: "Videos drawn by code: a model writes a web page and your Mac renders it frame by frame. Exact text, maps, titles, credits, explainers and animated SVGs in 17 styles; re-renders use no tokens."
 sidebar:
   order: 2.5
 ---
@@ -47,7 +47,7 @@ Code shots render on a Mac host. With none up, the key says **No render runner**
 ## Pick a style
 
 The **Style** card shows the chosen style; the quick thumbs beside it are the chosen one, then your recent ones.
-**All 16** (or the card) opens the style browser: search, **2D** or **3D**, **Recent**, then each pack. Hover a tile to
+**All 17** (or the card) opens the style browser: search, **2D** or **3D**, **Recent**, then each pack. Hover a tile to
 play its loop; click or press Enter to use it. Right-click a style for **Use** and **Open guide** (admins also get
 **Pack ›**).
 
@@ -74,6 +74,7 @@ A style is a look, not a template. Its sample scene only shows the look; the wri
 | **Routeworn** | A hand-drawn map with a route | Travel, history, chase |
 | **Chalkline** | Chalk, glass or white board | Explainer, lesson |
 | **Wordbeat** | Moving words on the beat | Lyrics, quotes, speech |
+| **Vector** | Your SVG drawn on, assembled, morphed or popped | Logos, icons, title type |
 | **Free** | Whatever the prompt asks | Fillers, overlays, anything no style fits |
 
 3D styles need the Mac's GPU, and **Stills first** is on for them by default. Free is the fallback: pick a style when
@@ -85,7 +86,9 @@ one fits.
   in at the middle; the pen draws the route, a pin drops at each stop."
 - **Names count as typed.** Places, people and titles you name may appear on screen (Routeworn labels "Japan" and
   "India" from "a trip from Japan to India"). The writer never invents a name, credit, brand or logo.
-- Words that must appear exactly go in the style's **Text** rows (title, credits, lines, stops).
+- Words that must appear exactly go in the style's **Text** rows (title, credits, lines, stops). A list such as
+  Brushtale's **Narration** has a box per line, with **Add line** and **×**. Only Cutline's **Credits** have a
+  **Role** and a **Name** per line (**Add credit**).
 - Ask plainly to break a style's default: "on a real map of Asia", "in red tones", "in colour".
 - **Sound:** a line such as `Sound: slow piano, rain` sets the music in place of the style's own.
 - **Effects:** with **Music + effects**, a line such as `Effects: gull: a seagull cry, waves: waves on sand` adds
@@ -101,11 +104,25 @@ Each style lists its own inputs as tiles; pick a take for each.
 - **Photo**, **Picture**, **Hero**, **Backdrop**, **Set**: the picture is the subject. The writer restyles and animates
   it, never draws a second copy.
 - **Logo** and **Music** (Cutline, Wordbeat): your logo, or a track to cut to.
+- **SVG** (Vector): an SVG take, such as one from [Image → SVG](/studio/create/#image-to-svg). An SVG take given to
+  any style goes in as its `.svg`, so the writer can draw, cut, morph and recolour it.
 - **Free** takes **Under** (a video) and **Image 1** to **Image 3**.
 
 **Under** is an overlay: the clip plays under the page, and the page draws on top (lower thirds, titles, arrows,
 captions). The shot takes the clip's length (Length rounds down to its whole seconds), and the clip's own sound is
 kept. Say where on screen and when.
+
+## Vector
+
+**Vector** animates an SVG: a logo, an icon or title art.
+
+- **Motion**: **Draw** (strokes draw on, then fills), **Assemble** (parts fly in by group), **Morph** (shapes grow
+  into the parts) or **Pop** (groups pop on the beat).
+- **Colour**: **Keep** (the SVG's own colours), **Mono** (one ink) or **Palette** (**Paper**, **Night** or
+  **Blueprint**).
+- **Tempo** (bpm) and **Size**.
+- With no SVG, the **Title** is drawn as vector type.
+- A picture (PNG, JPEG, WebP) works too, as one part.
 
 ## Stills first, then Fix
 
@@ -221,7 +238,7 @@ A style pack is a [plugin](/plugins/) of kind `code-styles`. Only admins add pac
 | `for` | What it is for, one line. |
 | `options` | Up to 12 settings: enum, int, float or bool, with `label`, `default`, `min`, `max`. |
 | `inputs` | Up to 6: `name`, `label`, `accepts` (`image`, `audio` or `video`). |
-| `texts` | Up to 6: `name`, `label`, `max` characters, and `rows` for a list such as credits. |
+| `texts` | Up to 6: `name`, `label`, `max` characters, and `rows` for a list (a box per line). `credits: true` makes each line a role and a name. |
 | `tokens` | A first guess of tokens to write: `in` and `out`. |
 | `sound` | Optional: `music` (a prompt) and `effects` (cue name → prompt). |
 

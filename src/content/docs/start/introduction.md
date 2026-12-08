@@ -51,8 +51,8 @@ film, camera, colour and lighting, set once and reused.
 
 ## The screens
 
-The rail on the left is one panel. At its top: **Create**, **Magic**, **Gallery**, **Timeline**, **Pipelines** and
-**Models**, then the **Assistant**. At its foot: **Settings**: your account, theme and memory, and for admins
+The rail on the left is one panel. At its top: **Create**, **Magic**, **[Mixer](/studio/mixer/)**, **Gallery**, **Timeline**,
+**Pipelines** and **Models**, then the **Assistant**. At its foot: **Settings**: your account, theme and memory, and for admins
 everything AI (the Assistant, the model pipelines use, providers and plugins) and the studio (users, hosts and API
 keys). On a phone the rail is a bar at the top, with Settings at its right end. See [Settings](/studio/settings/).
 

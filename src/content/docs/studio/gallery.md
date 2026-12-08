@@ -11,8 +11,8 @@ can repeat it or build on it. Every image, video or sound input in helmstudio is
 ## Tiles
 
 Each tile shows the take, a short name, and where and when it was made (such as **Toy shop board · 14:02**). Hover a
-name for the full title. Marks at the bottom left say a take was **Upscaled**, **Edited** or **Revoiced**. Hover a
-video or sound and press its play mark to play it in place.
+name for the full title. Marks at the bottom left say a take was **Upscaled**, **Edited** or **Revoiced**. An SVG
+take has an **SVG** badge. Hover a video or sound and press its play mark to play it in place.
 
 The header stays at the top while you scroll: the title, **Search**, **All | Images | Video | Audio**, **Filter**,
 **View ▾**, **Upload**, **Select** and the count of takes shown. New takes show up by themselves.
@@ -104,18 +104,20 @@ strip.
 | Action | What it does |
 |---|---|
 | **Play** | Plays a video or sound. |
-| **Full screen** | Shows an image, or a video, full screen. |
+| **Full screen** | Shows an image, or a video, full screen. On an SVG take, opens its **Preview**, **Code** and **Original**. |
 | **Reuse settings** | Opens Create with this take's settings, a song's lyrics included, and shows the take on the stage. |
 | **What went in** / **Compare with original** | See above. |
 | **Edit** | Crops, trims, resizes and more, and saves the result as a new take. Shows while [Media tools](/plugins/media-tools/) is on. See [Edit a take](#edit-a-take). |
 | **Revoice…** | Gives a video's or audio's speakers new voices. See [Revoice](/studio/revoice-upscale/#revoice). |
 | **Upscale…** | Makes a video bigger. See [Upscale](/studio/revoice-upscale/#upscale). |
+| **To SVG…** | Redraws an image as an SVG take. See [Image to SVG](/studio/create/#image-to-svg). |
+| **Copy SVG** | On an SVG take: copies its SVG text. |
 | **Use in ›** | Opens a workflow on Create with this take as its input: an image to edit or animate, a video to extend or retake, a sound to drive a video. On a video it also lists **Last frame in…** and **First frame in…**: an image of that frame, offered to a workflow. |
 | **Add to timeline ›** | Adds the take to a sequence (the one opened last is first) or to a **New sequence**. A sound goes on an audio track. |
 | **Star** / **Unstar** | Marks a take you want to find again. |
 | **Rename** | Gives the take a title. |
 | **Save as… ›** | **Element** makes an element from an image take. See [Elements and Looks](/studio/elements-and-looks/). **Look** makes a look from the take's prompt, LoRAs or the image itself. **Pipeline** turns the take's lineage into a pipeline, one step per workflow. See [Pipelines](/studio/pipelines/). |
-| **Download** | Saves the file. On an audio take, pick **MP3** (320 kbps) or **WAV** (16-bit). |
+| **Download** | Saves the file. On an audio take, pick **MP3** (320 kbps) or **WAV** (16-bit); on an SVG take, **SVG** or **PNG**. |
 | **Delete** | Removes the take from the Gallery and Create. A toast offers **Undo** for a few seconds; after that it cannot be undone. |
 
 ## Edit a take
