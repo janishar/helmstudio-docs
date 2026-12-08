@@ -64,6 +64,9 @@ The Timeline's [Export](/studio/timeline/#export) is redesigned:
 - The Assistant can't attach video yet.
 - Code shots: a one-line text (such as narration) gets the credits' role and name boxes. They render only on a Mac,
   not yet with the Windows and Linux `compose.yml`; 3D styles need a GPU host.
+- After updating, restart Your Claude subscription: in the Mac app's menu bar (the **h** icon), choose **Restart
+  runners**; from source, run `make runners`. Then check that [Settings › Plugins](/studio/settings/) shows it
+  **Running**.
 - The rest are as in 0.1.0-alpha.10.
 
 ## Earlier releases
