@@ -24,7 +24,7 @@ your elements.
 Until an admin sets it up, the drawer shows a welcome instead of a chat: what the Assistant does and what it helps
 with.
 
-![The Assistant drawer before setup: what it helps with, the providers it runs on, and Set up](/screens/assistant-welcome.jpg)
+![The Assistant drawer before setup: three starters, the providers, and Set up](/screens/assistant-welcome.jpg)
 
 | You are | Not set up | Off |
 |---|---|---|
@@ -93,7 +93,7 @@ takes and the pinned one, a failed block's error, the assets with their views, v
 and the GPU-time estimate. Ask it, for example, "Make a 30 s story of a fisherman who finds a lost boat" or "Finish
 the story: she gets on the last train."
 
-![The Assistant on a Magic board: its change drawn with Apply and Discard, History, and a card asking to run 3 shots](/screens/magic-assistant.jpg)
+![The Assistant on a Magic board: its answer with three next steps as cards](/screens/magic-assistant.jpg)
 
 ### How it builds a board
 
@@ -156,7 +156,7 @@ board since it read it, the change says so, and the Assistant reads the board ag
   as **Apply** or **Generate**) waits for you, the choices are off ("Answer the card first"): the card's own button is
   the answer.
 
-![Pick-one cards in an answer: three options as cards, the recommended one marked, the picked one checked](/screens/assistant-answers.jpg)
+![Pick-one cards in an answer: three options, the picked one checked](/screens/assistant-answers.jpg)
 
 ## Attach takes and images
 
@@ -165,7 +165,7 @@ board since it read it, the change says so, and the Assistant reads the board ag
 - **Attach**: press the paperclip, paste an image, or drop one on the chat. It uploads to your Uploads first, then goes
   with your message, up to 8 at a time.
 
-![Media in an answer: an image take with Open and Use in…, a playable video and a voice take with its waveform](/screens/assistant-media.jpg)
+![Media in an answer: a video take with Open and Use in…](/screens/assistant-media.jpg)
 
 When the Assistant's model can see images, it looks at them itself: the takes you attach or pick with `@`, and the
 ones it finds while it works. A line "Looked at …" says which. Pictures go to the model downscaled (about 1024 px on
@@ -225,7 +225,7 @@ After a change it reads the screen back and looks at a frame, then adds a line t
 - **Doesn't match** with what differs and the frame. It tries to fix it at most twice, then stops.
 - **Not checked by eye** with why.
 
-![The Assistant presses Shot 2 › Fit › Fill, applies it, reads the board back, and says Checked with the frame it looked at](/screens/assistant-checked.jpg)
+![The Assistant's checks: Checked and Doesn't match with the frame it looked at, Not checked, next steps and the take](/screens/assistant-checked.jpg)
 
 ## Look at takes
 
@@ -306,7 +306,7 @@ happens, its length and the line spoken, and the take you picked for it. Every c
 "make shot 3" works in a new chat too. Ask it to lay the shots on the Timeline and it places the picked takes in
 order, with a marker at each shot.
 
-![Memory › Projects with a film's shot list: numbered shots with what happens, length and the spoken line](/screens/assistant-memory.jpg)
+![Memory › Projects: each film's shot list with numbered shots, Next and length](/screens/assistant-memory.jpg)
 
 In **Projects**, a film's list is its own row: the counts, then one line per shot with its take (tap to open it).
 A list of more than 6 shots shows the first 3; the chevron shows them all. Edit or delete it from the **⋯** menu.

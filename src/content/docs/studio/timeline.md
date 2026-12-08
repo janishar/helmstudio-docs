@@ -47,7 +47,7 @@ Clips made at another size or frame rate are fitted and retimed in the player an
 a workflow made shows a grey badge with its size (such as **1280 × 720**), and its menu has **Re-render at 1080 ×
 1920**. Uploads and imports have no badge.
 
-![Sequence settings: a custom size in steps of 8, 23.976 fps, Fit width, and a dissolve made shorter](/screens/timeline-sequence-settings.jpg)
+![Sequence settings: size presets, fps, the four Fit choices with Fill picked, and Re-render 3](/screens/timeline-sequence-settings.jpg)
 
 ## Add clips
 
@@ -138,7 +138,7 @@ as **0.8× to fill 3.8 s**). Audio keeps its pitch. The right-click menu has the
 **Speed ›**; an audio clip also has **Fill to the next clip**. A clip with its own fit or speed shows a small mark at
 its bottom right.
 
-![A clip's inspector: Fit set to Fill, and Slow or fast to fill at 0.8× to fill 5 s](/screens/timeline-clip-time.jpg)
+![A clip's inspector: In, Out, Transition, Gain, Fades, Fit and Time, then Fit, Speed, Mute and Off](/screens/timeline-clip-time.jpg)
 
 ### Sound, turn off, revoice and upscale
 
@@ -162,7 +162,7 @@ Right-click a clip on V1:
 - **Duck music.** In the sequence's panel (no clip selected), **Duck music** dips music under voice, by 12 dB by
   default. It is off for a new sequence; a sequence sent from a Magic board keeps the board's setting.
 
-![An audio clip on the Timeline with fade handles, and the inspector's Fade in and Fade out](/screens/timeline-fades.jpg)
+![Music on the Timeline with fade handles and curves, and 2 s crossfades between sounds](/screens/timeline-fades.jpg)
 
 Playback and Export use all of it.
 
@@ -190,7 +190,7 @@ workflow, seed and inputs; each result becomes its slot's take.
 
 Press **Export** in the sequence bar. One screen, no scrolling:
 
-![The Export dialog: the file name, five presets with YouTube 1080p picked, seven chips, and the plan: Re-encode, 7:00 and about 440 MB, 2 shots not yuv420p and 3 dissolves](/screens/timeline-export.jpg)
+![The Export dialog: the file name, five presets with YouTube 4K picked, settings, and the plan: Re-encode, 1:00 and about 303 MB, 3 shots, 2 trimmed and 3 gaps](/screens/timeline-export.jpg)
 
 1. **Name**: the take's name, with the file type after it (**.mp4** or **.mov**).
 2. Pick a preset. It sets the chips:

@@ -16,7 +16,7 @@ or off for everyone.
 
 The Assistant's settings, for every user.
 
-![Hub › Assistant: the model and its Your Claude subscription switches, the tools and skills with their switches, Auto mode caps, Context and Memory](/screens/admin-agents.jpg)
+![Settings › Assistant: the model, the tools and skills with their switches, Auto mode caps, Context and cache hits](/screens/admin-agents.jpg)
 
 ### Set it up
 
@@ -79,7 +79,7 @@ They act only for your own account.
 The AI work done without a chat: a pipeline's write, decide, agent and judge steps, and naming sessions. A table
 lists each job, its model, what it sends and its status. Press **Edit** on a row to change it.
 
-![Hub › In pipelines: the Default model and Session names, each with its choices and what it sends out](/screens/hub-pipelines.jpg)
+![Settings › In pipelines: Pipeline steps, Session names, and the Claude subscription switches](/screens/hub-pipelines.jpg)
 
 ### Default model
 
@@ -109,7 +109,7 @@ Who names a new session from its first prompt:
 Model providers are the text models that power the Assistant, pipeline AI steps and session names. They never make
 images, video or sound; those always run on your own hosts.
 
-![Hub › Providers: the providers in a table, with the form to add or edit one beside it](/screens/hub-providers.jpg)
+![Settings › Providers: the providers in a list, with the Add provider form beside it](/screens/hub-providers.jpg)
 
 There are two kinds:
 

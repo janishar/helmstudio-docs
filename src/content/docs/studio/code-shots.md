@@ -11,7 +11,7 @@ spelled exactly, and the same page always renders the same video.
 
 Rendering runs on a Mac for now: Windows and Linux hosts can't render code shots yet. 3D styles need a GPU host.
 
-![Create with Code: the Cutline style card and quick thumbs, its options and Text, the Logo and Music inputs, the prompt, and Generate with its render time and tokens](/screens/code-shots-create.jpg)
+![Create with Code: the Cutline style card and quick thumbs, its options and Text, the Logo and Music inputs, and the prompt](/screens/code-shots-create.jpg)
 
 ## When to use one
 

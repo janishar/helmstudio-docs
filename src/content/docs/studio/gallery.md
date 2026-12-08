@@ -16,7 +16,7 @@ video or sound and press its play mark to play it in place.
 
 The header stays at the top while you scroll. New takes show up by themselves.
 
-![The Gallery: stacks marked ×N, short names with place and time, and a stack's versions in the side panel](/screens/gallery-stacks.jpg)
+![The Gallery: stacks marked ×N, short names with place and time, and a stack's details and versions in the side panel](/screens/gallery-stacks.jpg)
 
 ## Stacks
 
@@ -81,7 +81,7 @@ Right-click a take for the same actions. Shift + right-click gives the browser's
 each with its tag (such as **Picture 1**, **First** or **At 1.5 s**); a cut from a sheet is named, such as
 **Mara · back view**. Then the model, LoRAs, size, seed, render time and **Made from**. Click an input to see it big.
 
-![What went in: the prompt, the inputs with their tags, and the render time](/screens/what-went-in.jpg)
+![Made with: the prompt, the inputs with their tags, place, template, host, size, seed and render time](/screens/what-went-in.jpg)
 
 **Compare with original** on an upscaled, revoiced or edited take shows a wipe: the original on the left, the new
 take on the right, each with its size. Videos play together with one play button. It is also in the **Versions**

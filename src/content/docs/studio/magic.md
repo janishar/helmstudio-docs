@@ -9,7 +9,7 @@ Magic is a board for making a short film: storyboard, shots, voice, music and so
 line, a music cue or a sound. You add blocks where they belong, run them, pick the takes you like, and play the
 board. When it plays right, **Export** makes a video, and **Send to Timeline** opens it as a sequence to keep cutting.
 
-![A Magic board: the top bar with its size and History, the strip, the tools with Look, the Assets row, then Script, Storyboard, Shots, Music and Sound lanes, the side panel and the floating player](/screens/magic-board.jpg)
+![A Magic board: the top bar with size and Versions, the tools with Look, the Assets row, then Script, Storyboard, Shots, Music and Sound lanes, and the side panel](/screens/magic-board.jpg)
 
 ## The page
 
@@ -74,7 +74,7 @@ You can change the size and frame rate later. Sound is 48 kHz.
 Under Fit, **Draft, then upscale** makes MiniMax H3 and LTX shots small and upscales them to the canvas in one run. See
 [Draft, then upscale](/studio/revoice-upscale/#draft-then-upscale).
 
-![Canvas: the 16:9 preset, width and height, the frame rate, the four Fit choices and Draft, then upscale](/screens/magic-canvas.jpg)
+![Canvas: size presets, fps, the four Fit choices with Center crop picked, and Draft](/screens/magic-canvas.jpg)
 
 It is one edit: the note has **Undo**, and History shows it. Every block keeps its place and length in seconds, so
 voice, music and fades stay in step. If a block is too short for the new frame rate, Canvas says so and Apply stays
@@ -186,7 +186,7 @@ Under the picture are the model and variant that made it, and the take's size an
 "832 × 512 · 4.0 s". Click a take to show it, **Pin** the one the board should use, or **Compare** two side by side.
 The full-screen button opens a take big.
 
-![Shot 1 opened: the prompt, its references from Lamp room, the take, the setting chips and Run](/screens/magic-block.jpg)
+![Shot 1 opened: From Lamp room, the prompt, the take with Takes and History, the setting chips and Run](/screens/magic-block.jpg)
 
 ### Stop a run
 
@@ -245,7 +245,7 @@ Click an input to see it big; a cut shows the whole sheet with its box. A panel 
 
 ![Model reads for Shot 4: the prompt and the nine pictures it would send](/screens/model-reads.jpg)
 
-![What went in for Shot 1: the prompt, the inputs with their tags, the template, size, seed and render time](/screens/magic-what-went-in.jpg)
+![What went in for Shot 1: the prompt, the inputs with their tags, template, host, size, seed, render time and Made from](/screens/magic-what-went-in.jpg)
 
 An upscaled or revoiced take also has **Compare with original**: a wipe between the two, playing together.
 
@@ -266,7 +266,7 @@ Click it to open the list. Each row has the block's picture, why it needs you an
 Click a block's name to select it on the board; right-click it for the block's menu. **Run all (n)** runs every block
 in the list that can run.
 
-![Blocks to fix: six out-of-date frames, each with Run and Pin take, and Run all](/screens/magic-warnings.jpg)
+![To fix: six out-of-date frames, each with Run, and Run all 6](/screens/magic-warnings.jpg)
 
 ## Pre-production
 
@@ -296,7 +296,7 @@ The **Script** lane holds **scenes**, each over the frames it covers. Scenes nev
 **Breakdown** is the scene's **Cast**, **Props** and **Place**: its assets. **Break down** asks the Assistant to find
 them, add the missing ones and set them. **Make frames** puts one frame over the scene, a panel per action line.
 
-![Scene 1: its heading and script, its Cast and Place, Break down and Make frames](/screens/magic-scene.jpg)
+![Scene 1: its heading and script, its cast and place, Edit and Make frames](/screens/magic-scene.jpg)
 
 ## Look book
 
@@ -309,7 +309,7 @@ The **Look** chip opens the board's Look, added to every picture and shot it run
 
 **From Looks** copies a saved Look. A change puts every block it reaches out of date; **Run them** runs them again.
 
-![The Look: no mood pictures yet, five named colours and the style words](/screens/magic-look.jpg)
+![The Look: no mood pictures yet, five colours, the style words, and Run them](/screens/magic-look.jpg)
 
 ![Mood pictures for a rainy night film](/screens/look-mood.jpg)
 
@@ -354,14 +354,14 @@ side · Scene 2**, or **Clasp open** for a prop. With no scenes yet, a sheet com
 
 ![A fairy on the Flying layout: Wings spread, then Front, Back and Face](/screens/sheet-layouts.jpg)
 
-![The lighthouse's place sheet: Wide, Reverse, two scene boxes, Key area and Plan](/screens/sheet-place.jpg)
+![The lighthouse's place sheet: Wide, Reverse, two scene boxes, Key area and Plan, then Redraw sheet](/screens/sheet-place.jpg)
 
 1. Open the asset. The sheet sits on the left; click it or **↗** for full screen.
 2. Check the **Boxes**. **+ Box** adds one (up to 12); **Redraft** drafts them again from the note and scenes.
 3. For a prop or place, type its **Detail** if you like, such as "the brass clasp".
 4. Press **Make sheet** (about 3 minutes on Qwen Image Turbo).
 
-![Ezra drafted from his scenes: the sheet, the Tall boxes with three scene boxes, Redraft, Make sheet, Voice and Note](/screens/sheet-dynamic.jpg)
+![Ezra's sheet on the Tall layout: Front, Left, Right and Back, three scene boxes and Face, Redraft, and the Voice tab](/screens/sheet-dynamic.jpg)
 
 Click a box to set its **Name**, **Pose**, **Width** and **Height** (in fractions such as ½ or ⅓) and **Tags**
 (front, side, back, close-up, face, main, or your own word). Right-click a box to **Edit** or **Remove** it.
@@ -412,7 +412,7 @@ the drawn panels.
 
 Each panel draws only the assets its words name, from one cell of their sheets, with the Look.
 
-![A frame of five panels: the picked panel big, each panel's action and camera, Draw and Generate from board](/screens/magic-panels.jpg)
+![The Lamp room frame: the picked panel big, each panel's action and length, Who and where, and Draw 3](/screens/magic-panels.jpg)
 
 | Film | Sketch |
 |---|---|
@@ -425,7 +425,7 @@ Each panel draws only the assets its words name, from one cell of their sheets, 
 **Animatic** (in the frame, or **Space** on a frame) plays the panels in time with the board's voice, music and sound,
 the lines as captions. Nothing is rendered.
 
-![The animatic: a panel big, the panel strip, and Film or Sketch](/screens/magic-animatic.jpg)
+![The animatic in the player: a panel big, the panel strip, Film or Sketch, and the frames](/screens/magic-animatic.jpg)
 
 ### Shots from panels
 
@@ -446,7 +446,7 @@ A redrawn or retimed panel puts its shot out of date. Storyboard frames, scenes 
 Move the shot and the tied blocks move with it. Right-click to **Tie to** another shot or **Unlink**. A tied line that
 no longer fits its shot shows in the [warnings](#blocks-that-need-you).
 
-![Shot 2 selected: its tied music cue and sound light up](/screens/magic-tied.jpg)
+![Shot 1 selected: its tied music cue and sound light up](/screens/magic-tied.jpg)
 
 **Dialogue.** A Dialogue block has two or more lines, each with a speaker and the words. A speaker is a board asset
 with a voice. Each line runs on its speaker's voice, and the lines play one after another. Change one line and only
@@ -544,7 +544,7 @@ The **Send to Timeline** icon (a clapperboard), beside Export:
 
 A send never changes an existing sequence, and the board stays as it is.
 
-![Send to Timeline: what goes on which track, the joins, shots with no take, and the Sends list](/screens/magic-send.jpg)
+![Send to Timeline: the sequence name, 4 shots, 1 music, 3 sounds and 2 joins, a shot with no take, and Send](/screens/magic-send.jpg)
 
 What goes:
 

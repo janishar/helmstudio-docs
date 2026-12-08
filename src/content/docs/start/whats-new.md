@@ -40,7 +40,7 @@ The Timeline's **Export** is one screen. See [Export](/studio/timeline/#export).
   numbers a click away.
 - Exports up to 32 GB.
 
-![The Export dialog: the file name, five presets, seven chips and the plan](/screens/timeline-export.jpg)
+![The Export dialog: the file name, five presets, settings and the plan](/screens/timeline-export.jpg)
 
 ## Magic: Send and Export
 
