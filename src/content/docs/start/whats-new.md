@@ -6,9 +6,14 @@ sidebar:
   order: 6
 ---
 
-0.1.0-alpha.13 is out, released on 9 December 2026 as a pre-release. Get it from
+0.1.0-alpha.13 is out, released on 9 December 2026 as a pre-release; get **0.1.0-alpha.13.1**, its fix release, from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs: [Install and run](/start/install/).
+
+## Fixed in 0.1.0-alpha.13.1
+
+- **Mac app**: the mlx and code runners stopped on start in 0.1.0-alpha.13 ("Step 4 failed"). Update and they start
+  again.
 
 ## The Mixer
 
