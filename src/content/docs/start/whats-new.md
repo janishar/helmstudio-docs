@@ -1,81 +1,72 @@
 ---
-title: What's new in 0.1.0-alpha.13
-description: "The Mixer, Image → SVG, the Vector code style, and video and any PDF for the Assistant."
+title: What's new in 0.1.0-alpha.14
+description: "YuE2 songs up to about 12 minutes, turning a model off, and FLAC and larger audio uploads."
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.13 is out, released on 9 December 2026 as a pre-release; get **0.1.0-alpha.13.1**, its fix release, from
+0.1.0-alpha.14 is out, released on 9 December 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs: [Install and run](/start/install/).
 
-## Fixed in 0.1.0-alpha.13.1
+## YuE2 songs
 
-- **Mac app**: the mlx and code runners stopped on start in 0.1.0-alpha.13 ("Step 4 failed"). Update and they start
-  again.
+[YuE2](/models/yue2/) (YuE2-3B) is a third song model on Create, after MiniMax Music 3 and ACE-Step.
 
-## The Mixer
+- Full songs with vocals, up to about 12 minutes, from a style and lyrics. The lyrics set the length.
+- A **Plan** chip: **Full** (melody and chords), **Melody** or **Off**.
+- **Edit score…** on a take: change the tempo, sections or the score, then **Render** a new version. See
+  [Edit the score](/models/yue2/#edit-the-score).
+- **YuE2 Cover**: a song in a new style, its melody read by SheetSage2 (the **Covers** add-on). Source and dev
+  installs only. See [Cover a song](/models/yue2/#cover-a-song).
+- **YuE2 Score** renders an edited score.
+- In the [Mixer](/studio/mixer/#regenerate-part), **New take** and **Cover** on a YuE2 song run on YuE2.
 
-A multitrack mixer, in the rail after Magic. See [Mixer](/studio/mixer/).
 
-- Channel strips with a live spectrum, **EQ**, **Comp**, **Dly** and **Lim**, pan, **S**, **M**, **A**, a fader and
-  an LED meter.
-- An 8-band parametric EQ on tracks, groups, returns and the master: drag the dots.
-- Up to 4 FX buses (Reverb **Room**, **Hall** or **Plate**, Delay, Chorus) with pre- or post-fader sends, and up to 4
-  groups (a group can feed a group).
-- **Split stems**: 4 stems with htdemucs, or 6 with BS-Roformer-SW.
-- **Regenerate part**: Repaint, Cover or New take on a range of a stem or song, kept as versions with A/B (**B**) and
-  crossfades. **New part** adds an instrument that fits the song on a new track, on ACE-Step's 2B base or XL base.
-- Add a track from the **+** row, turn a track off and on, and loop a clip (×2, ×4, ×8, **To end**).
-- Automation of volume, pan, bus faders, sends and effect settings.
-- Zoom, and the Inspector and console toggles (**I**, **C**).
-- The master: loudness target, limiter, and A/B against the mastered mix or a reference.
-- **Export** the mix or its stems, **Send to Timeline**, and **Send to Magic** (the mix or its stems as music blocks).
+## Song style as Tags or Text
 
-![The Mixer: six stem tracks with waveforms under the ruler, the console of channel strips with a Reverb bus, the master, and the Inspector on Vocals](/screens/mixer.jpg)
+A **Tags | Text** toggle on the style field. **Text** keeps line breaks, for long structured captions, and grows up to
+8 lines so the composer fits the screen. See [Style as Tags or Text](/studio/create/#style-as-tags-or-text).
 
-## Image → SVG
+## Turn off a model
 
-[Unlimited-SVG](/models/unlimited-svg/) redraws a logo, icon or title art as an editable SVG.
+**Turn off** a model on the Models page or in its card's menu. Its workflows and presets leave Create, Magic, the
+Mixer, the pickers, the Assistant and helm mcp until you turn it on again. In the Mixer, each Regenerate item greys
+only when its own model is off. See [Turn a model off](/studio/models/#turn-a-model-off).
 
-- The **Image → SVG** template on Create, and **To SVG…** on image takes. See
-  [Image to SVG](/studio/create/#image-to-svg).
-- The SVG view: **Preview**, **Code** and **Original**, with **Copy SVG** and **Download** (SVG or PNG).
-- Code shots' new **Vector** style animates an SVG on the beat: **Draw**, **Assemble**, **Morph** or **Pop**, with **Keep**, **Mono** or **Palette** colours. See
-  [Vector](/studio/code-shots/#vector).
+## Audio uploads
 
-## The Assistant attaches video and any PDF
+- Up to 300 MB (was 50 MB).
+- **FLAC** is accepted.
+- An Apple Lossless .m4a becomes a FLAC, so it plays in the browser.
 
-- Video: MP4, MOV, WebM or M4V, up to 10 minutes. It goes with its facts.
-- A long PDF is cut at a page with a note; a scanned one sends its first 4 pages as pictures.
-
-See [Attach takes and files](/studio/assistant/#attach-takes-and-files).
+See [Upload](/studio/gallery/#upload).
 
 ## Elsewhere
 
-- **ACE-Step 1.5**: **2B base** and **XL base** for songs, Repaint, Cover, Extend and **New part**: the most varied takes. See
-  [ACE-Step 1.5](/models/ace-step/).
-- **Code shots**: single-line texts, such as narration, get one box per line. Only Cutline's credits keep **Role** and
-  **Name**.
-- **[helm mcp](/mcp/tools/)**: the Mixer's tools (`create_mix`, `edit_mix`, `split_stems`, `regenerate_part`,
-  `render_mix` and more); `add_to_library`, `edit_library_item`, `frame_take`, `mux_take`, `edit_take` (in place of
-  `star_take`), `save_workflow`, `upload_lora`, `edit_lora`, `sessions`, `get_run`, `hosts`, `models` and
-  `read_model_guide`. `design_voice` and `save_voice` work without a board; `upload` takes video.
-- The Assistant runs workflows, and deletes sessions and runs with a card.
-- **Fixes**: waveforms and playback load on `127.0.0.1` as on `localhost`. A Qwen3-TTS voice-design take no longer runs past its line or distorts. Magic's side panel shows 4 lines
-  of a long prompt, then **More**. **Add from Gallery** shows at most 5 takes a row. A long error in a dialog wraps. The Mac
-  app's menu opens over a full-screen app.
-- The Assistant and helm mcp can do all of the above.
+- **[MiniMax Music 3](/models/minimax-music3/#write-the-style)**: a guide to the maker's caption format (one voice kept
+  by its label, a timeline line per lyric tag), and [songs over 5 minutes](/models/minimax-music3/#songs-over-5-minutes)
+  as parts.
+- **[helm mcp](/mcp/tools/)**: `get_score`, `render_score` and `edit_model` (turn a model off or on); `regenerate_part`
+  takes `variant: yue2`; `upload` takes FLAC.
+- **Fixes**: the Mac app's mlx and code runners start again (also in 0.1.0-alpha.13.1).
 
-## Known limits in 0.1.0-alpha.13
+## Known limits in 0.1.0-alpha.14
 
-- Image → SVG and the ACE-Step bases are tested on a Mac only, not on NVIDIA.
+- YuE2 is tested on a Mac only, not on NVIDIA. A long song takes long: about 1.3 times its length on an M5 Pro.
+- On a short window (about 650 px tall), the Create composer still scrolls a little.
 - The Mixer's EQ has no 12 or 48 dB cut slopes yet.
+- Image → SVG and the ACE-Step bases are tested on a Mac only, not on NVIDIA.
 - Code shots render only on a Mac, not yet with the Windows and Linux `compose.yml`; 3D styles need a GPU host.
 - The rest are as in 0.1.0-alpha.10.
 
 ## Earlier releases
+
+- **0.1.0-alpha.13:** the [Mixer](/studio/mixer/), [Image → SVG](/studio/create/#image-to-svg), the
+  [Vector](/studio/code-shots/#vector) code style, the ACE-Step 2B and XL bases, and video and any PDF for the
+  [Assistant](/studio/assistant/#attach-takes-and-files). Its fix release, 0.1.0-alpha.13.1, starts the Mac app's mlx
+  and code runners again.
 
 - **0.1.0-alpha.12:** a redesigned studio, a **Star** on every take, files for the
   [Assistant](/studio/assistant/#attach-takes-and-files), and a new [Export](/studio/timeline/#export) dialog.
@@ -111,4 +102,4 @@ See [Attach takes and files](/studio/assistant/#attach-takes-and-files).
   [Web search](/plugins/web-search/), [skills](/plugins/skills/) and [Media tools](/plugins/media-tools/), render
   times on every take, a faster Gallery, and a Mac app that updates itself.
 
-Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.13/CHANGELOG.md).
+Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.14/CHANGELOG.md).

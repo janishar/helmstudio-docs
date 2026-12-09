@@ -23,6 +23,7 @@ helmstudio runs open models on your own machines. Models come in **families**. E
 | [ZONOS3](/models/zonos3/) | Voice | Native | Mini | Mini |
 | [ACE-Step 1.5](/models/ace-step/) | Music, song edits | PyTorch | 2B turbo, XL turbo, XL sft, 2B base, XL base | Listed, not tested yet |
 | [MiniMax Music 3](/models/minimax-music3/) | Music | PyTorch | Base | Listed, not tested yet |
+| [YuE2](/models/yue2/) | Long songs, covers, score edits | PyTorch | YuE2-3B | Listed, not tested yet |
 | [Stable Audio 3](/models/stable-audio-3/) | Sound effects | PyTorch | Small SFX | Listed, not tested yet |
 | [MMAudio](/models/mmaudio/) | Sound effects, sound for a video | PyTorch | Large 44k v2 | Listed, not tested yet |
 | [Ask](/models/ask/) | Text answers about takes | MLX (Qwen3.8 27B), PyTorch (Qwen3-VL 8B) | Both | Qwen3-VL 8B |
@@ -60,6 +61,7 @@ Add-ons are optional extra downloads for a family:
 - LTX-2.5's **Detailer** (for the Detail recipe) and **Distilled LoRA** (for Audio to video on Dev).
 - MiniMax H3's **Turbo LoRA** and **Turbo Ref LoRA** (for the Turbo preset), and **Turbo 4 Ref LoRA** (for Turbo 4 on
   References).
+- YuE2's **Covers** (SheetSage2, for YuE2 Cover).
 
 A setting that needs a missing add-on is greyed out on Create, with the reason.
 
@@ -85,6 +87,7 @@ the size, the machine and the licence. Some licences must be accepted before the
 | ZONOS3 | Apache License 2.0 |
 | ACE-Step 1.5 | MIT License |
 | MiniMax Music 3 | MiniMax-Music3 Community License |
+| YuE2 | CC BY-NC 4.0 (non-commercial; creators may sell the songs they make), and SheetSage2 (Covers add-on) CC BY-NC 4.0 |
 | Stable Audio 3 | Stability AI Community License and Gemma Terms of Use |
 | MMAudio | CC BY-NC 4.0 (non-commercial), with Apple's research licence (DFN5B CLIP) and MIT (BigVGAN) for its helpers |
 | Qwen3.8 27B | Apache License 2.0 |
@@ -124,6 +127,7 @@ preset for the final.
 | Cloned voices, many languages, fine control of delivery | [ZONOS3](/models/zonos3/) |
 | The best-sounding songs, with sung lyrics | [MiniMax Music 3](/models/minimax-music3/) |
 | Fast songs, set BPM or key, a reference song, or editing a song | [ACE-Step 1.5](/models/ace-step/) |
+| Songs longer than 5 minutes, a score to edit, or a cover in a new style | [YuE2](/models/yue2/) |
 | Quick sound effects and ambiences from words | [Stable Audio 3](/models/stable-audio-3/) |
 | A sound matched to a video | [MMAudio](/models/mmaudio/) |
 | Questions about takes, in pipelines and the Assistant | [Ask](/models/ask/) |

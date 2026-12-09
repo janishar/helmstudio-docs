@@ -108,5 +108,6 @@ at the frames themselves; a text-only model gets only the timecodes. It works on
 ## Limits
 
 - A video or sound of at most 10 minutes.
-- A video file of at most 2 GB; an image or sound file of at most 50 MB; an image of at most 50 megapixels.
+- A video file of at most 2 GB, a sound file of at most 300 MB, an image file of at most 50 MB; an image of at most 50
+  megapixels.
 - Each edit has about 25 seconds of work. For a long video, trim a shorter part.

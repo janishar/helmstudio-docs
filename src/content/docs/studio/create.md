@@ -228,22 +228,25 @@ Choose **Music** to make a song or an instrumental from a style and lyrics. Thre
   and time, borrow the sound of a reference song, and edit songs. **XL sft** sounds richer and takes about 2.5 times
   as long: use it for the final take. **2B base** and **XL base** give the most varied takes, at about XL sft's
   time; XL base sounds richer.
+- **YuE2-3B** makes long songs, up to about 12 minutes, with a score you can edit. The lyrics set the length.
 
-Generate shows the time before you run. See [MiniMax Music 3](/models/minimax-music3/) and
-[ACE-Step 1.5](/models/ace-step/).
+Generate shows the time before you run. See [MiniMax Music 3](/models/minimax-music3/),
+[ACE-Step 1.5](/models/ace-step/) and [YuE2](/models/yue2/).
 
 To make a song:
 
-1. Write the **style** in the prompt: genre, mood, voice, instruments and tempo, such as "warm lo-fi pop, Rhodes
-   piano, soft female vocal".
+1. Write the **style**: genre, mood, voice, instruments and tempo, such as "warm lo-fi pop, Rhodes piano, soft female
+   vocal".
 2. Write the **Lyrics**, with a section tag on its own line before each part: `[intro]`, `[verse]`, `[chorus]`,
    `[bridge]`, `[outro]`. The tag chips insert one at the cursor. Long lyrics scroll; **Expand** opens them big.
 3. Or turn on **Instrumental** for no vocals. Empty lyrics make an instrumental too.
 4. Set **Length**, or leave it on **Auto**. With ACE-Step, the **BPM · key** chip sets tempo, key and time, and
-   **Vocal language** the language sung.
+   **Vocal language** the language sung. With YuE2, the **Plan** chip picks **Full**, **Melody** or **Off**.
 5. Press **Generate**.
 
 A chip the picked model can't use stays in place, greyed, with the reason on hover.
+
+![Create in Music on YuE2: a 0:33 song take with its waveform and the steps Compose, Synth, Decode and Saving above the strip of takes; below, Seed Random, Style with the Tags | Text toggle on Tags, the Lyrics box with its section tag chips and the Instrumental switch, the chips YuE2-3B, Auto and Plan: Full, and Generate reading ≈ 0:41 per 30 s · 21.3 GB; the right panel shows Plan Full, Seed Random, Guidance Auto and the output, memory and speed](/screens/create-yue2.jpg)
 
 On ACE-Step, a planner runs first: it rewrites the style and picks the values left on Auto. What it picked shows in
 the settings. To keep your style as written, turn on **No rewrite** under **Advanced**; the length is then 30 s
@@ -251,14 +254,31 @@ unless you set it.
 
 An ACE-Step song with tagged lyrics shows its sections over the waveform on the stage. Click one to play from there.
 
+### Style as Tags or Text
+
+The style field has a **Tags | Text** toggle.
+
+- **Tags**: a short, comma-separated style.
+- **Text**: a box that keeps line breaks, for a long caption such as [MiniMax Music 3](/models/minimax-music3/#write-the-style)'s.
+  It grows up to 8 lines, then scrolls; **Expand** opens it big.
+
+A style with a line break, or over 300 characters, opens in **Text**. **Tags** is greyed while the text has a line
+break (**Line breaks**). The style takes up to 4000 characters.
+
 ### Change a song
 
-ACE-Step's edits work on any music take, MiniMax Music 3's too. They are on the strip and in a take's right-click
-menu:
+ACE-Step's edits work on any music take, MiniMax Music 3's and YuE2's too. They are on the strip and in a take's
+right-click menu:
 
 - **Repaint**: drag across the waveform, or click a section, to make that part again. The rest stays.
 - **Cover**: the same song in a new style. **Keep the song** sets how close it stays to the melody and words.
 - **Extend**: add seconds at the **End** or the **Start**, in the same style. New lyrics are optional.
+
+On a YuE2 or MiniMax Music 3 take, **Cover…** opens [YuE2 Cover](/models/yue2/#cover-a-song) where it is offered
+(source and dev installs), and ACE-Step's Cover elsewhere.
+
+On a YuE2 take, **Edit score…** opens its score to change and render again. See
+[Edit the score](/models/yue2/#edit-the-score).
 
 Each edit makes a new take beside the old one.
 

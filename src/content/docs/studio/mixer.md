@@ -6,7 +6,7 @@ sidebar:
 ---
 
 The Mixer is a multitrack mixer for your audio takes: songs, stems, voice and sound. Each track has a channel strip
-with effects, sends and a fader. Split a song into stems, make part of it again with ACE-Step, then export the mix or
+with effects, sends and a fader. Split a song into stems, make part of it again with ACE-Step or YuE2, then export the mix or
 send it to the Timeline or Magic.
 
 ![The Mixer: six stem tracks with waveforms under the ruler, the console of channel strips with a Reverb bus, the master, and the Inspector on Vocals](/screens/mixer.jpg)
@@ -155,8 +155,8 @@ The footer shows the progress. A model that is not downloaded says so, with a li
 
 ## Regenerate part
 
-Make part of a music clip again with [ACE-Step](/models/ace-step/). The result is placed as a new version of the
-clip; the rest of the mix stays.
+Make part of a music clip again with [ACE-Step](/models/ace-step/), or a whole YuE2 song with
+[YuE2](/models/yue2/). The result is placed as a new version of the clip; the rest of the mix stays.
 
 1. Hold ⌥ (Alt) and drag on a clip to draw a range (3 to 90 s). Drag its edges to change it. ⌥-click a section to use
    that section.
@@ -169,6 +169,18 @@ clip; the rest of the mix stays.
 4. Set the chips: **Snap** (beat or 0.1 s), the **Model** (**XL turbo**, **XL sft** or **2B turbo**), and **1 take**
    or **2 takes**. On a stem, **Via** picks **Song, then split**, **Stem only** or **Lego**.
 5. Press the mode's key. The footer shows the estimate first, such as **≈ 1:20**.
+
+On a YuE2 song:
+
+- **New take** runs YuE2 again with the song's settings and a new seed. The clip is cut to the new take when it is
+  shorter.
+- **Cover** lists **YuE2** in **Model**, with a **Plan** chip: **Melody** (the default) or **Full**. Not in the Mac
+  app.
+- YuE2 takes the whole clip only: on a range it is greyed, **whole song**. **Repaint** and **New part** run on
+  ACE-Step.
+
+Each item greys when its own model is [turned off](/studio/models/#turn-a-model-off), with the reason, such as
+**ACE-Step is off**, **YuE2 is off** or, on **Song, then split**, **Stems is off**. **Regenerate part** itself greys only when every item is off.
 
 While it runs, the range shows its step and percent, such as **Repaint 42%**, with **×** to stop. The header says
 **Regenerated** or **Regenerate failed** when it ends.

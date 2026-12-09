@@ -18,7 +18,7 @@ It is self-hosted and multi-user. An admin runs it and adds accounts. Each perso
 | Images | Qwen Image 2.1, MiniMax H3 Image |
 | Video with sound | LTX-2.5, MiniMax H3 |
 | Voice | Qwen3-TTS, ZONOS3 |
-| Music | MiniMax Music 3, ACE-Step 1.5 |
+| Music | MiniMax Music 3, ACE-Step 1.5, YuE2 |
 | Sound effects | Stable Audio 3 Small-SFX, MMAudio |
 | Text answers about takes | Qwen3.8 and Qwen3-VL "Ask" workflows |
 

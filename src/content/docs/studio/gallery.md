@@ -60,8 +60,12 @@ tile in the mixed wall shows its words.
 
 ## Upload
 
-Drop images or sounds (wav, mp3 or m4a) on the grid, press **Upload**, or upload from the Gallery picker wherever an
-input asks for one. An upload becomes a take like any other.
+Drop images or sounds on the grid, press **Upload**, or upload from the Gallery picker wherever an input asks for
+one. An upload becomes a take like any other.
+
+- Images: PNG, JPEG or WebP, up to 50 MB.
+- Sounds: WAV, MP3, M4A or FLAC, up to 300 MB and 10 minutes. An Apple Lossless .m4a becomes a FLAC, so it plays in
+  the browser.
 
 ## The side panel
 

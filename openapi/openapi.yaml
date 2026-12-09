@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: helmstudio API
-  version: 1.158.0
+  version: 1.162.0
   description: The HTTP API of helmstudio, served through its gateway. See the API overview for authentication, errors and live updates.
 servers:
   - url: http://localhost:8300
@@ -146,7 +146,7 @@ paths:
         - Workflows
       operationId: studioListWorkflows
       summary: The templates the runners publish in the registry, then the caller's own workflows
-      description: "Whether or not a host with that env is live now (`GET /v1/studio/hosts` tells); the same id from several hosts is listed once; sorted by title. Then the caller's own workflows (`source: mine`, at most 200), newest `updated_at` first. `problems` is never in a list (only `GET /v1/studio/workflows/{workflow_id}`)."
+      description: "Whether or not a host with that env is live now (`GET /v1/studio/hosts` tells); the same id from several hosts is listed once; sorted by title. Then the caller's own workflows (`source: mine`, at most 200), newest `updated_at` first. `problems` is never in a list (only `GET /v1/studio/workflows/{workflow_id}`). `off=include` lists them too, with `off: true`."
       parameters:
         - name: source
           in: query
@@ -167,6 +167,14 @@ paths:
               - sound
               - voice
           description: Only workflows whose takes are images, videos or audio (the Image / Video / Audio switch); absent = every media. Another value is 422
+        - name: off
+          in: query
+          required: false
+          schema:
+            type: string
+            enum:
+              - include
+          description: "`include` lists workflows on a model the caller turned off too, with `off: true` (lookups of old takes and steps); absent = left out. Another value is 422"
       responses:
         "200":
           description: Workflows
@@ -1033,7 +1041,7 @@ paths:
         - Runs and events
       operationId: studioCreateRun
       summary: Run a workflow in the session
-      description: "Resolves the graph (node schema defaults, then the workflow's params, then `inputs`) and stores the run `queued` in lane `interactive`, attempt 1. The dispatcher releases it the fair order. 422 for an unknown `workflow_id`, an input key that is not a param of the workflow's nodes, or a value of the wrong type, out of `min`/`max` or not in `enum` (the detail names the key, e.g. `echo.steps: must be between 1 and 200`). Image values (`ImageRef`, alone or in `rows` items) are 422 when the take is unknown, another user's, deleted or a pending upload (`encode.refs[2].image: take <id> not found`, items numbered from 1 as in `<image{n}>`), not an image (`… take <id> is not an image`), without a size (`… take <id> has no size`), or its object is missing; a rows value outside `min`/`max` (`encode.refs: at most 10 items`), an item field not in `item`, or an image param left null (`image.image: an image is required`) is 422 too. of dev`. `speak.voice: a voice is required`, `speak.voice: voice <id> not found` (unknown, another user's, deleted, not a voice, or a starter voice no live host publishes), `speak.voice: this workflow cannot use a designed voice` (the voice fit's reason for that param), `speak.voice: voice <name> is for <family>`; sends its clip, resolved like a media value even after its take was deleted (`speak.voice: the clip of voice <name> is gone` when its object is missing); in a workflow whose media is audio a mention in a prompt param is `prompt.text: mentions are not read aloud; use a dialogue script`. From video: `repaint.source: take <id> is voice; this workflow takes music only` (`a video` for a video's sound); a rows item takes any class. When no host is eligible (none live with the env and the workflow), the run is created already `failed` with error `no live host for env <env>` (still 202) and nothing is sent. planned peak; body with `host` (Create's Run on) is eligible on that host only: when it cannot take the run now the answer is 422 with the eligibility text and nothing is stored. on a host where the add-on is present: set to a host without it, 422 `<node>: <title> not downloaded on host <host>`; otherwise the run fails `<node>: <title> not downloaded on any live host for env <env>`. `addons`, swapped by `addons_with` while a named input is wired or rows param holds a row: MiniMax H3's `lora: turbo` needs Turbo LoRA, with a reference Turbo Ref LoRA), with the same texts. 409 when the caller already has 100 runs queued or running (any session): `You have 100 runs queued or running; wait for some to finish.` A user workflow (`workflow_id` a UUID of the caller's; another user's is 422 `unknown workflow <id>`) runs as it is stored now: studio checks it with the graph rules against the live palette and any problem is 422 `workflow cannot run: <first problem's message>`; the run keeps that version (`workflow_version`) and the resolved graph as its snapshot, which the dispatcher sends however the workflow changes later. `inputs` may also hold `<node>.bypass: true|false` for a bypassable node; an input naming a param that is wired from upstream is 422 (`sample.steps: wired from count.value; it cannot be set`). `@handle` mentions in the prompt params are expanded after every value is merged and checked, against the caller's elements now: 422 `prompt.text: unknown element @<handle>` (each distinct one, joined by `; `), `encode.refs: at most 10 images; <n> used, @<handle> +<k>, … do not fit`, `prompt.text: at most 4000 characters once elements are added (<n>)`. The resolved graph is what is checked for a host, stored as the run's snapshot, sent and recorded in the take; `Run.inputs` stays as requested. LoRA values (`LoraRef`, a Lora field of a `rows` item: the `<family>/lora-stack` node) are then resolved as the caller, items numbered from 1: 422 `lora.rows[2].lora: LoRA <id> not found` (unknown, another user's, deleted, pending or rejected, or a shared id no live host of the env lists: one message, nothing leaks), `lora.rows[2].lora: LoRA <name> does not fit qwen-image (it is for <family>)` (or `(its model is unknown)`), `lora.rows[2].lora: LoRA <name> is already in row 1`; strength and mode are checked by the run rules (`lora.rows[1].strength: must be between 0 and 2`), the row count by `max` (`lora.rows: at most 8 items`). A shared LoRA no live host of the env has at dispatch fails the run `no live host for env <env> has LoRA <name>`. `looks` are applied in the same resolver as the mentions, after the values are merged and checked, and before the LoRA values are resolved, against the caller's looks and the live starter looks now; `Run.looks` keeps them as requested. 422 (items from 1, in request order, each distinct one; with unknown handles those come first): `looks[2]: unknown look <id>` (unknown, an element, another user's, deleted, or a starter look no live host publishes), `looks[2]: look <name> does not fit this workflow (<reason>)` (the fit reasons, e.g. `this workflow has no LoRA stack`, `LoRA <name> is on no live host`, `LoRA <name> is for <family>`), `encode.refs: at most 10 images; 9 used, @fox +1, look Noir +1 do not fit`, `lora.rows: at most 8 LoRAs; 7 used, look Noir +2 do not fit`, `prompt.text: at most 4000 characters once elements and looks are added (<n>)`. Video: a `frames` param takes `\"auto\"` only when its schema declares `auto` (else `duration.frames: auto length is not offered`); an int with `values` / `values_by` takes only those (`sample2.steps: must be one of 3`); a rows param with an Image field and `min` ≥ 1 needs that many items at run (`keyframes.images: at least 1 items`); item fields left out take their defaults and the merged item is checked (`encode.beats[1].text: must be between 1 and 500 characters`); keyframe positions (`position: seconds`) are checked against the clip: `keyframes.images[2].seconds: frame 50 is past the clip's last frame 48`, `keyframes.images[2].seconds: frame 0 is already used by row 1`; a LoRA a model's lora block lists as `prefused` for its variant: `lora.rows[1].lora: LoRA <name> is already part of the distilled weights`; a bake-only stack's `mode: adapter` fails `enum` (`lora.rows[1].mode: must be one of bake`). with its wires first; a rows value while a `not_with` input is wired is 422 `generate.refs: must stay empty while generate.first is wired`; a media field of a rows item is resolved like a media param, items from 1: `generate.videos[2].video: take <id> not found`, `… take <id> is not a video`, `generate.audios[1].audio: take <id> has no sound`, `… the part lasts 16.0 s; this input takes at most 15.0 s`, `… in must be before out`, `… out <x> is past the take's end <d>`; a missing media field `generate.videos[1].video: a take is required`; then the items together: `generate.videos: the takes last 16.5 s in all; at most 15.0 s`. The counts are the rows `max` (`generate.videos: at most 3 items`). the rows of media and before the voices are resolved, against the caller's elements and voices now; 422, each line's first problem, line order, joined by `; `: `dialogue.script line 3: write @name: text or @name (style): text`, `… line 3: nothing to say`, `… line 3: at most 600 characters (612)`, `… line 3: the style is at most 200 characters (215)`, `… line 3: unknown element @jon`, `… line 3: @jon has no voice` (none, or one gone since), `… line 4: voice Kai does not fit this workflow (this workflow cannot use a designed voice)` (the voice fit of the lines' voice field, narrowed by `only`); then `dialogue.script: the script is empty` (no line, and no `lines` given), `dialogue.lines: at most 40 lines`, `dialogue.lines: give the script or the lines, not both`. Lines given directly (the Graph view, an agent) are resolved item by item like a voice param: `dialogue.lines[2].voice: a voice is required`, `… voice <id> not found`, `… this workflow cannot use a designed voice`, `… voice <name> is for <family>`."
+      description: "Resolves the graph (node schema defaults, then the workflow's params, then `inputs`) and stores the run `queued` in lane `interactive`, attempt 1. The dispatcher releases it the fair order. 422 for an unknown `workflow_id`, an input key that is not a param of the workflow's nodes, or a value of the wrong type, out of `min`/`max` or not in `enum` (the detail names the key, e.g. `echo.steps: must be between 1 and 200`). Image values (`ImageRef`, alone or in `rows` items) are 422 when the take is unknown, another user's, deleted or a pending upload (`encode.refs[2].image: take <id> not found`, items numbered from 1 as in `<image{n}>`), not an image (`… take <id> is not an image`), without a size (`… take <id> has no size`), or its object is missing; a rows value outside `min`/`max` (`encode.refs: at most 10 items`), an item field not in `item`, or an image param left null (`image.image: an image is required`) is 422 too. of dev`. `speak.voice: a voice is required`, `speak.voice: voice <id> not found` (unknown, another user's, deleted, not a voice, or a starter voice no live host publishes), `speak.voice: this workflow cannot use a designed voice` (the voice fit's reason for that param), `speak.voice: voice <name> is for <family>`; sends its clip, resolved like a media value even after its take was deleted (`speak.voice: the clip of voice <name> is gone` when its object is missing); in a workflow whose media is audio a mention in a prompt param is `prompt.text: mentions are not read aloud; use a dialogue script`. From video: `repaint.source: take <id> is voice; this workflow takes music only` (`a video` for a video's sound); a rows item takes any class. `yue2-score` with a blank `score.abc` 422 `Score empty`, over 64 KB `Score over 64 KB`. When no host is eligible (none live with the env and the workflow), the run is created already `failed` with error `no live host for env <env>` (still 202) and nothing is sent. planned peak; body with `host` (Create's Run on) is eligible on that host only: when it cannot take the run now the answer is 422 with the eligibility text and nothing is stored. on a host where the add-on is present: set to a host without it, 422 `<node>: <title> not downloaded on host <host>`; otherwise the run fails `<node>: <title> not downloaded on any live host for env <env>`. `addons`, swapped by `addons_with` while a named input is wired or rows param holds a row: MiniMax H3's `lora: turbo` needs Turbo LoRA, with a reference Turbo Ref LoRA), with the same texts. 409 when the caller already has 100 runs queued or running (any session): `You have 100 runs queued or running; wait for some to finish.` A user workflow (`workflow_id` a UUID of the caller's; another user's is 422 `unknown workflow <id>`) runs as it is stored now: studio checks it with the graph rules against the live palette and any problem is 422 `workflow cannot run: <first problem's message>`; the run keeps that version (`workflow_version`) and the resolved graph as its snapshot, which the dispatcher sends however the workflow changes later. `inputs` may also hold `<node>.bypass: true|false` for a bypassable node; an input naming a param that is wired from upstream is 422 (`sample.steps: wired from count.value; it cannot be set`). `@handle` mentions in the prompt params are expanded after every value is merged and checked, against the caller's elements now: 422 `prompt.text: unknown element @<handle>` (each distinct one, joined by `; `), `encode.refs: at most 10 images; <n> used, @<handle> +<k>, … do not fit`, `prompt.text: at most 4000 characters once elements are added (<n>)`. The resolved graph is what is checked for a host, stored as the run's snapshot, sent and recorded in the take; `Run.inputs` stays as requested. LoRA values (`LoraRef`, a Lora field of a `rows` item: the `<family>/lora-stack` node) are then resolved as the caller, items numbered from 1: 422 `lora.rows[2].lora: LoRA <id> not found` (unknown, another user's, deleted, pending or rejected, or a shared id no live host of the env lists: one message, nothing leaks), `lora.rows[2].lora: LoRA <name> does not fit qwen-image (it is for <family>)` (or `(its model is unknown)`), `lora.rows[2].lora: LoRA <name> is already in row 1`; strength and mode are checked by the run rules (`lora.rows[1].strength: must be between 0 and 2`), the row count by `max` (`lora.rows: at most 8 items`). A shared LoRA no live host of the env has at dispatch fails the run `no live host for env <env> has LoRA <name>`. `looks` are applied in the same resolver as the mentions, after the values are merged and checked, and before the LoRA values are resolved, against the caller's looks and the live starter looks now; `Run.looks` keeps them as requested. 422 (items from 1, in request order, each distinct one; with unknown handles those come first): `looks[2]: unknown look <id>` (unknown, an element, another user's, deleted, or a starter look no live host publishes), `looks[2]: look <name> does not fit this workflow (<reason>)` (the fit reasons, e.g. `this workflow has no LoRA stack`, `LoRA <name> is on no live host`, `LoRA <name> is for <family>`), `encode.refs: at most 10 images; 9 used, @fox +1, look Noir +1 do not fit`, `lora.rows: at most 8 LoRAs; 7 used, look Noir +2 do not fit`, `prompt.text: at most 4000 characters once elements and looks are added (<n>)`. Video: a `frames` param takes `\"auto\"` only when its schema declares `auto` (else `duration.frames: auto length is not offered`); an int with `values` / `values_by` takes only those (`sample2.steps: must be one of 3`); a rows param with an Image field and `min` ≥ 1 needs that many items at run (`keyframes.images: at least 1 items`); item fields left out take their defaults and the merged item is checked (`encode.beats[1].text: must be between 1 and 500 characters`); keyframe positions (`position: seconds`) are checked against the clip: `keyframes.images[2].seconds: frame 50 is past the clip's last frame 48`, `keyframes.images[2].seconds: frame 0 is already used by row 1`; a LoRA a model's lora block lists as `prefused` for its variant: `lora.rows[1].lora: LoRA <name> is already part of the distilled weights`; a bake-only stack's `mode: adapter` fails `enum` (`lora.rows[1].mode: must be one of bake`). with its wires first; a rows value while a `not_with` input is wired is 422 `generate.refs: must stay empty while generate.first is wired`; a media field of a rows item is resolved like a media param, items from 1: `generate.videos[2].video: take <id> not found`, `… take <id> is not a video`, `generate.audios[1].audio: take <id> has no sound`, `… the part lasts 16.0 s; this input takes at most 15.0 s`, `… in must be before out`, `… out <x> is past the take's end <d>`; a missing media field `generate.videos[1].video: a take is required`; then the items together: `generate.videos: the takes last 16.5 s in all; at most 15.0 s`. The counts are the rows `max` (`generate.videos: at most 3 items`). the rows of media and before the voices are resolved, against the caller's elements and voices now; 422, each line's first problem, line order, joined by `; `: `dialogue.script line 3: write @name: text or @name (style): text`, `… line 3: nothing to say`, `… line 3: at most 600 characters (612)`, `… line 3: the style is at most 200 characters (215)`, `… line 3: unknown element @jon`, `… line 3: @jon has no voice` (none, or one gone since), `… line 4: voice Kai does not fit this workflow (this workflow cannot use a designed voice)` (the voice fit of the lines' voice field, narrowed by `only`); then `dialogue.script: the script is empty` (no line, and no `lines` given), `dialogue.lines: at most 40 lines`, `dialogue.lines: give the script or the lines, not both`. Lines given directly (the Graph view, an agent) are resolved item by item like a voice param: `dialogue.lines[2].voice: a voice is required`, `… voice <id> not found`, `… this workflow cannot use a designed voice`, `… voice <name> is for <family>`."
       parameters:
         - $ref: "#/components/parameters/SessionId"
       requestBody:
@@ -1081,6 +1089,8 @@ paths:
                 $ref: "#/components/schemas/RunPlan"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "409":
+          $ref: "#/components/responses/Conflict"
         "422":
           $ref: "#/components/responses/Unprocessable"
         "503":
@@ -1922,6 +1932,57 @@ paths:
           $ref: "#/components/responses/Unprocessable"
         "503":
           $ref: "#/components/responses/Unavailable"
+  /v1/studio/takes/{take_id}/score:
+    get:
+      tags:
+        - Takes and uploads
+      operationId: studioGetScore
+      summary: A YuE2 take's score (ABC), its sections and tempo
+      description: 404 the take unknown, another user's or deleted, and `No score` for a take without `score`.
+      parameters:
+        - $ref: "#/components/parameters/TakeId"
+      responses:
+        "200":
+          description: The score
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Score"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+    post:
+      tags:
+        - Takes and uploads
+      operationId: studioRenderScore
+      summary: Render an edited score as a new take (a run of `yue2-score`, a version of the take)
+      description: "Take's own style, lyrics, guidance and seed (as `again`), in the take's session, else the caller's newest. Its take is a version of this one (its stack). The run's first stage checks the ABC and fails with a short reason (`Bar 12: 5 beats`). 404 the take unknown, another user's, deleted or not ready; 409 `Can't render: no runner that can render is on; start the Mac's runner and ask again.`, `Can't render: YuE2-3B is not on this Mac; download it in Models and ask again.`, `open Create once first: Render needs a session`, the open-runs cap; 422 `No score` (a take without `score`), `Score empty`, `Score over 64 KB`."
+      parameters:
+        - $ref: "#/components/parameters/TakeId"
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ScoreRender"
+      responses:
+        "202":
+          description: The render run, queued
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Run"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
+        "422":
+          $ref: "#/components/responses/Unprocessable"
+        "503":
+          $ref: "#/components/responses/Unavailable"
   /v1/studio/takes/{take_id}/upscale:
     post:
       tags:
@@ -2012,7 +2073,7 @@ paths:
         - Takes and uploads
       operationId: studioCreateUpload
       summary: Start an upload
-      description: 'Stores a pending take (source `upload`, invisible until completed) and signs a single-use `PUT` link for the key `u/<caller>/uploads/<take_id>.<png|jpg|webp|wav|mp3|m4a>`, valid 15 minutes (`PUT /files/{path}`): `image/png`, an audio take; `duration_s` required, at most 600 s), at most 50 MB (52428800 bytes). 422 for any other type or size ("only png, jpeg and webp images, wav, mp3 and m4a audio or mp4 video can be uploaded", "file is larger than 50 MB", "audio is longer than 600 s"). A pending upload not completed within an hour is discarded. optimises a file before this call: `bytes` is the file it uploads. fps, frames, sound and poster) required, at most 2 GB (2147483648 bytes); the key is `u/<caller>/uploads/<take_id>.mp4` and `poster_upload_url` signs its poster (`u/<caller>/uploads/<take_id>.poster.<png|jpg|webp>`). 422 "file is larger than 2 GB", "video is longer than 600 s", "a video needs width, height and video".'
+      description: 'Stores a pending take (source `upload`, invisible until completed) and signs a single-use `PUT` link for the key `u/<caller>/uploads/<take_id>.<png|jpg|webp|wav|mp3|m4a|flac>`, valid 15 minutes (`PUT /files/{path}`): `image/png`, audio take; `duration_s` required, at most 600 s), at most 50 MB (52428800 bytes); 300 MB (314572800 bytes: a 600 s 48 kHz stereo float WAV). 422 for any other type or size ("only png, jpeg and webp images, wav, mp3, m4a and flac audio or mp4 video can be uploaded" (1.160; "audio is larger than 300 MB", "audio is longer than 600 s"). A pending upload not completed within an hour is discarded. optimises a file before this call: `bytes` is the file it uploads. fps, frames, sound and poster) required, at most 2 GB (2147483648 bytes); the key is `u/<caller>/uploads/<take_id>.mp4` and `poster_upload_url` signs its poster (`u/<caller>/uploads/<take_id>.poster.<png|jpg|webp>`). 422 "file is larger than 2 GB", "video is longer than 600 s", "a video needs width, height and video".'
       requestBody:
         required: true
         content:
@@ -2054,7 +2115,7 @@ paths:
         - Takes and uploads
       operationId: studioCompleteUpload
       summary: Check the uploaded object and make the take
-      description: "Studio reads the object's size (HEAD) and its first 64 KB (range GET) from the object store: the size must be the declared `bytes`, the header must be a real image of the declared type, at most 16384 px a side and 50 MP; it records `width` and `height` upright (a JPEG whose EXIF orientation is 5-8 has them swapped, as browsers and the runner show it). until then `thumb_url` signs the original. 409 \"upload not received\" when the object is not there yet (PUT it, then call again). 422 when a check fails: the upload is discarded and its take_id is 404 from then on. Calling it again after success answers the same take."
+      description: "Studio reads the object's size (HEAD) and its first 64 KB (range GET) from the object store: the size must be the declared `bytes`, the header must be a real image of the declared type, at most 16384 px a side and 50 MP; it records `width` and `height` upright (a JPEG whose EXIF orientation is 5-8 has them swapped, as browsers and the runner show it). until then `thumb_url` signs the original. 409 \"upload not received\" when the object is not there yet (PUT it, then call again). 422 when a check fails: the upload is discarded and its take_id is 404 from then on. Calling it again after success answers the same take. before the take is shown (studio sends it to the stack's media-tools, ffmpeg `-c:a flac`): the take's file is then `u/<caller>/uploads/<take_id>.flac`, `content_type` `audio/flac`, `bytes` the FLAC's, `audio.duration_s` the FLAC's own length (not the declared one; over 600 s is 422 \"audio is longer than 600 s\"); the m4a is deleted. An AAC m4a is kept as it is. A file ffmpeg cannot decode is 422 \"Couldn't convert Apple Lossless\" and discards the upload; a conversion that fails on the way (media-tools or the store not reachable, its time limit) is 503 \"Couldn't convert Apple Lossless; try again\" and keeps the upload pending: call again."
       parameters:
         - $ref: "#/components/parameters/TakeId"
       responses:
@@ -2101,7 +2162,7 @@ paths:
         - Other
       operationId: studioPluginCreateTake
       summary: Start a new take a plugin tool made; answers signed PUT links
-      description: A pending take (source `tool`, `tool` {plugin, tool, input}, `parents`) of the pass's owner, invisible until completed; the key `u/<owner>/uploads/<take_id>.<ext>` (an image or audio) or `u/<owner>/imports/<take_id>.mp4` with its poster beside it (a video), PUT links valid 15 minutes. take is 404. 422 for a kind and type that do not match ("kind and content_type differ"), a missing size ("an image or a video needs width and height", "a video needs video", "an audio take needs duration_s"), an image or audio over 50 MB, an input over 4096 bytes. A pending one not completed within an hour is discarded.
+      description: A pending take (source `tool`, `tool` {plugin, tool, input}, `parents`) of the pass's owner, invisible until completed; the key `u/<owner>/uploads/<take_id>.<ext>` (an image or audio) or `u/<owner>/imports/<take_id>.mp4` with its poster beside it (a video), PUT links valid 15 minutes. take is 404. 422 for a kind and type that do not match ("kind and content_type differ"), a missing size ("an image or a video needs width and height", "a video needs video", "an audio take needs duration_s"), an image over 50 MB, audio over 300 MB, an input over 4096 bytes. A pending one not completed within an hour is discarded.
       security:
         - PluginPass: []
       requestBody:
@@ -2190,7 +2251,7 @@ paths:
         - Pipelines and batches
       operationId: studioCreateBatch
       summary: Run one workflow once per row of inputs, as one unattended job
-      description: "Submit checks everything before anything runs (any failure is 422 and nothing is stored): - `workflow_id` is a known workflow (`unknown workflow <id>`). - Rows are built from `rows` (lines, table or grid, below), then each is repeated `seeds.count` times; the   result has 1 to 500 rows (`a batch has 1 to 500 rows; this one has <n>`). - Each row's inputs = `inputs` (base), then the row's values, then its seed; checked with the same rules as   `RunRequest.inputs`. The detail names the input row (a line, a table row or a grid combination, from 1,   before seed repetition): `row 3: echo.steps: must be between 1 and 200`. - Mentions resolve in every row against the caller's elements now; the rows   that cannot are all listed, in row order (at most 10, then `; and <n> more rows`), joined by `; `:   `row 3: prompt.text: unknown element @wolf; row 7: encode.refs: at most 10 images; 9 used, @fox +2 do not fit`. A pipeline batch checks only unknown handles here, in every step's graph as each input row's run will   resolve it (its row values, the step's `inputs` and preset, the step workflow's own params): `row 3:   step_1: prompt.text: unknown element @wolf`; the rest is checked when each run is made (that row fails   `invalid`). Studio keeps a copy of every element the batch mentions: its runs, Retry included, resolve against that   copy, never against later edits or deletes. - Looks: a row's looks are its `looks` cell (table column or grid axis   `looks`; null = `looks`), else `looks`; they resolve with the mentions, the failing rows listed the same way   (`row 2: looks[1]: unknown look <id>`). A pipeline batch takes its looks from its steps: `looks` or a   `looks` column is 422 `looks: a pipeline batch takes its looks from its steps`; unknown or unfitting step   looks are pipeline problems (`unknown_look`, `look_fit`: `pipeline cannot run: …`). Studio keeps a copy of   every look a row or step uses, like the elements. - A live host has the workflow's env and publishes the workflow (`no live host for env <env>`). use   fewer or shorter rows`). 409 when the caller already has 5 batches queued, running or paused (`You have 5 unfinished batches; wait for one to finish.`). The interactive cap of 100 open runs does not count batch-lane runs and does not stop a batch. 404 for a `session_id` that is unknown or another user's. `workflow_id` may name one of the caller's workflows: it must pass the graph rules (else 422 `workflow cannot run: …`) and the snapshot is its version now (nodes with `bypass`, no positions, no `studio`). `pipeline_id` (instead of `workflow_id`) runs one of the caller's pipelines: unknown or another user's is 422 `unknown pipeline <id>`; any pipeline problem is 422 `pipeline cannot run: <first problem's message>`. The columns are the pipeline's inputs, addressed `<inputs node>.<name>` in `inputs`, `lines.param`, `table.columns` and `grid.axes[].param`; every input needs a value in each row (`row 3: inputs.prompt: a value is required`) except a Seed (drawn); `seeds` repeats rows over the pipeline's one Seed input. The snapshot is the pipeline document now plus every workflow it uses; a live host is needed for every step's env; the 768 KB limit counts the snapshot too. On success studio stores the batch (`queued`, `control: run`) with its snapshot (the workflow as published now: the batch never runs a later version), every row (`queued`, attempt 1, seeds drawn), a new session titled answers 202. once row 1 has succeeded, failed or been cancelled, every other row is released into the dispatcher's batch lane (after interactive runs, round-robin between users)."
+      description: "Submit checks everything before anything runs (any failure is 422 and nothing is stored): - `workflow_id` is a known workflow (`unknown workflow <id>`). - Rows are built from `rows` (lines, table or grid, below), then each is repeated `seeds.count` times; the   result has 1 to 500 rows (`a batch has 1 to 500 rows; this one has <n>`). - Each row's inputs = `inputs` (base), then the row's values, then its seed; checked with the same rules as   `RunRequest.inputs`. The detail names the input row (a line, a table row or a grid combination, from 1,   before seed repetition): `row 3: echo.steps: must be between 1 and 200`. - Mentions resolve in every row against the caller's elements now; the rows   that cannot are all listed, in row order (at most 10, then `; and <n> more rows`), joined by `; `:   `row 3: prompt.text: unknown element @wolf; row 7: encode.refs: at most 10 images; 9 used, @fox +2 do not fit`. A pipeline batch checks only unknown handles here, in every step's graph as each input row's run will   resolve it (its row values, the step's `inputs` and preset, the step workflow's own params): `row 3:   step_1: prompt.text: unknown element @wolf`; the rest is checked when each run is made (that row fails   `invalid`). Studio keeps a copy of every element the batch mentions: its runs, Retry included, resolve against that   copy, never against later edits or deletes. - Looks: a row's looks are its `looks` cell (table column or grid axis   `looks`; null = `looks`), else `looks`; they resolve with the mentions, the failing rows listed the same way   (`row 2: looks[1]: unknown look <id>`). A pipeline batch takes its looks from its steps: `looks` or a   `looks` column is 422 `looks: a pipeline batch takes its looks from its steps`; unknown or unfitting step   looks are pipeline problems (`unknown_look`, `look_fit`: `pipeline cannot run: …`). Studio keeps a copy of   every look a row or step uses, like the elements. - A live host has the workflow's env and publishes the workflow (`no live host for env <env>`). use   fewer or shorter rows`). 409 when the caller already has 5 batches queued, running or paused (`You have 5 unfinished batches; wait for one to finish.`). The interactive cap of 100 open runs does not count batch-lane runs and does not stop a batch. 404 for a `session_id` that is unknown or another user's. a batch already started runs on. `workflow_id` may name one of the caller's workflows: it must pass the graph rules (else 422 `workflow cannot run: …`) and the snapshot is its version now (nodes with `bypass`, no positions, no `studio`). `pipeline_id` (instead of `workflow_id`) runs one of the caller's pipelines: unknown or another user's is 422 `unknown pipeline <id>`; any pipeline problem is 422 `pipeline cannot run: <first problem's message>`. The columns are the pipeline's inputs, addressed `<inputs node>.<name>` in `inputs`, `lines.param`, `table.columns` and `grid.axes[].param`; every input needs a value in each row (`row 3: inputs.prompt: a value is required`) except a Seed (drawn); `seeds` repeats rows over the pipeline's one Seed input. The snapshot is the pipeline document now plus every workflow it uses; a live host is needed for every step's env; the 768 KB limit counts the snapshot too. On success studio stores the batch (`queued`, `control: run`) with its snapshot (the workflow as published now: the batch never runs a later version), every row (`queued`, attempt 1, seeds drawn), a new session titled answers 202. once row 1 has succeeded, failed or been cancelled, every other row is released into the dispatcher's batch lane (after interactive runs, round-robin between users)."
       requestBody:
         required: true
         content:
@@ -3274,6 +3335,8 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
   /v1/studio/model-guides/{family}/files/{file}:
     get:
       tags:
@@ -3303,6 +3366,8 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "404":
           $ref: "#/components/responses/NotFound"
+        "409":
+          $ref: "#/components/responses/Conflict"
   /v1/studio/plugins/{plugin}:
     get:
       tags:
@@ -3845,7 +3910,7 @@ paths:
         - Models and hosts
       operationId: studioListModels
       summary: Every model and variant with its components, and its presence on every host (for everyone)
-      description: "Built from the registry `<host>.<env>.models` keys of every host with a present `hosts` key (fresh or offline) and studio's model jobs; nothing in it is per user. `hosts`: those hosts by name, `live` = a fresh key. `models`: the union of their models by `title` then `id`; each variant's descriptive fields from the freshest live key that publishes it (else the freshest key); `hosts` of a variant: every host whose models key lists the model, by name (a host with no env for the model is not listed). A variant host's `state`: `downloading` while a download job of that (host, model, variant) is queued or running (`job`), else the key's `presence`. Not paginated."
+      description: "Built from the registry `<host>.<env>.models` keys of every host with a present `hosts` key (fresh or offline) and studio's model jobs; nothing in it is per user. `hosts`: those hosts by name, `live` = a fresh key. `models`: the union of their models by `title` then `id`; each variant's descriptive fields from the freshest live key that publishes it (else the freshest key); `hosts` of a variant: every host whose models key lists the model, by name (a host with no env for the model is not listed). A variant host's `state`: `downloading` while a download job of that (host, model, variant) is queued or running (`job`), else the key's `presence`. Not paginated. off models stay listed."
       responses:
         "200":
           description: The models
@@ -3857,6 +3922,37 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "503":
           $ref: "#/components/responses/Unavailable"
+  /v1/studio/models/{model}/off:
+    put:
+      tags:
+        - Models and hosts
+      operationId: studioTurnModelOff
+      summary: Turn a model off for the caller (hidden where the caller picks, refused on runs)
+      description: "Any signed-in user (not admin); the caller's own switch, for the whole model. Idempotent. Studio also unloads the model's resident entries on every host at once, as a system action (one `req.runner.unload` per env naming them, `by: admin`; a busy env after its run; nothing resident: nothing sent). Weights, takes and saved work are untouched. 404 for a model no host publishes."
+      parameters:
+        - $ref: "#/components/parameters/ModelId"
+      responses:
+        "204":
+          description: Turned off
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/Unavailable"
+    delete:
+      tags:
+        - Models and hosts
+      operationId: studioTurnModelOn
+      summary: Turn a model back on for the caller
+      description: Idempotent; always 204, for a model no host publishes too (one whose host is away can be turned on). Loads nothing.
+      parameters:
+        - $ref: "#/components/parameters/ModelId"
+      responses:
+        "204":
+          description: Turned on
+        "401":
+          $ref: "#/components/responses/Unauthorized"
   /v1/studio/admin/models/{model}/download:
     post:
       tags:
@@ -5513,7 +5609,7 @@ paths:
         - Other
       operationId: studioRunMagicBoard
       summary: Run blocks (their standard requests) in the board's session
-      description: "Each block's request becomes a normal run (`count` runs, seeds seed, seed + 1, …) in the board's own session, made at the first run and hidden from GET /v1/studio/sessions; each run's takes join its block as studio revisions (undo skips them). 202 with the board, the runs started and (a lane or `stale`) the blocks skipped with why. Named `blocks` must all run: one that cannot is the 422 with why (`Shot 2: Music comes with Create's Music and Sound`); one already running is the 409 `Shot 2 is already running`. 409 when `revision` is not the current one; the run's own 409 at 100 runs queued or running. The Assistant asks first above the user's limit; a run asked for here is the user's."
+      description: "Each block's request becomes a normal run (`count` runs, seeds seed, seed + 1, …) in the board's own session, made at the first run and hidden from GET /v1/studio/sessions; each run's takes join its block as studio revisions (undo skips them). 202 with the board, the runs started and (a lane or `stale`) the blocks skipped with why. Named `blocks` must all run: one that cannot is the 422 with why (`Shot 2: Music comes with Create's Music and Sound`); one already running is the 409 `Shot 2 is already running`. 409 when `revision` is not the current one; the run's own 409 at 100 runs queued or running. The Assistant asks first above the user's limit; a run asked for here is the user's. named one is the 409 `<Block>: <Title> is off`."
       parameters:
         - $ref: "#/components/parameters/MagicBoardId"
       requestBody:
@@ -6415,7 +6511,7 @@ paths:
         - Other
       operationId: studioRegenerateMix
       summary: "Make a range (or the whole) of a clip again: its runs, then the result placed as its own clip"
-      description: "Repaint, Cover or New take on one clip, or one range on several stems of one song (one run serves them all). A stem goes Via song by default (its source song repainted or covered, split again, the stem's part kept); Stem only, and a track that is not a stem, work on the clip's take. 202 `MixRegen` (state running); the result is placed at the mix's latest revision as one revision by studio (⌘Z takes it back). 409 `mix changed since you opened it (now revision <n>)`, `Can't regenerate: …` (no runner that can, the model not on this Mac; as Split stems). 422 `Music only`, `Range 3-90 s`, `Outside the clip`, `Source deleted`, `Clips of different songs`, `That clip is gone.`. makes `track` against the clip's song in the range, on a new track; `via: lego` makes a stem's part again against its song's other stems. 422 `Name the part`, `One clip for a new part`, `16 tracks at most`, `Lego can't cover`, `Lego can't make other`, `No other parts on the mix`, `Clips out of line`."
+      description: "Repaint, Cover or New take on one clip, or one range on several stems of one song (one run serves them all). A stem goes Via song by default (its source song repainted or covered, split again, the stem's part kept); Stem only, and a track that is not a stem, work on the clip's take. 202 `MixRegen` (state running); the result is placed at the mix's latest revision as one revision by studio (⌘Z takes it back). 409 `mix changed since you opened it (now revision <n>)`, `Can't regenerate: …` (no runner that can, the model not on this Mac; as Split stems). 422 `Music only`, `Range 3-90 s`, `Outside the clip`, `Source deleted`, `Clips of different songs`, `That clip is gone.`. makes `track` against the clip's song in the range, on a new track; `via: lego` makes a stem's part again against its song's other stems. 422 `Name the part`, `One clip for a new part`, `16 tracks at most`, `Lego can't cover`, `Lego can't make other`, `No other parts on the mix`, `Clips out of line`. `variant: yue2` runs YuE2 for `cover` (`yue2-cover`) and `new_take`, whole clip only: 422 `YuE2: whole song only` (a range, repaint or new_part), `Source over 6:00`; `new_take` on a clip whose take YuE2 made picks YuE2 without it."
       parameters:
         - $ref: "#/components/parameters/MixId"
       requestBody:
@@ -6627,7 +6723,7 @@ paths:
         - Files
       operationId: filesPutFile
       summary: Upload the bytes of a signed upload link (the signature is the auth; no API key)
-      description: 'Only reachable through an `upload_url` from `POST /v1/studio/uploads` (images and audio, at most 50 MB) or `POST /v1/studio/loras` (`u/<owner>/loras/<lora_id>.safetensors`, `application/octet-stream`, at most 2 GiB). The signature is the lower-case hex HMAC-SHA256 (the `/files` secret) of `"PUT\n" + path + "\n" + exp + "\n" + bytes + "\n" + ct`; a GET link (`path + "\n" + exp`) never verifies as a PUT. The request must carry `Content-Type` equal to `ct` and `Content-Length` equal to `bytes` (no chunked body); the body is streamed to the object store under `path` with that content type. Single use: an existing object is never overwritten (409).'
+      description: 'Only reachable through an `upload_url` from `POST /v1/studio/uploads` or `POST /v1/studio/loras` (`u/<owner>/loras/<lora_id>.safetensors`, `application/octet-stream`, at most 2 GiB). The signature is the lower-case hex HMAC-SHA256 (the `/files` secret) of `"PUT\n" + path + "\n" + exp + "\n" + bytes + "\n" + ct`; a GET link (`path + "\n" + exp`) never verifies as a PUT. The request must carry `Content-Type` equal to `ct` and `Content-Length` equal to `bytes` (no chunked body); the body is streamed to the object store under `path` with that content type. Single use: an existing object is never overwritten (409).'
       security: []
       parameters:
         - name: path
@@ -8169,6 +8265,9 @@ components:
           description: Kind → schema, for every kind in nodes the registry has (a kind no runner publishes is left out)
         source:
           $ref: "#/components/schemas/WorkflowSource"
+        off:
+          type: boolean
+          description: True when its family, or a node kind's family, is a model the caller turned off (only from `off=include` and GET /v1/studio/workflows/{workflow_id}); absent = false
         studio:
           $ref: "#/components/schemas/StudioLayout"
         based_on:
@@ -11580,6 +11679,84 @@ components:
         bytes:
           type: integer
           minimum: 1
+    TakeScore:
+      type: object
+      required:
+        - url
+        - bytes
+        - plan
+      additionalProperties: false
+      description: The ABC score YuE2 planned the take from, a side file served as text/plain; GET /v1/studio/takes/{take_id}/score reads it parsed
+      properties:
+        url:
+          $ref: "#/components/schemas/SignedUrl"
+        bytes:
+          type: integer
+          minimum: 1
+        plan:
+          $ref: "#/components/schemas/ScorePlan"
+    ScorePlan:
+      type: string
+      enum:
+        - full
+        - melody
+      description: Full = melody and chords (voices Vocal and Ins, chords in Ins), melody = the melody only
+    Score:
+      type: object
+      required:
+        - abc
+        - plan
+        - sections
+        - tempo
+      additionalProperties: false
+      description: A take's score as the Score editor and get_score read it
+      properties:
+        abc:
+          type: string
+          minLength: 1
+          description: The ABC text
+        plan:
+          $ref: "#/components/schemas/ScorePlan"
+        sections:
+          type: array
+          maxItems: 200
+          description: Its sections in order, from the ABC's section markers (a `%` comment or `P:` naming [Verse], [Chorus]…)
+          items:
+            type: object
+            required:
+              - name
+              - line
+            additionalProperties: false
+            properties:
+              name:
+                type: string
+                minLength: 1
+                maxLength: 60
+              line:
+                type: integer
+                minimum: 1
+                description: Its first line, from 1
+        tempo:
+          type:
+            - integer
+            - "null"
+          minimum: 20
+          maximum: 400
+          description: BPM, from the first `Q:` line; null without one
+    ScoreRender:
+      type: object
+      required:
+        - abc
+      additionalProperties: false
+      description: POST /v1/studio/takes/{take_id}/score, an edited score rendered as a new take
+      properties:
+        abc:
+          type: string
+          maxLength: 65536
+          description: "The edited ABC; blank: 422 `Score empty`; over 64 KB (UTF-8 bytes): 422 `Score over 64 KB`"
+        plan:
+          $ref: "#/components/schemas/ScorePlan"
+          description: "Absent: the take's score's own"
     SoundClass:
       type: string
       enum:
@@ -11661,6 +11838,13 @@ components:
             not:
               required:
                 - svg
+        - if:
+            required:
+              - score
+          then:
+            properties:
+              kind:
+                const: audio
       properties:
         id:
           type: string
@@ -11673,6 +11857,9 @@ components:
         svg:
           $ref: "#/components/schemas/TakeSvg"
           description: "Format svg only: the SVG file (Download offers it beside the PNG poster at `url`)"
+        score:
+          $ref: "#/components/schemas/TakeScore"
+          description: "Kind audio only: a YuE2 take's score; absent otherwise"
         source:
           $ref: "#/components/schemas/TakeSource"
         title:
@@ -13638,11 +13825,15 @@ components:
                   - audio/wav
                   - audio/mpeg
                   - audio/mp4
+                  - audio/flac
             required:
               - content_type
           then:
             required:
               - duration_s
+            properties:
+              bytes:
+                maximum: 314572800
           else:
             not:
               required:
@@ -13659,9 +13850,6 @@ components:
               - height
               - video
           else:
-            properties:
-              bytes:
-                maximum: 52428800
             not:
               anyOf:
                 - required:
@@ -13670,6 +13858,19 @@ components:
                     - height
                 - required:
                     - video
+        - if:
+            properties:
+              content_type:
+                enum:
+                  - image/png
+                  - image/jpeg
+                  - image/webp
+            required:
+              - content_type
+          then:
+            properties:
+              bytes:
+                maximum: 52428800
       properties:
         filename:
           type: string
@@ -13685,12 +13886,13 @@ components:
             - audio/wav
             - audio/mpeg
             - audio/mp4
+            - audio/flac
             - video/mp4
         bytes:
           type: integer
           minimum: 1
           maximum: 2147483648
-          description: At most 52428800 (50 MB); a video at most 2 GB
+          description: An image at most 52428800 (50 MB); audio at most 314572800; a video at most 2 GB
         width:
           type: integer
           minimum: 1
@@ -19042,6 +19244,7 @@ components:
         - runtimes
         - variants
         - addons
+        - off
       properties:
         id:
           type: string
@@ -19098,6 +19301,9 @@ components:
           items:
             $ref: "#/components/schemas/ModelAddon"
           description: Its optional add-ons, the freshest key's order; empty for most models
+        off:
+          type: boolean
+          description: "(required): the caller turned it off"
     ModelAddon:
       type: object
       required:
@@ -22852,12 +23058,13 @@ components:
             - audio/wav
             - audio/mpeg
             - audio/mp4
+            - audio/flac
             - video/mp4
         bytes:
           type: integer
           minimum: 1
           maximum: 2147483648
-          description: An image or audio at most 52428800 (50 MB); a video at most 2 GB
+          description: An image at most 52428800 (50 MB); audio at most 314572800; a video at most 2 GB
         width:
           type: integer
           minimum: 1
@@ -25494,7 +25701,8 @@ components:
             - xl-sft
             - base-2b
             - xl-base
-          description: "The ACE-Step model (absent: xl-turbo). Lego: base-2b (absent, or any other value) or xl-base; the two bases are for Lego only (422 `variant is turbo-2b, xl-turbo or xl-sft`)"
+            - yue2
+          description: "The ACE-Step model (absent: xl-turbo; new_take on a clip whose take YuE2 made: yue2). Lego: base-2b (absent, or any other value) or xl-base; the two bases are for Lego only (422 `variant is turbo-2b, xl-turbo or xl-sft`)."
         takes:
           type: integer
           enum:
@@ -25504,6 +25712,12 @@ components:
         track:
           $ref: "#/components/schemas/LegoTrack"
           description: New_part's part (required there; else not allowed)
+        plan:
+          type: string
+          enum:
+            - melody
+            - full
+          description: "Absent: melody): melody keeps the tune, full its chords too; ignored otherwise"
     MixRegen:
       type: object
       required:

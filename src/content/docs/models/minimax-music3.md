@@ -44,6 +44,34 @@ About 5 seconds of work for each second of song on a Mac: 30 s of song takes abo
 There is no BPM, key, time, language or reference song: say the tempo and the voice in the style instead, such as
 "warm indie pop, acoustic guitar, female vocal, 100 bpm".
 
+## Write the style
+
+A short line works. For more control, write the style in the maker's caption format, in this order:
+
+- **Basic Attributes**: BPM, key and scale, genre, time, and the sound of the mix.
+- **Vocal Gender & Timbre**: name one voice with a label, such as "Singer A (Male)", and its timbre; then vocal style,
+  harmonies and vocal effects.
+- **Arrangement**: the lead and second instruments, how the song builds, and a **Section Timeline**: one line per
+  lyric tag, in the lyrics' order.
+
+The **Style** box's **Text** mode keeps the line breaks of such a caption. See
+[Music](/studio/create/#music).
+
+To keep one voice, repeat its label in every sung line of the timeline, and call backing vocals "self-harmonies of
+Singer A (Male) only". A quiet section with no voice named is where a second voice slips in.
+
+Say what is there, not "no X": "ends abruptly on a final hit", not "no fade".
+
+## Songs over 5 minutes
+
+Make the song as parts of up to 5 minutes, then join them in the [Mixer](/studio/mixer/).
+
+- Give every part the same Basic Attributes, voice and instrument lines, word for word, and the same seed. Change
+  only how the song builds and the timeline.
+- End the first part abruptly at full volume, and open the next at full volume.
+
+Or use [YuE2](/models/yue2/), which makes songs up to about 12 minutes in one take.
+
 ## Notes
 
 - The prompt is the style, not the lyrics. Keep it short and concrete: genre, mood, voice, lead instruments, tempo.

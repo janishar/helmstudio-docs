@@ -1,11 +1,11 @@
 ---
 title: MCP tools
-description: The 84 tools and two resources helm mcp offers, by group, with what each one does and whether it writes.
+description: The 87 tools and two resources helm mcp offers, by group, with what each one does and whether it writes.
 sidebar:
   order: 2
 ---
 
-`helm mcp` offers 84 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
+`helm mcp` offers 87 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
 depending on your client. **Destructive** tools are marked so your client can ask before each call. See
 [Use helmstudio from Claude](/mcp/) to set it up.
 
@@ -33,7 +33,8 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | Tool | Kind | What it does |
 |---|---|---|
 | `hosts` | Read | The machines: up, busy, memory, and how many runs wait on each. |
-| `models` | Read | The models: variants, add-ons, licences, and which machine has each downloaded. |
+| `models` | Read | The models: variants, add-ons, licences, which machine has each downloaded, and which you turned off. |
+| `edit_model` | Write | Turns a whole model off for you (hidden where you pick, runs refused, freed from the machines' memory) or on again. Weights, takes and saved work stay. |
 | `read_model_guide` | Read | A model family's whole guide (good and weak at, settings, pitfalls) and its recipes, to write prompts from. |
 
 ## Takes and library
@@ -50,7 +51,9 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `edit_take` | Write | Renames a take, or stars or unstars it, as the menus' **Rename** and **Star** do. |
 | `frame_take` | Write | A video take's first or last frame as an image take, to chain keyframes. |
 | `mux_take` | Write | Saves an audio take with a video take: a new video take with that sound, cut or padded to the video. |
-| `upload` | Write | Uploads a local PNG, JPEG or WebP image, a WAV, MP3 or M4A sound, or an H.264 MP4 video (up to 2 GB), up to 10 minutes, as a take, to use as an input. |
+| `get_score` | Read | A [YuE2](/models/yue2/#edit-the-score) take's score (ABC), with its plan, sections and tempo. |
+| `render_score` | Write | Renders an edited YuE2 score as a new take, a version of the old one, with its style, lyrics and seed. Keep the voices Vocal and Ins. Returns the run (`wait_run`). |
+| `upload` | Write | Uploads a local PNG, JPEG or WebP image, a WAV, MP3, M4A or FLAC sound (an Apple Lossless M4A becomes a FLAC), or an H.264 MP4 video (up to 2 GB), up to 10 minutes, as a take, to use as an input. |
 | `delete_take` | Destructive | Deletes a take from your gallery. Cannot be undone. |
 | `list_library` | Read | Your elements, looks, voices and LoRAs. With a pipeline id, that pipeline's memory. |
 | `add_to_library` | Write | Adds an element (`@handle`) from 1 to 4 image takes, a look (words, images, LoRAs, or a take's settings), or a voice cloned from 3 to 30 s of a take (`consent: true`). |
@@ -154,7 +157,7 @@ it is called.
 | `split_stems` | Write | Splits an audio take into stems, each a new take: htdemucs (vocals, drums, bass, other) or `bs-roformer-sw` (adds guitar and piano). |
 | `try_mix_edit` | Read | Tries edits without saving: the diff and warnings, or the edit that fails and why. |
 | `edit_mix` | Destructive | Applies edits (tracks, clips, strips, effects, buses, groups, sends, automation, master), all or nothing, as one undo step. |
-| `regenerate_part` | Write | Makes part of a clip again (repaint a 3 to 90 s range, cover, new take; a stem via the song, the stem or Lego), or `new_part`: a new instrument on a new track. `variant` picks the model; `wait: true` waits for the end. |
+| `regenerate_part` | Write | Makes part of a clip again (repaint a 3 to 90 s range, cover, new take; a stem via the song, the stem or Lego), or `new_part`: a new instrument on a new track. `variant` picks the model: `yue2` for a cover or new take of a whole song, with `plan` `melody` or `full` for a cover; a new take on a YuE2 song uses YuE2 without it. `wait: true` waits for the end. |
 | `render_mix` | Write | Renders the mix, the master, the stems (a ZIP) or a take per track. `out` waits and saves the file. |
 | `send_mix_to_timeline` | Write | Each track rendered through its strip, then a new sequence with each on its own audio track (up to 8). |
 | `mix_revisions` | Read | A mix's history: the last 100 revisions. |

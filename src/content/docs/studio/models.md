@@ -73,6 +73,28 @@ When the downloads folder is unplugged, downloads go to the next connected folde
 On Windows and Linux with Docker, a runner in a container sees only the folders mounted into it. A folder that is
 not mounted shows as not connected.
 
+## Turn a model off
+
+Turn off a model you don't use, so its workflows and presets leave your lists. Anyone can do it; it is yours only.
+
+- Select a variant and switch **On** off in the side panel, or right-click its card (or **⋯**) › **Turn off**.
+- An off model shows **Off**, and moves to the end of the list. The **Off** chip in the header (with a count) shows
+  only the off ones.
+- Turning it off also frees its memory on the machines. Its weights, takes and saved work stay.
+- **Turn on** (or the **On** switch) brings it back.
+
+![The Models page: the YuE2-3B card (yue2-cc-by-nc, bf16, 7.3 GB, mac) with its Covers add-on (SheetSage2, 2.8 GB), and the card's ⋯ menu open with Open, Turn off, Licence, Show in Finder, Download… and Delete…](/screens/models-off.jpg)
+
+While a model is off:
+
+- Create, the Mixer's Regenerate, the pickers, the Assistant and [helm mcp](/mcp/tools/#machines-and-models) leave it
+  out.
+- **Retry** or **Reuse settings** on one of its takes says so, such as **ACE-Step is off**, with **Turn on**.
+- A [Magic](/studio/magic/) block on it stays, with its model chip greyed **Off**. It waits under **To fix**, in its own
+  **Off** group with **Turn on**, and is never in a Run all.
+- In the [Mixer](/studio/mixer/#regenerate-part), each Regenerate item greys when its own model is off, such as
+  **ACE-Step is off** or **YuE2 is off**.
+
 ## Download a model (admins)
 
 1. Select the variant, or an add-on.
