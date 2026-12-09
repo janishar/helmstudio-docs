@@ -54,7 +54,7 @@ See [Upload](/studio/gallery/#upload).
 
 ## Known limits in 0.1.0-alpha.14
 
-- YuE2 is tested on a Mac only, not on NVIDIA. A long song takes long: about 1.3 times its length on an M5 Pro.
+- YuE2 is tested on a Mac only, not on NVIDIA. A song takes about 1.3 to 2 times its length on an M5 Pro; longer songs are slower.
 - On a short window (about 650 px tall), the Create composer still scrolls a little.
 - The Mixer's EQ has no 12 or 48 dB cut slopes yet.
 - Image → SVG and the ACE-Step bases are tested on a Mac only, not on NVIDIA.

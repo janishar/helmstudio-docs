@@ -33,7 +33,7 @@ song. See [Change a song](/studio/create/#change-a-song).
 
 ## Speed and memory
 
-On a Mac (M5 Pro), a song takes about 1.3 times its length; a long song takes long. Memory grows with the song's
+On a Mac (M5 Pro), a song takes about 1.3 to 2 times its length; longer songs are slower. Memory grows with the song's
 length, up to about 21 GB. Generate shows the time and memory before you run.
 
 ## Settings
