@@ -52,7 +52,7 @@ picture and sound are the same, bit for bit.
 
 - Loads are faster: a cold text to video run took about 71 s instead of 97 s.
 - A download still fetches the `bf16` files. In a source install, `make -C runner_service ltx-int8` writes the `int8`
-  files beside them.
+  files beside them. A download of the `int8` files is planned.
 - Precision `int4` and `bf16` need the `bf16` files. Without them, a run fails at load with the reason.
 
 ## Settings: text and image to video
