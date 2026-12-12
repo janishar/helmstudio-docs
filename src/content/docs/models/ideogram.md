@@ -67,6 +67,8 @@ Put the hat from image 2 on the fox in image 1.
 - More references are slower: about 1.5 minutes with one, 5 with eight.
 - The palette is hidden with references: it does nothing on an edit. Name a colour change in the prompt instead.
 
+![Ideogram 4.6 · Edit · 2 references: the take, the two references listed in the side panel with Snapback on, and the prompt "Put the woman in image 1 in the alley from image 2"](/screens/ideogram-edit.jpg)
+
 ## Palette
 
 Under **Colour** in the Inspector. Up to 16 swatches.
@@ -94,7 +96,7 @@ Open it from the **Caption** card in the Inspector. The card reads **Plain**, or
 - The foot shows **Valid** or the first problem, and the tokens (at most 2048).
 - **Cancel** closes it; **Run** runs with the caption.
 
-![The caption editor beside the stage: Fields and JSON, the Summary, Style and Palette, the element rows, and the layout boxes over the image](/screens/ideogram-caption.jpg)
+![The Caption editor on Fields: numbered layout boxes over the image, the Summary, Style, Look, Light and Camera, three palette swatches, four elements (two Text, two Object), Valid 612 / 2048 and Run](/screens/ideogram-caption.jpg)
 
 ### Text to image
 

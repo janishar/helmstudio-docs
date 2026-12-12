@@ -190,7 +190,7 @@ How many references a family takes, and what they do, is on each [model page](/m
 [Ideogram 4.6](/models/ideogram/) is an image workflow for exact text in the picture, set layouts and palettes. Click
 the **Image** orb and pick **Ideogram 4.6**.
 
-![Create on Ideogram 4.6: the model chip, the prompt, the references and the result on the stage](/screens/create-ideogram.jpg)
+![Create on Ideogram 4.6: a neon night alley take at 1024 × 1024, the steps Magic prompt, Ideogram 4.6 and render, the prompt with No enhance off and Auto · 1:1, and the Canvas, Colour and Quality settings](/screens/create-ideogram.jpg)
 
 - **References**: up to 8. Any reference makes the run an edit; the prompt names them `image 1`, `image 2`. An edit
   keeps image 1's size. **Use in › Edit · Ideogram 4.6** on an image take starts one.
