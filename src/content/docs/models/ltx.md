@@ -39,6 +39,22 @@ quality, about 38 GB for the transformer).
 
 **Compute** (Mac): `float32` (default) or `float16`, which is 10 to 20% faster and changes the picture slightly.
 
+### int8 files on disk
+
+On a Mac, LTX-2.5 reads `int8` files when they sit beside the `bf16` ones, instead of quantising at every load. The
+picture and sound are the same, bit for bit.
+
+| File | bf16 | int8 |
+|---|---|---|
+| Distilled transformer | 42 GB | 24.6 GB |
+| Dev transformer | 42 GB | 24.6 GB |
+| Text encoder | 26.3 GB | 16 GB |
+
+- Loads are faster: a cold text to video run took about 71 s instead of 97 s.
+- A download still fetches the `bf16` files. In a source install, `make -C runner_service ltx-int8` writes the `int8`
+  files beside them.
+- Precision `int4` and `bf16` need the `bf16` files. Without them, a run fails at load with the reason.
+
 ## Settings: text and image to video
 
 | Setting | Range | Default | What it does |

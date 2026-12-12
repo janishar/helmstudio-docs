@@ -16,7 +16,7 @@ Plugins are new in 0.1.0-alpha.2.
 | Kind | What it adds | Example |
 |---|---|---|
 | **Assistant tools** | Tools the Assistant can call, served by a small program of its own. | [Web search](/plugins/web-search/), [Media tools](/plugins/media-tools/) |
-| **Skill** | A text guide the Assistant reads for a task. It never runs anything. | [Cinematic filmmaker, Animator](/plugins/skills/) |
+| **Skill** | A text guide the Assistant reads for a task. It never runs anything. | [Cinematic filmmaker, Animator, Long songs](/plugins/skills/) |
 | **Model provider** | A model endpoint you add as a provider in one click. | |
 | **Code styles** | A pack of styles for [code shots](/studio/code-shots/): a guide and a starter page per style. | The built-in pack |
 

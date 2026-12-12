@@ -145,8 +145,8 @@ frame in…**. **Add to timeline** and **Extend** sit beside it.
 Right-click a take in the strip (or use **⋯** in the **Take** tab) for its menu: **Show**, **Full screen**,
 **Compare**, **Reuse settings**, **Extend**, **What went in**, **Explain run**, **Use in ›**, **Add to timeline**,
 **Star** and **Delete**. **Reuse settings** fills the form with the take's settings, a song's lyrics included.
-**Delete** removes the take from the Gallery and Create and cannot be undone. A failed or stopped run has a small ✕;
-the **N failed · Clear** chip at the start of the strip removes all of them at once.
+**Delete** removes the take from the Gallery and Create and cannot be undone. A failed or stopped run has a small ✕. One
+shows as its tile alone; from 2, the **N failed · Clear** chip at the start of the strip removes all of them at once.
 
 The **Take** tab also has **Star**, **Rename** and **Download**. **Save as…** (element, look, pipeline) is in the
 [Gallery](/studio/gallery/)'s menu.
@@ -184,6 +184,24 @@ Workflows that take images (and, for MiniMax H3, videos and sounds) have a refer
 - Each model's own prompt lines name the references, the same on Create, in batches, pipelines and Magic.
 
 How many references a family takes, and what they do, is on each [model page](/models/).
+
+## Ideogram
+
+[Ideogram 4.6](/models/ideogram/) is an image workflow for exact text in the picture, set layouts and palettes. Click
+the **Image** orb and pick **Ideogram 4.6**.
+
+![Create on Ideogram 4.6: the model chip, the prompt, the references and the result on the stage](/screens/create-ideogram.jpg)
+
+- **References**: up to 8. Any reference makes the run an edit; the prompt names them `image 1`, `image 2`. An edit
+  keeps image 1's size. **Use in › Edit · Ideogram 4.6** on an image take starts one.
+- **Palette**: under **Colour** in the Inspector, up to 16 swatches. **+** opens the colour picker; **From image**
+  adds the take's main colours. Text to image only: it hides with references.
+- **Size**: aspects up to **6:1** and tiers up to **4K**, such as **16:9 · 4K**.
+- **Steps**: **12**, or **8** and **4** with the TurboTime add-on.
+- **Caption**: the card in the Inspector opens the caption editor: **Fields** or **JSON**, element rows with layout
+  boxes on the stage, or an edit's instruction lists. See [Caption editor](/models/ideogram/#caption-editor).
+- **No enhance**: turn it off to let Ideogram's Magic prompt write the caption. A set caption greys it, with
+  **Caption set**; **Reset** the caption to use Enhance.
 
 ## Voices
 
@@ -228,7 +246,8 @@ Choose **Music** to make a song or an instrumental from a style and lyrics. Thre
   and time, borrow the sound of a reference song, and edit songs. **XL sft** sounds richer and takes about 2.5 times
   as long: use it for the final take. **2B base** and **XL base** give the most varied takes, at about XL sft's
   time; XL base sounds richer.
-- **YuE2-3B** makes long songs, up to about 12 minutes, with a score you can edit. The lyrics set the length.
+- **YuE2-3B** makes long songs, up to about 12 minutes, with a score you can edit. The lyrics set the length;
+  **Length** caps it.
 
 Generate shows the time before you run. See [MiniMax Music 3](/models/minimax-music3/),
 [ACE-Step 1.5](/models/ace-step/) and [YuE2](/models/yue2/).

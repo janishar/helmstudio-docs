@@ -1,68 +1,73 @@
 ---
-title: What's new in 0.1.0-alpha.14
-description: "YuE2 songs up to about 12 minutes, turning a model off, and FLAC and larger audio uploads."
+title: What's new in 0.1.0-alpha.15
+description: "Ideogram 4.6, int8 weights on disk for MiniMax H3 and LTX-2.5, and a Length cap for YuE2."
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.14 is out, released on 9 December 2026 as a pre-release. Get it from
+0.1.0-alpha.15 is out, released on 12 December 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs: [Install and run](/start/install/).
 
-## YuE2 songs
+## Ideogram 4.6
 
-[YuE2](/models/yue2/) (YuE2-3B) is a third song model on Create, after MiniMax Music 3 and ACE-Step.
+[Ideogram 4.6](/models/ideogram/) Dev is a new image model, strong at text in the picture.
 
-- Full songs with vocals, up to about 12 minutes, from a style and lyrics. The lyrics set the length.
-- A **Plan** chip: **Full** (melody and chords), **Melody** or **Off**.
-- **Edit score…** on a take: change the tempo, sections or the score, then **Render** a new version. See
-  [Edit the score](/models/yue2/#edit-the-score).
-- **YuE2 Cover**: a song in a new style, its melody read by SheetSage2 (the **Covers** add-on). Source and dev
-  installs only. See [Cover a song](/models/yue2/#cover-a-song).
-- **YuE2 Score** renders an edited score.
-- In the [Mixer](/studio/mixer/#regenerate-part), **New take** and **Cover** on a YuE2 song run on YuE2.
+- Text to image, and edits with up to 8 references, in one workflow.
+- A colour **Palette**, up to 16 swatches, with **From image**.
+- A [caption editor](/models/ideogram/#caption-editor) (**Fields** or **JSON**) with layout boxes on the stage and,
+  for edits, instruction lists.
+- **Steps** 12, or Turbo 8 or 4 (the TurboTime add-on).
+- Sizes up to 4K and 6:1.
+- **Use in › Edit · Ideogram 4.6**, [Magic](/studio/magic/), the [Assistant](/studio/assistant/) and
+  [helm mcp](/mcp/tools/).
+- A set caption greys **No enhance** on (**Caption set**); **Reset** the caption to use Enhance.
 
+See [Ideogram on Create](/studio/create/#ideogram).
 
-## Song style as Tags or Text
+## int8 weights on disk
 
-A **Tags | Text** toggle on the style field. **Text** keeps line breaks, for long structured captions, and grows up to
-8 lines so the composer fits the screen. See [Style as Tags or Text](/studio/create/#style-as-tags-or-text).
+- [MiniMax H3](/models/minimax-h3/) and [MiniMax H3 Image](/models/minimax-h3-image/) have a **Base · int8**
+  variant, the default on a Mac: about half the disk and much faster loads. It downloads from helmstudio's Hugging
+  Face repos.
+- **Base** of both now downloads from the official repos. Shared parts are linked, not fetched twice.
+- [LTX-2.5](/models/ltx/#int8-files-on-disk) reads `int8` files on a Mac when they are on disk.
 
-## Turn off a model
+## YuE2 Length
 
-**Turn off** a model on the Models page or in its card's menu. Its workflows and presets leave Create, Magic, the
-Mixer, the pickers, the Assistant and helm mcp until you turn it on again. In the Mixer, each Regenerate item greys
-only when its own model is off. See [Turn a model off](/studio/models/#turn-a-model-off).
+[YuE2](/models/yue2/) has a **Length** cap per song: the Length chip, `helm run` and `helm mcp`. A song stops with its
+words and can stay under the length where words blur.
 
-## Audio uploads
+## Long songs
 
-- Up to 300 MB (was 50 MB).
-- **FLAC** is accepted.
-- An Apple Lossless .m4a becomes a FLAC, so it plays in the browser.
+A [Long songs](/plugins/skills/) skill, off until turned on. The Assistant makes a song longer than one run from your
+own words: split into parts, one style and seed, a voice test, then the parts joined and matched in the
+[Mixer](/studio/mixer/).
 
-See [Upload](/studio/gallery/#upload).
+## Fixes
 
-## Elsewhere
+- **Mixer**: Regenerate runs on the latest mix instead of refusing "mix changed since you opened it". Export shows its
+  progress and can't start twice.
+- **Create**: YuE2 shows once in the Music model list. One failed or stopped run shows its tile alone; **N failed ·
+  Clear** shows from 2.
+- **Magic**: an asset sheet made by the Assistant or helm mcp keeps its model, size, boxes and detail.
+- **Ideogram**: Enhance no longer fails. In the caption editor the fields grow and expand, **All settings** and the
+  tabs work while it is open, the colour wheel adds one swatch, and **Run** is full size.
 
-- **[MiniMax Music 3](/models/minimax-music3/#write-the-style)**: a guide to the maker's caption format (one voice kept
-  by its label, a timeline line per lyric tag), and [songs over 5 minutes](/models/minimax-music3/#songs-over-5-minutes)
-  as parts.
-- **[helm mcp](/mcp/tools/)**: `get_score`, `render_score` and `edit_model` (turn a model off or on); `regenerate_part`
-  takes `variant: yue2`; `upload` takes FLAC.
-- **Fixes**: the Mac app's mlx and code runners start again (also in 0.1.0-alpha.13.1).
+## Known limits in 0.1.0-alpha.15
 
-## Known limits in 0.1.0-alpha.14
-
-- YuE2 is tested on a Mac only, not on NVIDIA. A song takes about 1.3 to 2 times its length on an M5 Pro; longer songs are slower.
-- On a short window (about 650 px tall), the Create composer still scrolls a little.
-- The Mixer's EQ has no 12 or 48 dB cut slopes yet.
-- Image → SVG and the ACE-Step bases are tested on a Mac only, not on NVIDIA.
-- Code shots render only on a Mac, not yet with the Windows and Linux `compose.yml`; 3D styles need a GPU host.
-- The rest are as in 0.1.0-alpha.10.
+- The first real downloads of MiniMax H3 and MiniMax H3 Image, Base and Base · int8, were not tried before the
+  release.
+- Long songs is built but was not tried end to end.
+- Ideogram 4.6 is tested on a Mac only. It quantises to `int8` at load; there are no `int8` files on disk for it.
+- The rest are as in 0.1.0-alpha.14.
 
 ## Earlier releases
 
+- **0.1.0-alpha.14:** [YuE2](/models/yue2/) songs up to about 12 minutes with an editable score and covers, song
+  style as [Tags or Text](/studio/create/#style-as-tags-or-text), [turning a model off](/studio/models/#turn-a-model-off),
+  and FLAC and 300 MB [audio uploads](/studio/gallery/#upload).
 - **0.1.0-alpha.13:** the [Mixer](/studio/mixer/), [Image → SVG](/studio/create/#image-to-svg), the
   [Vector](/studio/code-shots/#vector) code style, the ACE-Step 2B and XL bases, and video and any PDF for the
   [Assistant](/studio/assistant/#attach-takes-and-files). Its fix release, 0.1.0-alpha.13.1, starts the Mac app's mlx
@@ -102,4 +107,4 @@ See [Upload](/studio/gallery/#upload).
   [Web search](/plugins/web-search/), [skills](/plugins/skills/) and [Media tools](/plugins/media-tools/), render
   times on every take, a faster Gallery, and a Mac app that updates itself.
 
-Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.14/CHANGELOG.md).
+Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.15/CHANGELOG.md).

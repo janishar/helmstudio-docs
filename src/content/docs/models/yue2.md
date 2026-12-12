@@ -42,12 +42,15 @@ length, up to about 21 GB. Generate shows the time and memory before you run.
 |---|---|---|---|
 | Lyrics | up to 4000 characters | empty | The words, with each section tag on its own line: `[verse]`, `[chorus]`, `[bridge]`, `[intro]`, `[outro]`. The lyrics set the song's length: about 12 sung lines a minute. |
 | Instrumental | on or off | off | No words: the planned melody moves to an instrument. Needs a Plan. Not always voice-free: listen. |
+| Length | Auto, or 0:30 to 12:20, step 10 s | Auto | The longest the song may run; it is cut there. **Auto**: the lyrics set it, up to about 12 minutes. Set it to stop a song that runs on past its words. Words blur past about 6:30. |
 | Plan | Full, Melody, Off | Full | **Full** plans melody and chords, **Melody** the melody only, **Off** no score (faster, nothing to edit later). |
 | Guidance | Auto, or 1 to 1.5 | Auto | Under **Advanced**. Higher follows the style more closely; not a sure gain. |
 | Seed | -1 or a number | -1 | -1 is random. |
 
-There is no Length, BPM, key or reference song. Say the tempo and the voice in the style, such as "English, warm
+There is no BPM, key or reference song. Say the tempo and the voice in the style, such as "English, warm
 piano pop, expressive female voice, acoustic piano, light drums, 88 BPM".
+
+A **Length** shorter than the words cuts the song there; the take is kept.
 
 Lyrics too long for the model stop the run at once: "Lyrics too long for YuE2".
 
@@ -91,5 +94,5 @@ A cover keeps the melody, not the singer or the sound.
   seed rather than raising Guidance.
 - The style guides the singer; it does not fix one. There is no voice reference.
 - Later lyrics missing: the plan ran out. Shorten the lyrics.
-- A take that ends near 12:20 was cut there.
+- A take that ends at its Length, or near 12:20, was cut there.
 - The same style, lyrics, Plan, Guidance and seed on the same machine give the same song.

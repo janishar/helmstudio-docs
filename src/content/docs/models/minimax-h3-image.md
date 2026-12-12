@@ -17,8 +17,13 @@ MiniMax H3 Image makes high-resolution stills. It always renders at least 4 MP, 
 
 | Variant | Where | Notes |
 |---|---|---|
-| Base | Mac, NVIDIA | Stored as bf16 and always quantised to `int8` when it loads. |
+| Base · int8 | Mac only | The default on a Mac. Stored `int8`: about half the disk, much faster loads. About 71 GB, from helmstudio's Hugging Face repos and the official repo. |
+| Base | Mac, NVIDIA | Stored as bf16 and always quantised to `int8` when it loads. About 135 GB, from the official repo. |
 | Base fp8 | NVIDIA only | Smaller community weights, fp8 as stored. |
+
+The text encoder is [MiniMax H3](/models/minimax-h3/)'s. Base shares it with H3's Base, and Base · int8 with H3's
+Base · int8: with that H3 variant already on the host, it is not downloaded again (about 35 GB less for Base · int8,
+69 GB less for Base).
 
 The model samples in **6 fixed steps**. It has no steps, CFG or negative prompt settings.
 

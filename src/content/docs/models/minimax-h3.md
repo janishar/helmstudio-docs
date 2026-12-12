@@ -22,10 +22,16 @@ references: images, videos and sounds together. It is slower than [LTX-2.5](/mod
 
 ## Variants
 
-| Variant | Where |
-|---|---|
-| Base | Mac only |
-| Base fp8 | NVIDIA only (smaller community weights) |
+| Variant | Where | Download | Notes |
+|---|---|---|---|
+| Base · int8 | M5 Macs only | About 141 GB, from helmstudio's Hugging Face repos and the official repo | The default on a Mac. Stored `int8`: much faster loads. |
+| Base | Mac only | About 210 GB, from the official repo | Stored `bf16`, quantised to `int8` at load on an M5 (other Macs keep `bf16`). |
+| Base fp8 | NVIDIA only | | Smaller community weights. |
+
+Base and Base · int8 each fetch the parts that FL2VA and Ref2VA share once. Base · int8's text encoder is also
+[MiniMax H3 Image](/models/minimax-h3-image/)'s Base · int8 text encoder: it is downloaded once for both.
+
+A saved workflow or take that pins **Base** needs the Base files on the host.
 
 ## Settings
 
@@ -35,10 +41,10 @@ references: images, videos and sounds together. It is slower than [LTX-2.5](/mod
 | Length | 5 to 362 frames, on a 5 + 17k grid | 124 (about 5 s) | 362 frames is about 15 s. |
 | Frame rate | 24 | 24 | MiniMax H3 runs at 24 fps only. |
 | Steps | 2 to 50 | 8 | 50 is reference quality, 4 a draft. The default is the Turbo preset's 8. |
-| LoRA | none, turbo, turbo4 | turbo | Turbo: 8 steps, near the 50-step look. Needs the Turbo LoRA add-on (Turbo Ref LoRA for References). Use 8 steps. Turbo 4: 4 steps, fastest; References only, with the Turbo 4 Ref LoRA add-on (1.4 GB, Base only). Picking a LoRA sets the steps: none 20, Turbo 8, Turbo 4 4. |
+| LoRA | none, turbo, turbo4 | turbo | Turbo: 8 steps, near the 50-step look. Needs the Turbo LoRA add-on (Turbo Ref LoRA for References). Use 8 steps. Turbo 4: 4 steps, fastest; References only, with the Turbo 4 Ref LoRA add-on (1.4 GB, not on Base fp8). Picking a LoRA sets the steps: none 20, Turbo 8, Turbo 4 4. |
 | Seed | -1 or a number | -1 | -1 is random. |
 
-### Speed settings on a Mac (Base)
+### Speed settings on a Mac (Base and Base · int8)
 
 | Setting | Range | Default | What it does |
 |---|---|---|---|
