@@ -62,6 +62,8 @@ A [Music video](/plugins/skills/) skill, on by default. The Assistant makes a mu
 - **Magic**: a shot's reference strip shows each frame panel's own picture. Keyframes times scale to the clip. The shot
   dialog's takes show 5 a row.
 - **Timeline**: snap reaches 8 px, as the Mixer's.
+- **Slow-mo fill**: never blends across a hard cut inside a take; the nearer real frame repeats there.
+- **Magic and Timeline**: the player no longer goes black and jumps on a slowed shot.
 
 ## Known limits in 0.1.0-alpha.16
 
