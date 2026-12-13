@@ -1,6 +1,6 @@
 ---
 title: Settings
-description: Your account, theme and memory; for admins, the Assistant, AI in pipelines, model providers, plugins, users, hosts and API keys.
+description: Your account, theme, memory and storage; for admins, the Assistant, AI in pipelines, model providers, plugins, users, hosts and API keys.
 sidebar:
   order: 8
 ---
@@ -9,7 +9,7 @@ Open **Settings** from the foot of the rail. A left panel lists its sections in 
 
 | Group | Sections | Who sees it |
 |---|---|---|
-| **You** | **Account**, **Appearance**, **Memory** | Everyone |
+| **You** | **Account**, **Appearance**, **Memory**, **Storage** | Everyone |
 | **AI** | **Assistant**, **In pipelines**, **Providers**, **Plugins** | Admins |
 | **Studio** | **Users**, **Hosts**, **API keys** | Admins |
 
