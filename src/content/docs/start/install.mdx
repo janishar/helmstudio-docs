@@ -24,7 +24,7 @@ download them on the [Models](/studio/models/) screen. Each keeps its own licenc
 
 <Steps>
 
-1. Download `helmstudio-0.1.0-alpha.16.dmg` from the [release](https://github.com/janishar/helmstudio/releases).
+1. Download `helmstudio-0.1.0-alpha.17.dmg` from the [release](https://github.com/janishar/helmstudio/releases).
 
 2. Open it and drag **helmstudio** to Applications.
 
@@ -63,7 +63,7 @@ You need Docker with Compose 2.26 or later, about 3 GB of disk for the images (p
 
    ```powershell
    mkdir helmstudio; cd helmstudio
-   curl.exe -LO https://github.com/janishar/helmstudio/releases/download/v0.1.0-alpha.16/compose.yml
+   curl.exe -LO https://github.com/janishar/helmstudio/releases/download/v0.1.0-alpha.17/compose.yml
    ```
 
 3. Beside `compose.yml`, add a file named `.env` with your admin account (a password of 10 characters or more):
@@ -96,7 +96,7 @@ You need Docker with Compose 2.26 or later, about 3 GB of disk for the images (p
 
    ```sh
    mkdir helmstudio && cd helmstudio
-   curl -LO https://github.com/janishar/helmstudio/releases/download/v0.1.0-alpha.16/compose.yml
+   curl -LO https://github.com/janishar/helmstudio/releases/download/v0.1.0-alpha.17/compose.yml
    ```
 
 3. Start it the first time with your admin account:
@@ -326,7 +326,7 @@ Each runner logs to `runner_service/.run/runner-<host>-<env>.log`. Stop the runn
 | Ask | Qwen3-VL 8B | Qwen3-VL 8B |
 | Ask's local LLM (Qwen3.8 27B) | No: Macs only | No: Macs only |
 
-The Turbo LoRA does not work on MiniMax H3 Base fp8 yet.
+MiniMax H3 Base fp8 runs the Turbo and Turbo 4 LoRAs, and keeps its SGLang server loaded between runs.
 
 ## From source
 

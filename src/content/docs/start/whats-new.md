@@ -1,14 +1,29 @@
 ---
-title: What's new in 0.1.0-alpha.16
-description: "Slow-mo fill, background runs for the Assistant, ACE Music V1 Flash, export upscale choices, LTX int8 downloads and a Storage view."
+title: What's new in 0.1.0-alpha.17
+description: "MiniMax H3 Base fp8 on NVIDIA: SGLang stays loaded between runs, Turbo 4, clearer errors."
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.16 is out, released on 13 December 2026 as a pre-release. Get it from
+0.1.0-alpha.17 is out, released on 14 December 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs: [Install and run](/start/install/).
+
+## MiniMax H3 on NVIDIA
+
+- **Base fp8** keeps its SGLang server loaded between runs of the same model and LoRA: no restart before each shot.
+  The Hosts card shows it as a resident component; progress counts the run's own steps.
+- **Turbo** and **Turbo 4** LoRAs run on Base fp8 (Turbo 4: References, 4 steps).
+- A shot is no longer slowed by unloading the model it is about to use.
+- A 15 s shot runs at 345 frames, SGLang's longest, instead of being refused.
+- A missing model file or a missing torch install is named at once.
+
+See [MiniMax H3](/models/minimax-h3/).
+
+# Earlier: 0.1.0-alpha.16
+
+Released on 13 December 2026.
 
 ## Slow-mo fill
 
