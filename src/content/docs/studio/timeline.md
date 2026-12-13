@@ -258,7 +258,7 @@ Press **Export** in the sequence bar. One screen, no scrolling. The top shows th
      | **Off** | No upscale model. A crisp resize (lanczos and a light sharpen). |
      | **Fast** | Real-ESRGAN, the anime model. |
      | **Sharp** | Real-ESRGAN, the general model. |
-     | **Natural** | PiperSR on the Mac's Neural Engine. Mac only. |
+     | **Natural** | PiperSR on the Mac's Neural Engine. Mac only. Powered by PiperSR from ModelPiper — https://modelpiper.com (weights CC BY 4.0). |
      | **Best** | SeedVR2. Shots up to 20 s. |
 
      Stop on the export also stops the upscales not yet done; finished takes stay.
