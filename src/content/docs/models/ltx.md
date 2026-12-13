@@ -51,9 +51,13 @@ picture and sound are the same, bit for bit.
 | Text encoder | 26.3 GB | 16 GB |
 
 - Loads are faster: a cold text to video run took about 71 s instead of 97 s.
-- A download still fetches the `bf16` files. In a source install, `make -C runner_service ltx-int8` writes the `int8`
-  files beside them. A download of the `int8` files is planned.
-- Precision `int4` and `bf16` need the `bf16` files. Without them, a run fails at load with the reason.
+- On a Mac, a download of Distilled or Dev fetches the `int8` transformers and text encoder from helmstudio's Hugging
+  Face repo (gated: the host needs a Hugging Face access token), and the rest from the official LTX-2.5 repo. It no
+  longer fetches the `bf16` files.
+- The **bf16 files** are an optional add-on on [Models](/studio/models/) (the official repo, about 110 GB). Precision
+  `bf16` (**Quality**) and `int4` (**Low memory**) need them. Without them those presets are greyed (**bf16 files not
+  downloaded**) in Create and in Magic's Advanced, and a run that asks for them is refused.
+- In a source install, `make -C runner_service ltx-int8` writes `int8` files beside the `bf16` ones.
 
 ## Settings: text and image to video
 
@@ -125,12 +129,15 @@ needs the **Distilled LoRA** add-on. The Recipe offers Two-stage or Detail; Deta
 ## Memory and speed
 
 - The text encoder unloads before sampling, so it never sits beside the video model.
-- Memory grows with size × length. Decoding a large, long clip is the biggest step.
+- Memory grows with size × length. Decoding a large, long clip is the biggest step, so long clips decode in tiles and
+  the decode stays within 24 GB. A 13.4 s clip at 960 × 512 fits at about 29 GB; it was refused before.
 - Guided Dev runs are much slower than Distilled: each step runs the model several times over the whole clip.
 - On NVIDIA, LoRA rows, the negative prompt of Text and Image to video, the Detail recipe and the Compute setting are not available.
 
 ## Tips
 
 - Draft with Distilled at the default size, then raise the size or use Quality for the final.
+- A shot made from a [board frame](/studio/magic/#shots-from-panels) in Keyframes mode scales the panels' times to the
+  clip when the frame is longer (a 28 s frame on a 13.4 s clip gives 0, 3.3, 6.6 and 10 s), so no panel is dropped.
 - Use prompt beats to change the action or the sound part-way through a clip.
 - To continue a clip you like, use Extend. To fix one moment, use Retake.

@@ -286,6 +286,23 @@ reads it at its next step.
 Press **Stop** to stop the answer. It stops at once, even while the model is still thinking: the button reads
 **Stopping…** until it has. On a Magic board, when its runs are still going, Stop offers **Stop its runs too**.
 
+### Background runs
+
+Waiting on a run never holds the Assistant.
+
+- **Stop** frees it at once. The run goes on; it keeps going in the background.
+- A wait longer than 20 s moves to the background by itself. The chat shows one live line (**Running · 38% · Shot 2**)
+  and the message box is free. The **Background** chip on the waiting line, or any message you send while it waits,
+  does the same at once.
+- When the run ends, a result card shows its thumbnail and time (or **Failed** with the reason and **Retry**). With the
+  panel closed, a toast or the pill's dot tells you.
+- In **Auto** the Assistant then goes on with its plan by itself. Otherwise press **Continue** on the card. A plan you
+  stopped never continues by itself.
+- **2 running** in the header shows when two or more runs are in the background. Right-click a run's line for **Stop
+  run…**.
+
+Jobs, downloads and exports still make it wait as before.
+
 While it works, a bubble at the bottom of the chat counts the seconds: **Thinking… N s** for a model that thinks,
 **Working… N s** for one that does not. It starts again at each step. The reply replaces it.
 

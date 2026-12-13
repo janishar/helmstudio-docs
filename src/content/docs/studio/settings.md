@@ -52,6 +52,21 @@ Each card is painted in its own theme, so you can see it before you choose.
 What the Assistant keeps about you: only yours, the same list as in its drawer. See
 [Chats and memory](/studio/assistant/#chats-and-memory).
 
+### Storage
+
+How much disk helmstudio uses.
+
+- **Everyone** sees their own takes by kind (video, image, audio, thumbnails), with counts and sizes. A kind opens the
+  Gallery filtered to it.
+- **Admins** also see each host's disks (helmstudio's share of each, the rest, free space) and one bar by kind:
+  **Models**, **Takes & media**, **Database**, **Caches** and **App**. **Models** opens to the biggest models (a model
+  linked from another drive is tagged with the drive) and the folders no model owns. A drive that is not plugged in
+  shows its last known size.
+- **Measure** reads the disks again. It also runs when the last read is over an hour old.
+- **Clear caches** (admins) removes downloaded leftovers and LoRA copies after you confirm.
+
+Nothing is deleted on this screen. To free space, delete models on [Models](/studio/models/) and takes in the Gallery.
+
 ## AI
 
 ### Assistant

@@ -238,9 +238,11 @@ element's `@name`, and the line is spoken in that character's voice. See [Elemen
 
 ## Music
 
-Choose **Music** to make a song or an instrumental from a style and lyrics. Three models are in the model chip:
+Choose **Music** to make a song or an instrumental from a style and lyrics. Four models are in the model chip:
 
-- **MiniMax Music 3** is the default. It sounds best, with sung lyrics, but is slow: about 5 seconds of work for each
+- **ACE Music** (V1 Flash) is the default. It makes songs up to 10 minutes with sung lyrics and a score you can edit,
+  about 90 s for a 3-minute song on a Mac. It has **Cover** and **Retake**. See [ACE Music V1 Flash](/models/ace-music/).
+- **MiniMax Music 3** sounds best, It sounds best, with sung lyrics, but is slow: about 5 seconds of work for each
   second of song on a Mac. It has no BPM, key, reference song or editing.
 - **ACE-Step 1.5**, **2B turbo** or **XL turbo**, is fast (about 16 s for 30 s of song on a Mac) and can set BPM, key
   and time, borrow the sound of a reference song, and edit songs. **XL sft** sounds richer and takes about 2.5 times
@@ -249,7 +251,7 @@ Choose **Music** to make a song or an instrumental from a style and lyrics. Thre
 - **YuE2-3B** makes long songs, up to about 12 minutes, with a score you can edit. The lyrics set the length;
   **Length** caps it.
 
-Generate shows the time before you run. See [MiniMax Music 3](/models/minimax-music3/),
+Generate shows the time before you run. See [ACE Music V1 Flash](/models/ace-music/), [MiniMax Music 3](/models/minimax-music3/),
 [ACE-Step 1.5](/models/ace-step/) and [YuE2](/models/yue2/).
 
 To make a song:
@@ -295,6 +297,10 @@ right-click menu:
 
 On a YuE2 or MiniMax Music 3 take, **Cover…** opens [YuE2 Cover](/models/yue2/#cover-a-song) where it is offered
 (source and dev installs), and ACE-Step's Cover elsewhere.
+
+On an ACE Music take, **Retake…** keeps its start and writes the rest again, and **Edit score…** opens its score to
+render a new take or download as ABC, MIDI or MusicXML. **Cover…** and the [Mixer](/studio/mixer/)'s edits stay on
+ACE-Step 1.5 and YuE2. See [ACE Music V1 Flash](/models/ace-music/).
 
 On a YuE2 take, **Edit score…** opens its score to change and render again. See
 [Edit the score](/models/yue2/#edit-the-score).

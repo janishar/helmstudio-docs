@@ -61,6 +61,8 @@ The **Enhancer** is an optional add-on (a 27B model). The presets that enhance n
 
 - It is a heavy model: about 39 GB peak on a Mac, and about 2 to 2.5 minutes a run.
 - The Enhancer, the text encoder and the image model never sit in memory together. A run loads each in turn.
-- Each reference adds memory. Many references may not fit on a smaller machine; the run then fails with the reason.
+- Each reference adds memory (about 5 GB for a 2K one). When a run's references would not fit, they are shrunk for that
+  run until they do, never below 1024 pixels on the short side, and the take says so. If they still do not fit at 1024,
+  the run is refused (**does not fit in memory**). Your reference files stay as they are.
 
 Use [Qwen Image](/models/qwen-image/) for fast drafts, and MiniMax H3 Image when you need a large, detailed final.

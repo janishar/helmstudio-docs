@@ -221,6 +221,18 @@ need more than 4× (or less than 0.25×) plays at the limit and is listed in
 
 ![A shot's Time chip: Trim / hold or Slow or fast to fill](/screens/magic-block-time.jpg)
 
+### Slow-mo fill
+
+A video shot made slower than 1× opens the **Slow-mo** popup, the same as on the [Timeline](/studio/timeline/#slow-mo-fill):
+**Repeat frames**, **RIFE** (the default) or **GIMM-VFI** (**Best**), each with its time. Press **Fill**.
+
+- It opens when you set **Time › Slow or fast to fill**, change its length, or drag the shot's edge. A plain edge drag
+  past the take's end opens it too, with a first choice for the extra length: **Slow-mo** or **Black** (as before).
+- A thin bar runs on the shot while it renders. Then it plays the fill.
+- The original take stays on the shot. Fills are made from it as versions. Right-click › **Slow-mo ›** switches
+  between **Original** and the versions, makes a new fill, or deletes one. **Delete unused…** removes the versions no
+  shot uses; the one in use and the original stay.
+
 ### A shot's own sound
 
 A shot whose take has sound shows it as a strip under the picture, and Play plays it. Right-click the strip for
@@ -438,7 +450,9 @@ the lines as captions. Nothing is rendered.
 - **References** (MiniMax H3 References, the default): the assets' sheets, every panel, and the Look's key, at most
   9 pictures. The prompt is timed from the panels.
 - **First and last frame** (MiniMax H3): the first and last panels; the ones between become words.
-- **Keyframes** (LTX-2.5): each Film panel at its time.
+- **Keyframes** (LTX-2.5): each Film panel at its time. When the frame is longer than the clip, the times scale to the clip
+  (a 28 s frame on a 13.4 s clip: 0, 3.3, 6.6, 10 s), so no panel is dropped. The block dialog shows each panel's picture
+  with its time on the clip.
 
 ![A shot made First and last from a frame: Panel 1 and Panel 4, panels 2–3 as words](/screens/magic-references.jpg)
 
@@ -542,6 +556,7 @@ with no estimate, asks first with the time, in a small popover on the button you
 **Send ▾ › Export** opens the Timeline's [Export dialog](/studio/timeline/#export) over the board, on the board's sequence: its
 presets, chips, plan and progress. If the board changed since its last send, it is sent first; the button's line
 follows (sending, baking). Your last preset is picked.
+The dialog's **Upscale** card and **Save to** (Gallery or Download) work as on the Timeline.
 
 ## Send to Timeline
 

@@ -145,6 +145,30 @@ its bottom right.
 
 ![A clip's inspector: In, Out, Transition, Gain, Fades, Fit and Time, then Fit, Speed, Mute and Off](/screens/timeline-clip-time.jpg)
 
+### Slow-mo fill
+
+Make a video clip slower than 1× and a **Slow-mo** popup asks how to fill the new frames:
+
+- **Repeat frames**: frames repeat, nothing is rendered.
+- **RIFE** (the default): new frames are made between the old ones. Fast.
+- **GIMM-VFI** (**Best**): slower, smoother.
+
+Each card shows its time. A model that is not downloaded is greyed (**Not downloaded**). Press **Fill**, or **Cancel** to
+leave the length as it was.
+
+The popup opens when you set **Speed › Slow or fast to fill**, change **Length** in the inspector, or drag the edge of a
+fill clip. A plain edge drag past the take's end opens it too, with a first choice for the extra length: **Slow-mo**, or
+**Keep** (the clip stops at the take's end, as before). Speeding up, audio and pictures never ask.
+
+While it renders, a thin bar runs on the clip and it plays with repeated frames. When it is done the clip plays the fill.
+
+The original take always stays on the clip. Every fill is made from the original, so fills never stack. Right-click a
+clip › **Slow-mo ›** lists **Original** and each fill version (the one in use is ticked), **Fill again…**, **Delete
+version…** and **Delete unused…**. **Delete unused…** removes the fill versions no clip uses; the one in use and the
+original stay. If a fill fails, the clip stays on Original with a **Fill failed** badge.
+
+Slow-mo fill needs the runner on. The same popup opens on [Magic](/studio/magic/#slow-mo-fill).
+
 ### Sound, turn off, revoice and upscale
 
 Right-click a clip on V1:
@@ -223,13 +247,28 @@ Press **Export** in the sequence bar. One screen, no scrolling. The top shows th
      nothing. **Match sequence** keeps it whenever the clips allow.
    - **Re-encode** otherwise. **Settings** lists what you changed, such as **3840 × 2160 · H.265** or **30 fps,
      sequence 24**. The other reasons are one chip each, such as **3 shots 1280 × 736 · canvas 1280 × 720**.
-   - Each warning is an amber chip; click it for its shot numbers. Shots smaller than the sequence show with **Upscale them first** (on). The export upscales
-     them, puts the new takes on their clips, then exports.
+   - Each warning is an amber chip; click it for its shot numbers. Shots smaller than the output size show in the
+     **Upscale** card. The export upscales them, puts the new takes on their clips, then exports.
+   - **Upscale** card: **Auto** (the default), **Off**, **Fast**, **Sharp**, **Natural** or **Best**. Each row shows the
+     time it adds. A row that can't run is greyed with its reason.
+
+     | Choice | What it does |
+     |---|---|
+     | **Auto** | Per shot: **Fast** for LTX and Code shots; **Natural** elsewhere on a Mac, else **Sharp**. |
+     | **Off** | No upscale model. A crisp resize (lanczos and a light sharpen). |
+     | **Fast** | Real-ESRGAN, the anime model. |
+     | **Sharp** | Real-ESRGAN, the general model. |
+     | **Natural** | PiperSR on the Mac's Neural Engine. Mac only. |
+     | **Best** | SeedVR2. Shots up to 20 s. |
+
+     Stop on the export also stops the upscales not yet done; finished takes stay.
    - Each picture is fitted by its fit, slowed or sped-up clips are retimed, and fades, crossfades and Duck music are
      applied. Sound is always re-encoded, so cuts stay in sync.
-5. Press **Export**. The host it runs on shows at the bottom left. You can leave the screen: the export keeps going.
+5. **Save to**: **Gallery** (the default) or **Download**. Download saves the file in your browser and keeps no take. Your
+   last pick is remembered.
+6. Press **Export**. The host it runs on shows at the bottom left. You can leave the screen: the export keeps going.
 
-The video lands in the Gallery as a take (**From Timeline**). Open it from the dialog when it is done. An export can
+The video lands in the Gallery as a take (**From Timeline**), unless you chose **Download**. Open it from the dialog when it is done. An export can
 be up to 2 hours long and about 32 GB.
 
 With [Media tools](/plugins/media-tools/) on, you can trim or re-sound an export in the Gallery, and the Assistant can

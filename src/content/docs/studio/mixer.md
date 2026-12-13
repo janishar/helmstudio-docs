@@ -53,6 +53,8 @@ Create**, **Split stems** or **Empty track**. A mix holds up to 16 tracks.
 ## Clips
 
 - Drag a clip to move it, also onto another track. Drag its ends to trim it.
+- **Snap**: a dragged clip, a trimmed edge and a range snap to the playhead and to the starts and ends of clips on any
+  track. The magnet in the toolbar turns it on or off. Hold ⌘ to skip it for one drag.
 - Right-click a clip: **Split at playhead**, **Fade ›**, **Duplicate**, **Loop ›**, **Regenerate part ›**,
   **Versions ›**, **Show in Gallery** and **Delete**.
 - Hover a clip for its name and length.
@@ -102,6 +104,9 @@ In the EQ:
 - The mouse wheel on a dot sets its Q.
 - Arrow keys move the selected band; Shift moves it further.
 - Double-click a dot to reset its band.
+- **Low cut** and **High cut** have a **12** or **48 dB** per octave slope. 48 is steeper. It plays and renders the
+  same.
+- On a cut or notch band, a vertical drag sets Q. On any band, ⌥-drag sets Q.
 
 Groups, FX buses and the master have an EQ too.
 

@@ -1,70 +1,80 @@
 ---
-title: What's new in 0.1.0-alpha.15
-description: "Ideogram 4.6, int8 weights on disk for MiniMax H3 and LTX-2.5, and a Length cap for YuE2."
+title: What's new in 0.1.0-alpha.16
+description: "Slow-mo fill, background runs for the Assistant, ACE Music V1 Flash, export upscale choices, LTX int8 downloads and a Storage view."
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.15 is out, released on 12 December 2026 as a pre-release. Get it from
+0.1.0-alpha.16 is out, released on 13 December 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs: [Install and run](/start/install/).
 
-## Ideogram 4.6
+## Slow-mo fill
 
-[Ideogram 4.6](/models/ideogram/) Dev is a new image model, strong at text in the picture.
+Slow a video clip down and a popup asks how to fill the new frames: **Repeat frames**, **RIFE** (the default) or
+**GIMM-VFI** (**Best**). A bar runs on the clip while it renders. The original take stays; fills are versions you can
+switch between or delete (**Delete unused…**). A plain edge drag past the take's end opens the same popup. See
+[Timeline](/studio/timeline/#slow-mo-fill) and [Magic](/studio/magic/#slow-mo-fill).
 
-- Text to image, and edits with up to 8 references, in one workflow.
-- A colour **Palette**, up to 16 swatches, with **From image**.
-- A [caption editor](/models/ideogram/#caption-editor) (**Fields** or **JSON**) with layout boxes on the stage and,
-  for edits, instruction lists.
-- **Steps** 12, or Turbo 8 or 4 (the TurboTime add-on).
-- Sizes up to 4K and 6:1.
-- **Use in › Edit · Ideogram 4.6**, [Magic](/studio/magic/), the [Assistant](/studio/assistant/) and
-  [helm mcp](/mcp/tools/).
-- A set caption greys **No enhance** on (**Caption set**); **Reset** the caption to use Enhance.
+## Assistant background runs
 
-See [Ideogram on Create](/studio/create/#ideogram).
+**Stop** frees the [Assistant](/studio/assistant/#background-runs) at once and the run goes on. A wait past 20 s moves
+to the background. A result card shows when it ends; in Auto the Assistant carries on, otherwise press **Continue**.
 
-## int8 weights on disk
+## ACE Music V1 Flash
 
-- [MiniMax H3](/models/minimax-h3/) and [MiniMax H3 Image](/models/minimax-h3-image/) have a **Base · int8**
-  variant, the default on a Mac: about half the disk and much faster loads. It downloads from helmstudio's Hugging
-  Face repos.
-- **Base** of both now downloads from the official repos. Shared parts are linked, not fetched twice.
-- [LTX-2.5](/models/ltx/#int8-files-on-disk) reads `int8` files on a Mac when they are on disk.
+[ACE Music V1 Flash](/models/ace-music/) is a new song model and Create's default: songs up to 10 minutes with a score,
+**Cover**, **Retake** and score edits. On a Mac. ACE-Step 1.5 stays for the Mixer, a take's **Cover…** and Repaint,
+Extend and Lego.
 
-## YuE2 Length
+## Export
 
-[YuE2](/models/yue2/) has a **Length** cap per song: the Length chip, `helm run` and `helm mcp`. A song stops with its
-words and can stay under the length where words blur.
+- An **Upscale** card with **Auto**, **Off**, **Fast**, **Sharp**, **Natural** (Mac only) and **Best** (SeedVR2), each
+  with its time.
+- **Save to**: **Gallery** or **Download**. Download keeps no take.
 
-## Long songs
+See [Export](/studio/timeline/#export).
 
-A [Long songs](/plugins/skills/) skill, off until turned on. The Assistant makes a song longer than one run from your
-own words: split into parts, one style and seed, a voice test, then the parts joined and matched in the
-[Mixer](/studio/mixer/).
+## Models
+
+- **[LTX-2.5](/models/ltx/#int8-files-on-disk)**: the Mac download fetches `int8` files from helmstudio's Hugging Face
+  repo. The `bf16` files are an optional add-on; **Quality** and **Low memory** are greyed without them. Long clips
+  decode in tiles, so a 13.4 s clip at 960 × 512 is no longer refused.
+- **[MiniMax H3 Image](/models/minimax-h3-image/#memory-and-speed)**: references shrink to fit memory, never below
+  1024 pixels.
+
+## Storage
+
+[Settings › Storage](/studio/settings/#storage) shows how much disk models, takes, the database and caches use.
+
+## Mixer
+
+- [EQ](/studio/mixer/): **12** or **48 dB** cut slopes, and Q by drag.
+- **Snap**: clips and their edges snap to the playhead and to other clips.
+
+## Music video skill
+
+A [Music video](/plugins/skills/) skill, on by default. The Assistant makes a music video from a song on a Magic board.
 
 ## Fixes
 
-- **Mixer**: Regenerate runs on the latest mix instead of refusing "mix changed since you opened it". Export shows its
-  progress and can't start twice.
-- **Create**: YuE2 shows once in the Music model list. One failed or stopped run shows its tile alone; **N failed ·
-  Clear** shows from 2.
-- **Magic**: an asset sheet made by the Assistant or helm mcp keeps its model, size, boxes and detail.
-- **Ideogram**: Enhance no longer fails. In the caption editor the fields grow and expand, **All settings** and the
-  tabs work while it is open, the colour wheel adds one swatch, and **Run** is full size.
+- **Magic**: a shot's reference strip shows each frame panel's own picture. Keyframes times scale to the clip. The shot
+  dialog's takes show 5 a row.
+- **Timeline**: snap reaches 8 px, as the Mixer's.
 
-## Known limits in 0.1.0-alpha.15
+## Known limits in 0.1.0-alpha.16
 
-- The first real downloads of MiniMax H3 and MiniMax H3 Image, Base and Base · int8, were not tried before the
-  release.
-- Long songs is built but was not tried end to end.
-- Ideogram 4.6 is tested on a Mac only. It quantises to `int8` at load; there are no `int8` files on disk for it.
-- The rest are as in 0.1.0-alpha.14.
+- ACE Music V1 Flash is tested on a Mac only.
+- Slow-mo fill is tested on a Mac only. GIMM-VFI takes minutes for a few seconds of video.
+- Assistant background runs were not tried end to end on a real project before the release.
+- Natural upscale is Mac only. Fast, Sharp and Best are untested on NVIDIA.
+- The rest are as in 0.1.0-alpha.15.
 
 ## Earlier releases
 
+- **0.1.0-alpha.15:** [Ideogram 4.6](/models/ideogram/), `int8` weights on disk for MiniMax H3, MiniMax H3 Image and
+  LTX-2.5, a [YuE2](/models/yue2/) Length cap, and the [Long songs](/plugins/skills/) skill.
 - **0.1.0-alpha.14:** [YuE2](/models/yue2/) songs up to about 12 minutes with an editable score and covers, song
   style as [Tags or Text](/studio/create/#style-as-tags-or-text), [turning a model off](/studio/models/#turn-a-model-off),
   and FLAC and 300 MB [audio uploads](/studio/gallery/#upload).
@@ -107,4 +117,4 @@ own words: split into parts, one style and seed, a voice test, then the parts jo
   [Web search](/plugins/web-search/), [skills](/plugins/skills/) and [Media tools](/plugins/media-tools/), render
   times on every take, a faster Gallery, and a Mac app that updates itself.
 
-Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.15/CHANGELOG.md).
+Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.16/CHANGELOG.md).
