@@ -18,13 +18,40 @@ import Showcase from '../layouts/Showcase.astro';
     <div class="models" aria-label="Model families">
       <span>Qwen Image 2.1</span><span>MiniMax H3 Image</span><span>Ideogram 4.6</span><span>LTX-2.5</span><span>MiniMax H3</span><span>Qwen3-TTS</span><span>ZONOS3</span><span>MiniMax Music 3</span><span>ACE Music V1 Flash</span><span>YuE2</span><span>ACE-Step 1.5</span><span>Stable Audio 3</span><span>MMAudio</span><span>Qwen3.8</span>
     </div>
-    <figure class="hero-shot" style="margin-inline:0">
-      <div class="window"><div class="bar"><i></i><i></i><i></i></div>
-        <img src="/screens/assistant-music.jpg" alt="Create in Music with the Assistant drawer: the 10:00 song take it made, the facts it checked, and three next steps with Listen to a middle clip marked Best">
+    <div class="hero-films">
+      <figure class="film main">
+        <button class="yt" type="button" data-id="mF5pq9PRx5s" aria-label="Play I Learned to Fly">
+          <img src="/films/i-learned-to-fly.jpg" alt="I Learned to Fly: a boy on a cliff at sunrise reaching for a red kite" width="1280" height="720">
+          <span class="play" aria-hidden="true"></span>
+        </button>
+        <figcaption><b>I Learned to Fly</b><span>Made in helmstudio · 11:18</span></figcaption>
+      </figure>
+      <div class="side-col">
+        <figure class="film side">
+          <button class="yt" type="button" data-id="Rnk_iAnoDv0" aria-label="Play the making-of">
+            <img src="/films/i-learned-to-fly-making-of.jpg" alt="The making-of: the Magic board beside a shot from the film" loading="lazy" width="1280" height="720">
+            <span class="play" aria-hidden="true"></span>
+          </button>
+          <figcaption><b>How it was made</b><span>Making-of · 5:27</span></figcaption>
+        </figure>
+        <ol class="steps" aria-label="How it was made">
+          <li>Song</li><li>Script</li><li>Sheets</li><li>Storyboard</li><li>Shots</li><li>4K export</li>
+        </ol>
       </div>
-    </figure>
+    </div>
   </header>
 </div>
+
+<script>
+  document.querySelectorAll('.yt').forEach((b) => b.addEventListener('click', () => {
+    const f = document.createElement('iframe');
+    f.src = `https://www.youtube-nocookie.com/embed/${b.dataset.id}?autoplay=1&rel=0`;
+    f.title = b.getAttribute('aria-label') || 'Video';
+    f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    f.allowFullscreen = true;
+    b.replaceWith(f);
+  }, { once: true }));
+</script>
 
 <section class="stage" id="assistant" aria-labelledby="assistant-h">
   <div class="wrap">
