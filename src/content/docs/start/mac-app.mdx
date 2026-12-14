@@ -32,9 +32,39 @@ port: the studio is at `https://127.0.0.1:8320`.
 
 2. Open it and drag helmstudio to Applications.
 
-3. The app is ad-hoc signed: the first time, right-click it › **Open**, then **Open** again.
+3. The app is not notarized by Apple yet, so macOS blocks the first open. Allow it once: see
+   [If macOS blocks helmstudio](/start/mac-app/#if-macos-blocks-helmstudio).
 
 </Steps>
+
+## If macOS blocks helmstudio
+
+helmstudio is signed but not notarized by Apple yet, so the first open shows **"helmstudio" Not Opened** (or "can't be
+opened because Apple cannot check it for malicious software"). Allow it once; later opens work as usual.
+
+<Steps>
+
+1. Open helmstudio from Applications. When macOS blocks it, press **Done** (not **Move to Trash**).
+
+2. Open **System Settings › Privacy & Security** and scroll down to **Security**.
+
+3. Next to **"helmstudio" was blocked to protect your Mac**, press **Open Anyway**.
+
+4. Confirm with your password or Touch ID, then press **Open Anyway** once more.
+
+</Steps>
+
+On macOS 14 and earlier you can instead Control-click (right-click) the app › **Open**, then **Open** again.
+
+**"helmstudio is damaged and can't be opened"**: the download kept Apple's quarantine flag. In Terminal, run this once,
+then open the app again:
+
+```sh
+xattr -dr com.apple.quarantine /Applications/helmstudio.app
+```
+
+Only do this for a helmstudio you downloaded from [GitHub releases](https://github.com/janishar/helmstudio/releases) or
+this site; compare its `SHA256SUMS` first.
 
 ## First open
 
