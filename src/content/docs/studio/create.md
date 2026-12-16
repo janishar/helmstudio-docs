@@ -267,7 +267,7 @@ To make a song:
 
 A chip the picked model can't use stays in place, greyed, with the reason on hover.
 
-![Create in Music on YuE2: a 0:33 song take with its waveform and the steps Compose, Synth, Decode and Saving above the strip of takes; below, Seed Random, Style with the Tags | Text toggle on Tags, the Lyrics box with its section tag chips and the Instrumental switch, the chips YuE2-3B, Auto and Plan: Full, and Generate reading ≈ 0:41 per 30 s · 21.3 GB; the right panel shows Plan Full, Seed Random, Guidance Auto and the output, memory and speed](/screens/create-yue2.jpg)
+![Create in Music on YuE2: a 6:35 song take drawn in the Wave look, the steps Compose, Synth, Decode and Saving above two takes; below, Seed Random, Style with the Tags | Text toggle on Tags, the Lyrics box with its section tag chips and the Instrumental switch, the chips YuE2-3B, Auto and Plan: Full, and Generate reading ≈ 0:58 per 30 s · 21.3 GB; the right panel shows Plan Full, Seed Random, Length and Guidance on Auto, and the output, memory and speed](/screens/create-yue2.jpg)
 
 On ACE-Step, a planner runs first: it rewrites the style and picks the values left on Auto. What it picked shows in
 the settings. To keep your style as written, turn on **No rewrite** under **Advanced**; the length is then 30 s
