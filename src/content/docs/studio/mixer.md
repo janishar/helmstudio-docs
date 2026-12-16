@@ -9,7 +9,7 @@ The Mixer is a multitrack mixer for your audio takes: songs, stems, voice and so
 with effects, sends and a fader. Split a song into stems, make part of it again with ACE-Step or YuE2, then export the mix or
 send it to the Timeline or Magic.
 
-![The Mixer: six stem tracks with waveforms under the ruler, the console of channel strips with a Reverb bus, the master, and the Inspector on Vocals](/screens/mixer.jpg)
+![The Mixer: a song in two parts drawn in the Wave look under the ruler and sections, their channel strips and a Reverb bus, the master at −35 LUFS, and the Inspector on Part 1 with its effects and Reverb send](/screens/mixer.jpg)
 
 ## The page
 
@@ -186,7 +186,7 @@ An FX bus strip shows its effect, its EQ, how many tracks send to it, **M**, **A
 **Rename**, **Colour ›**, **Effect ›**, **Mute**, **Automation**, **Turn off** and **Delete bus**. Right-click a send
 for **Post-fader**, **Pre-fader**, **Automation** and **Turn off**.
 
-![An FX bus: the Reverb bus strip, the master, and the Inspector with Reverb, Delay or Chorus, Room, Hall or Plate, Size, Mix, and the return's Volume and EQ](/screens/mixer-buses.jpg)
+![An FX bus: the Reverb bus strip on Room, the master, and the Inspector with Reverb, Delay or Chorus, Room, Hall or Plate, Size, Mix, and the return's Volume and EQ](/screens/mixer-buses.jpg)
 
 ## Groups
 
@@ -247,7 +247,7 @@ Each item greys when its own model is [turned off](/studio/models/#turn-a-model-
 While it runs, the range shows its step and percent, such as **Repaint 42%**, with **×** to stop. The header says
 **Regenerated** or **Regenerate failed** when it ends.
 
-![Regenerate part on a 16-second range of Vocals: Repaint picked, Snap, the style box, the Via song, XL turbo and 1 take chips, the estimate and Repaint](/screens/mixer-regenerate.jpg)
+![Regenerate part on a 90-second range of Part 1: Repaint picked, Snap, the style box, the XL turbo and 1 take chips, the estimate and Repaint](/screens/mixer-regenerate.jpg)
 
 ### Versions
 
