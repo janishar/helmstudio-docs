@@ -1,95 +1,81 @@
 ---
-title: What's new in 0.1.0-alpha.17
-description: "MiniMax H3 Base fp8 on NVIDIA: SGLang stays loaded between runs, Turbo 4, clearer errors."
+title: What's new in 0.1.0-alpha.18
+description: "Record, stretch and sidechain in the Mixer, Add a machine from Hosts, Gallery by session, a Wave look for sounds."
 sidebar:
   label: What's new
   order: 6
 ---
 
-0.1.0-alpha.17 is out, released on 14 December 2026 as a pre-release. Get it from
+0.1.0-alpha.18 is out, released on 16 December 2026 as a pre-release. Get it from
 [GitHub releases](https://github.com/janishar/helmstudio/releases). On a Mac from 0.1.0-alpha.2 on, choose
 **Check for updates…** in the app's menu. New installs: [Install and run](/start/install/).
 
-## MiniMax H3 on NVIDIA
+## Mixer: record, stretch, sidechain
 
-- **Base fp8** keeps its SGLang server loaded between runs of the same model and LoRA: no restart before each shot.
-  The Hosts card shows it as a resident component; progress counts the run's own steps.
-- **Turbo** and **Turbo 4** LoRAs run on Base fp8 (Turbo 4: References, 4 steps).
-- A shot is no longer slowed by unloading the model it is about to use.
-- A 15 s shot runs at 345 frames, SGLang's longest, instead of being refused.
-- A missing model file or a missing torch install is named at once.
+- **Record** from a mic onto a track at the playhead, with a count-in, a level meter and **Monitor**.
+- **Stretch and pitch** one clip: its length without its pitch, or its pitch without its length.
+- **Sidechain**: a compressor's **Key** picks another track or group, so the kick ducks the bass.
+- The Assistant and `helm mcp` can stretch and sidechain too.
 
-See [MiniMax H3](/models/minimax-h3/).
+See [Mixer](/studio/mixer/#record-from-a-mic).
 
-# Earlier: 0.1.0-alpha.16
+## Add a machine
 
-Released on 13 December 2026.
+**Settings › Hosts › Add a machine** names a machine, makes its logins and shows one command to paste on it: an
+NVIDIA PC (Linux, WSL2) or another Apple Silicon Mac. It links over an SSH tunnel or a direct TLS link (Tailscale or
+the LAN). **Rename…** and **Remove…** are on each host. See [Add a machine](/start/hosts/#add-a-machine).
 
-## Slow-mo fill
+## Gallery by session
 
-Slow a video clip down and a popup asks how to fill the new frames: **Repeat frames**, **RIFE** (the default) or
-**GIMM-VFI** (**Best**). A bar runs on the clip while it renders. The original take stays; fills are versions you can
-switch between or delete (**Delete unused…**). A plain edge drag past the take's end opens the same popup. See
-[Timeline](/studio/timeline/#slow-mo-fill) and [Magic](/studio/magic/#slow-mo-fill).
+**View ▾ › Group › Session**: a heading per session with its name, place and count, newest first. See
+[Gallery](/studio/gallery/#group-by-session).
 
-## Assistant background runs
+## Waveform look
 
-**Stop** frees the [Assistant](/studio/assistant/#background-runs) at once and the run goes on. A wait past 20 s moves
-to the background. A result card shows when it ends; in Auto the Assistant carries on, otherwise press **Continue**.
+**Wave** (the default) or **Bars**, per device, in [Settings › Appearance](/studio/settings/#appearance). Create's
+player and the full-screen viewer [zoom](/studio/create/#zoom-a-sound) (pinch, ⌘-scroll, − / +) and follow the
+playhead.
 
-## ACE Music V1 Flash
+## Assistant
 
-[ACE Music V1 Flash](/models/ace-music/) is a new song model and Create's default: songs up to 10 minutes with a score,
-**Cover**, **Retake** and score edits. On a Mac. ACE-Step 1.5 stays for the Mixer, a take's **Cover…** and Repaint,
-Extend and Lego.
+- Fewer "broken answer" ends.
+- It can open a mix in the Mixer.
+- It starts a new session for an unrelated piece of work.
 
 ## Export
 
-- An **Upscale** card with **Auto**, **Off**, **Fast**, **Sharp**, **Natural** (Mac only) and **Best** (SeedVR2), each
-  with its time.
-- **Save to**: **Gallery** or **Download**. Download keeps no take.
+With **Save to Download** and an upscale, the upscales the export made are cleared after the download. A failed or
+stopped export keeps them for a fast retry. See [Export](/studio/timeline/#export).
 
-See [Export](/studio/timeline/#export).
+## Mac app
 
-## Models
-
-- **[LTX-2.5](/models/ltx/#int8-files-on-disk)**: the Mac download fetches `int8` files from helmstudio's Hugging Face
-  repo. The `bf16` files are an optional add-on; **Quality** and **Low memory** are greyed without them. Long clips
-  decode in tiles, so a 13.4 s clip at 960 × 512 is no longer refused.
-- **[MiniMax H3 Image](/models/minimax-h3-image/#memory-and-speed)**: references shrink to fit memory, never below
-  1024 pixels.
-
-## Storage
-
-[Settings › Storage](/studio/settings/#storage) shows how much disk models, takes, the database and caches use.
-
-## Mixer
-
-- [EQ](/studio/mixer/): **12** or **48 dB** cut slopes, and Q by drag.
-- **Snap**: clips and their edges snap to the playhead and to other clips.
-
-## Music video skill
-
-A [Music video](/plugins/skills/) skill, on by default. The Assistant makes a music video from a song on a Magic board.
+A big export's save survives a storage restart: storage uses less memory, and the save retries for about 2 minutes,
+with a **Saving** line.
 
 ## Fixes
 
-- **Magic**: a shot's reference strip shows each frame panel's own picture. Keyframes times scale to the clip. The shot
-  dialog's takes show 5 a row.
-- **Timeline**: snap reaches 8 px, as the Mixer's.
-- **Slow-mo fill**: never blends across a hard cut inside a take; the nearer real frame repeats there.
-- **Magic and Timeline**: the player no longer goes black and jumps on a slowed shot.
+- **Magic**: a shot whose take is already the board's size no longer shows **Made at**. The Sample board saves.
+- **Slow-mo**: **Delete unused** removes the versions a newer one replaced. A fill started outside the board's edit
+  shows its waiting state on the shot and the Timeline clip.
+- **Mixer**: **Record** no longer fails as **Mic blocked**. A keyed strip's title shows on its **Comp** chip only.
+- **Timeline**: a move right after a trim keeps the trim.
+- A crowded header keeps its page title.
 
-## Known limits in 0.1.0-alpha.16
+## Known limits in 0.1.0-alpha.18
 
-- ACE Music V1 Flash is tested on a Mac only.
-- Slow-mo fill is tested on a Mac only. GIMM-VFI takes minutes for a few seconds of video.
-- Assistant background runs were not tried end to end on a real project before the release.
-- Natural upscale is Mac only. Fast, Sharp and Best are untested on NVIDIA.
-- The rest are as in 0.1.0-alpha.15.
+- The live preview clip while a video runs is not in yet.
+- Add a machine: a second machine joined to the Mac app is not yet tried for real. No IPv6.
+- Mixer: CPU use with many sidechained compressors is not measured. MIDI, virtual instruments and effect plugins are
+  not in yet.
+- The rest are as in 0.1.0-alpha.17.
 
 ## Earlier releases
 
+- **0.1.0-alpha.17:** [MiniMax H3](/models/minimax-h3/) Base fp8 on NVIDIA keeps its SGLang server loaded between
+  runs, the Turbo and Turbo 4 LoRAs run on it, and a 15 s shot runs instead of being refused.
+- **0.1.0-alpha.16:** [Slow-mo fill](/studio/timeline/#slow-mo-fill) (RIFE, GIMM-VFI), Assistant
+  [background runs](/studio/assistant/#background-runs), [ACE Music V1 Flash](/models/ace-music/), Export
+  [upscale choices and Save to](/studio/timeline/#export), and [Settings › Storage](/studio/settings/#storage).
 - **0.1.0-alpha.15:** [Ideogram 4.6](/models/ideogram/), `int8` weights on disk for MiniMax H3, MiniMax H3 Image and
   LTX-2.5, a [YuE2](/models/yue2/) Length cap, and the [Long songs](/plugins/skills/) skill.
 - **0.1.0-alpha.14:** [YuE2](/models/yue2/) songs up to about 12 minutes with an editable score and covers, song
@@ -134,4 +120,4 @@ A [Music video](/plugins/skills/) skill, on by default. The Assistant makes a mu
   [Web search](/plugins/web-search/), [skills](/plugins/skills/) and [Media tools](/plugins/media-tools/), render
   times on every take, a faster Gallery, and a Mac app that updates itself.
 
-Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.16/CHANGELOG.md).
+Every change is in the [changelog](https://github.com/janishar/helmstudio/blob/v0.1.0-alpha.18/CHANGELOG.md).

@@ -265,11 +265,13 @@ Press **Export** in the sequence bar. One screen, no scrolling. The top shows th
    - Each picture is fitted by its fit, slowed or sped-up clips are retimed, and fades, crossfades and Duck music are
      applied. Sound is always re-encoded, so cuts stay in sync.
 5. **Save to**: **Gallery** (the default) or **Download**. Download saves the file in your browser and keeps no take. Your
-   last pick is remembered.
+   last pick is remembered. With **Download** and an upscale, the upscales the export made are cleared after the
+   download (**Upscales cleared after download**). A failed or stopped export keeps them, so a retry is fast.
 6. Press **Export**. The host it runs on shows at the bottom left. You can leave the screen: the export keeps going.
 
 The video lands in the Gallery as a take (**From Timeline**), unless you chose **Download**. Open it from the dialog when it is done. An export can
-be up to 2 hours long and about 32 GB.
+be up to 2 hours long and about 32 GB. After the last frame the dialog shows **Saving** while the file is stored. In
+the Mac app, if storage restarts then, the save retries for about 2 minutes.
 
 With [Media tools](/plugins/media-tools/) on, you can trim or re-sound an export in the Gallery, and the Assistant can
 look at its frames.

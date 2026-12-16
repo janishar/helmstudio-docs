@@ -1,11 +1,11 @@
 ---
 title: MCP tools
-description: The 87 tools and two resources helm mcp offers, by group, with what each one does and whether it writes.
+description: The 90 tools and two resources helm mcp offers, by group, with what each one does and whether it writes.
 sidebar:
   order: 2
 ---
 
-`helm mcp` offers 87 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
+`helm mcp` offers 90 tools and two resources. **Read** tools never change anything. **Write** tools may ask first,
 depending on your client. **Destructive** tools are marked so your client can ask before each call. See
 [Use helmstudio from Claude](/mcp/) to set it up.
 
@@ -33,6 +33,9 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | Tool | Kind | What it does |
 |---|---|---|
 | `hosts` | Read | The machines: up, busy, memory, and how many runs wait on each. |
+| `manage_hosts` | Destructive | Admins: `add` a machine (returns its one-time join command; no key), `rename` a host's label, or `remove` a machine added in the app (its logins stop at once). See [Add a machine](/start/hosts/#add-a-machine). |
+| `storage` | Read | Disk use: your takes by kind. For an admin, also each host's disks, models, caches, the app and the database. |
+| `clear_caches` | Destructive | Admins: clears a host's caches (LoRA copies, download leftovers). Never models. |
 | `models` | Read | The models: variants, add-ons, licences, which machine has each downloaded, and which you turned off. |
 | `edit_model` | Write | Turns a whole model off for you (hidden where you pick, runs refused, freed from the machines' memory) or on again. Weights, takes and saved work stay. |
 | `read_model_guide` | Read | A model family's whole guide (good and weak at, settings, pitfalls) and its recipes, to write prompts from. |
@@ -41,7 +44,7 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 
 | Tool | Kind | What it does |
 |---|---|---|
-| `search_takes` | Read | Searches your gallery: words in the title, prompt, @elements, workflow or model. `stack_id` lists a stack's versions; `place` keeps one project, board or batch; `group: name` lists [name stacks](/studio/gallery/#name-stacks) and `name_key` one's takes. |
+| `search_takes` | Read | Searches your gallery: words in the title, prompt, @elements, workflow or model. `stack_id` lists a stack's versions; `place` keeps one project, board or batch; `group: name` lists [name stacks](/studio/gallery/#name-stacks) and `name_key` one's takes; `group: session` lists takes [by session](/studio/gallery/#group-by-session), newest session first. |
 | `list_places` | Read | Where your takes were made (Create projects, Magic boards, batches), with counts. |
 | `get_take` | Read | One take with a small thumbnail the agent can see (a video as a 12-frame picture), what was made from it, where it can be used, and the decisions about it. A video or audio take has its facts: length, loudness, peak, silence at the ends, an abrupt end and scene cuts. |
 | `listen` | Write | Asks the local listen model one question about a video or audio take's sound and picture, with a transcript. Says which model answered. See [Qwen Omni](/models/qwen-omni/). |
@@ -54,7 +57,7 @@ Inputs such as images and clips are passed as **take ids**. `upload` turns a loc
 | `get_score` | Read | A [YuE2](/models/yue2/#edit-the-score) take's score (ABC), with its plan, sections and tempo. |
 | `render_score` | Write | Renders an edited YuE2 score as a new take, a version of the old one, with its style, lyrics and seed. Keep the voices Vocal and Ins. Returns the run (`wait_run`). |
 | `upload` | Write | Uploads a local PNG, JPEG or WebP image, a WAV, MP3, M4A or FLAC sound (an Apple Lossless M4A becomes a FLAC), or an H.264 MP4 video (up to 2 GB), up to 10 minutes, as a take, to use as an input. |
-| `delete_take` | Destructive | Deletes a take from your gallery. Cannot be undone. |
+| `delete_take` | Destructive | Deletes a take from your gallery. Cannot be undone. With an original, `unused_fills` deletes its slow-mo fill versions nothing plays; with a source, `unused_stretches` its Mixer stretch versions no clip plays. |
 | `list_library` | Read | Your elements, looks, voices and LoRAs. With a pipeline id, that pipeline's memory. |
 | `add_to_library` | Write | Adds an element (`@handle`) from 1 to 4 image takes, a look (words, images, LoRAs, or a take's settings), or a voice cloned from 3 to 30 s of a take (`consent: true`). |
 | `edit_library_item` | Destructive | Changes a library item's name, notes, handle, pictures, or a character's voice; `delete: true` deletes it. Cannot be undone. |
@@ -99,7 +102,7 @@ Videos drawn by code: titles, credits, maps, diagrams, fillers and overlays. See
 | `timeline_revisions` | Read | A sequence's history (the last 100 revisions: who, via what, which ops), or one revision. |
 | `restore_timeline` | Destructive | Brings back a kept revision as a new one. |
 | `add_to_timeline` | Write | Appends takes in order (V1, or A2 to A9 for sound). Without a timeline id, makes a new sequence. |
-| `export_timeline` | Write | Exports the current revision as a video take. `settings` takes a preset (`match`, `youtube_1080p`, `youtube_4k`, `reel` for a 9:16 sequence, `prores_master`) and any field to change: `video`, `container` (`mp4` or `mov`), `size`, `fps`, `quality`, `audio`, `range`, `name`. See [Export](/studio/timeline/#export). `out` waits and saves the file; `plan_only` returns only the plan. `upscale` upscales shots smaller than the sequence first. |
+| `export_timeline` | Write | Exports the current revision as a video take. `settings` takes a preset (`match`, `youtube_1080p`, `youtube_4k`, `reel` for a 9:16 sequence, `prores_master`) and any field to change: `video`, `container` (`mp4` or `mov`), `size`, `fps`, `quality`, `audio`, `range`, `name`. See [Export](/studio/timeline/#export). `out` waits and saves the file; `plan_only` returns only the plan. `upscale` upscales shots smaller than the sequence first. `save: download` (with `out`) keeps no take, and clears the upscales it made. |
 
 ### Editing a sequence
 
@@ -151,12 +154,12 @@ it is called.
 | Tool | Kind | What it does |
 |---|---|---|
 | `list_mixes` | Read | Your mixes, newest first; `q` finds them by name. |
-| `show_mix` | Read | One mix: its revision, tracks and clips, strips, effects, sends, automation, buses, master, sections, versions and running regenerates. |
+| `show_mix` | Read | One mix: its revision, tracks and clips (a clip's stretch), strips, effects (a compressor's key), sends, automation, buses, master, sections, versions, running regenerates and stretches (running, ready or failed). |
 | `mix_frame` | Read | A mix at a time: the section, each track's clip, level, pan, output and sends, each bus's level, and the estimated loudness. |
 | `create_mix` | Write | A new mix: empty, or a track per audio take. |
 | `split_stems` | Write | Splits an audio take into stems, each a new take: htdemucs (vocals, drums, bass, other) or `bs-roformer-sw` (adds guitar and piano). |
 | `try_mix_edit` | Read | Tries edits without saving: the diff and warnings, or the edit that fails and why. |
-| `edit_mix` | Destructive | Applies edits (tracks, clips, strips, effects, buses, groups, sends, automation, master), all or nothing, as one undo step. |
+| `edit_mix` | Destructive | Applies edits (tracks, clips, strips, effects, buses, groups, sends, automation, master), all or nothing, as one undo step. A clip's `stretch` sets its length (`ratio` 0.5 to 2) and pitch (`semitones` −12 to 12); a compressor's `key` sidechains it to a track or group. |
 | `regenerate_part` | Write | Makes part of a clip again (repaint a 3 to 90 s range, cover, new take; a stem via the song, the stem or Lego), or `new_part`: a new instrument on a new track. `variant` picks the model: `yue2` for a cover or new take of a whole song, with `plan` `melody` or `full` for a cover; a new take on a YuE2 song uses YuE2 without it. `wait: true` waits for the end. |
 | `render_mix` | Write | Renders the mix, the master, the stems (a ZIP) or a take per track. `out` waits and saves the file. |
 | `send_mix_to_timeline` | Write | Each track rendered through its strip, then a new sequence with each on its own audio track (up to 8). |

@@ -28,8 +28,8 @@ seeds. Every take of one Magic panel or shot is one stack too. A video made from
 - The side panel's **Versions** strip shows the whole stack, oldest first.
 - Right-click an opened version for **Make cover**. Right-click a stack for **Open stack**, **Star all**, **Add all to
   timeline** or **Delete N takes…**.
-- **View ▾ › Group** picks one of **None**, **Similar** (versions, as above) and **Name** (below). **None** shows
-  every take on its own.
+- **View ▾ › Group** picks one of **None**, **Similar** (versions, as above), **Name** and **Session** (below).
+  **None** shows every take on its own.
 
 ### Name stacks
 
@@ -43,6 +43,21 @@ seeds. Every take of one Magic panel or shot is one stack too. A video made from
 - Right-click it for **Open stack** or **Names off**.
 
 ![The Gallery's View menu: Group None, Similar or Name, and Sort](/screens/gallery-name-stacks.jpg)
+
+### Group by session
+
+**View ▾ › Group › Session** puts the takes under a heading per session, newest first. It is off by default and
+remembered.
+
+- Each heading has the session's name, its place (**Create** or **Magic**) and its count. It stays at the top while
+  you scroll its takes.
+- Click a heading to collapse or expand it.
+- Takes from no session come last, under **No session**.
+- Right-click a heading for **Open project** (or **Open board**, **Open batch**), **Rename…**, **Collapse** or
+  **Expand**, **Collapse all**, **Select all N** and **Delete session…**. Rename and Delete are on Create sessions;
+  a deleted session's takes stay, under **No session**.
+
+![The Gallery grouped by session: Making-of narration and Jungle song from Create, I Learned to Fly from Magic, and No session, each with its count and takes](/screens/gallery-sessions.jpg)
 
 ## Find takes
 

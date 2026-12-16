@@ -1,6 +1,6 @@
 ---
 title: Hosts and runners
-description: How Macs and NVIDIA machines run models, where a run goes, how memory is managed, and how to add an NVIDIA host.
+description: How Macs and NVIDIA machines run models, where a run goes, how memory is managed, and how to add a machine.
 sidebar:
   order: 5
 ---
@@ -25,16 +25,21 @@ run waits until they have.
 
 The Mac app starts its runners itself. From source, start them with `make runners`. See [Install and run](/start/install/).
 
+## More machines
+
+An NVIDIA PC or another Apple Silicon Mac joins as one more host. The quickest way is
+[Add a machine](#add-a-machine) in Settings › Hosts.
+
 ## NVIDIA hosts
 
-A machine with an NVIDIA GPU joins as one more host, in one of two ways:
+A machine with an NVIDIA GPU joins as one more host. Set up by hand, it joins in one of two ways:
 
 - **On the stack's own machine** (Linux, or Windows with WSL2): the runners run on the machine itself, on the card's
   own driver. The `torch` runner, and a `native` runner for MiniMax H3 video when SGLang is installed. See
   [An NVIDIA card](/start/install/#an-nvidia-card).
 - **A separate NVIDIA host** (Linux): the runners run as containers built on that machine, and reach a stack on
   another machine. The `torch` runner, and a `native` runner for MiniMax H3 video and ZONOS3. See
-  [Add an NVIDIA host](#add-an-nvidia-host).
+  [A separate NVIDIA host](#a-separate-nvidia-host).
 
 Its budget is the GPU's memory minus a reserve.
 
@@ -81,7 +86,83 @@ helm hosts unload <host> --all
 
 See [The helm CLI](/mcp/helm-cli/) for the rest.
 
-## Add an NVIDIA host
+## Add a machine
+
+An admin adds an NVIDIA PC (Linux, or Windows with WSL2) or another Apple Silicon Mac from the app. helmstudio makes
+the machine's logins and shows one command to paste on it.
+
+![Settings › Hosts: three host cards, one Waiting for its command, and Add a machine with the command to paste on a Linux machine, Copy, Waiting for the machine… and Expires in 59 min](/screens/hosts-add-machine.jpg)
+
+<Steps>
+
+1. Open [Settings › Hosts](/studio/settings/#hosts) and press **Add a machine**.
+2. Type a **Name**: 2 to 16 lower-case letters and digits, such as `lab`. It is the host's id and never changes.
+   **Label** (optional) is the name shown for it.
+3. Pick the **Machine**: **NVIDIA · Linux/WSL2** or **Mac**.
+4. Pick the **Link**:
+   - **Tunnel** (the default): the stack's machine opens an SSH tunnel to it. Fill in **SSH** (`user@address`) and
+     **Port** (22 by default).
+   - **Direct**: the machine reaches the stack over your tailnet or LAN. Greyed (**No link set**) until a link address
+     is set. See [Direct link](#direct-link).
+5. Press **Make command**.
+6. **Copy** the command under **On** `<name>` and paste it in a terminal on the machine. With **Tunnel**, also run
+   the line under **On this machine** on the stack's machine.
+7. Wait for **Connected**, with the machine's GPU and memory. Press **Done**.
+
+</Steps>
+
+The command looks like this (on a Mac it first checks for the Command Line Tools):
+
+```sh
+git clone -b <release> https://github.com/janishar/helmstudio && cd helmstudio && .tools/join-host <token>
+```
+
+The token in it works once, for 1 hour (**Expires in N min**). An expired command shows **Command expired**; press
+**New command**.
+
+### What the command does
+
+- Checks what the machine needs, and prints the line that installs each missing piece. It never runs `sudo`.
+- Trades the token for the machine's own logins, over TLS. No key is in the command.
+- Asks for the models folder (`~/helmstudio-models` by default).
+- Starts the runners on the machine itself, with no container.
+
+| Machine | Needs | Runners |
+|---|---|---|
+| NVIDIA (Linux, WSL2) | The NVIDIA driver (`nvidia-smi`), `uv`, `ffmpeg`, `git`, `make` | `torch`, and `native` when SGLang is installed |
+| Mac (Apple Silicon) | macOS 15 or later, the Command Line Tools, and `uv`, `ffmpeg`, `cmake` from Homebrew | `mlx`, `torch` and `native`, as on the stack's Mac |
+
+Then download models to it in [Models](/studio/models/). Code shots stay on the stack's own Mac. A second Mac can't be
+named `mac`.
+
+While it waits, the host's card shows **Waiting**, **Joining** or **Expired**.
+
+### Direct link
+
+**Direct** needs the stack's **link address**: a tailnet name or IP, or a LAN address. Set it with the **Link** chip
+in the Hosts header (**Link: off** until set).
+
+- The stack then listens on that address only, on two TLS ports: **4443** (NATS) and **8334** (storage).
+- In the Mac app, **Save** sets it; it restarts Kong and storage. **Turn off** removes it.
+- On a Docker or source stack, the chip shows the line to run: `make up STACK_LINK=<address>`.
+
+A tailnet name or a `.local` name is the better pick: a LAN IP that changes breaks direct hosts until it is set again.
+
+### Rename or remove a host
+
+A host card's **⋯** has:
+
+- **Rename…**: changes its **Label**. The **Id** stays.
+- **Copy command**: a new command for that machine (the old unused one stops working). Use it to join a reinstalled
+  machine.
+- **Remove…**: **Remove** stops its logins and storage key at once. Only for a machine added here; a host set up by
+  hand is removed where it was set up.
+
+The Assistant and [helm mcp](/mcp/tools/#machines-and-models) can add, rename and remove machines too (admins only).
+
+## Add an NVIDIA host by hand
+
+Use these steps when Add a machine does not fit your setup.
 
 ### On the stack's own machine
 

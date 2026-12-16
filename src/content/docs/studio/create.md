@@ -275,6 +275,17 @@ unless you set it.
 
 An ACE-Step song with tagged lyrics shows its sections over the waveform on the stage. Click one to play from there.
 
+### Zoom a sound
+
+A sound's player on the stage, and in the full-screen viewer, zooms in:
+
+- Pinch, or ⌘ + scroll (Ctrl + scroll off the Mac), zooms about the pointer.
+- **−**, **+** and **Fit** (⌘−, ⌘=, ⇧Z while the player has focus) zoom about the playhead. **Fit**
+  shows once zoomed in.
+- Zoomed in, the view follows the playhead. Scroll sideways to look elsewhere.
+
+**Wave** or **Bars** is set in [Settings › Appearance](/studio/settings/#appearance).
+
 ### Style as Tags or Text
 
 The style field has a **Tags | Text** toggle.

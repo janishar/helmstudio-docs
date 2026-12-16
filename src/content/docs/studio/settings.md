@@ -47,6 +47,12 @@ Pick one of seven themes. It applies at once and is saved on this device.
 
 Each card is painted in its own theme, so you can see it before you choose.
 
+**Waveform · this device** picks how sounds are drawn: **Wave** (the default) or **Bars**. It applies at once in
+Create's player, the full-screen viewer, the Timeline and the Mixer. See
+[Zoom a sound](/studio/create/#zoom-a-sound).
+
+![Settings › Appearance: the theme cards, then Waveform · this device with Wave picked and Bars](/screens/waveform-look.jpg)
+
 ### Memory
 
 What the Assistant keeps about you: only yours, the same list as in its drawer. See
@@ -247,7 +253,8 @@ memory and what fills it, the **Current run**, and its **Resident components**: 
 - **Idle**: minutes before unloading (0 = never).
 - **Envs**: the runtimes on the host.
 
-To add a machine, see [Hosts](/start/hosts/).
+The header has **Add a machine** and the **Link** chip. A card's **⋯** also has **Rename…**, **Copy command** and
+**Remove…** for a machine added here. See [Add a machine](/start/hosts/#add-a-machine).
 
 ### API keys
 

@@ -62,19 +62,22 @@ the same greying and reasons. Its replies are short: the result or the question 
 - **Create**: write prompts with `@elements`, pick looks and voices, switch Image, Video, Voice, Music or Sound, pick the workflow,
   variant, Run on and preset, set size, steps, seeds and LoRAs, and prepare **Generate**. It can stop a run and
   explain a failed one. When it switches to a voice workflow, it writes the spoken line (or a dialogue script) itself.
+  For a new piece unrelated to the open session (a new song, film or idea), it starts and names a new session first.
 - **Graph**: build a workflow from a description and fix its problems.
 - **Pipelines**: turn a brief into a pipeline, test a judge, and start, pause, resume, retry or stop a batch.
 - **Magic**: build a board from a brief, change blocks, run them, compare and pin takes, and send the board to the
   Timeline. See [On a Magic board](#on-a-magic-board).
-- **Mixer**: add and split tracks, set strips, effects, buses, groups, sends and automation, regenerate a part,
-  master, export, and send to the Timeline or Magic. See [Mixer](/studio/mixer/).
+- **Mixer**: open a mix, add and split tracks, set strips, effects, buses, groups, sends and automation, stretch
+  and pitch a clip, sidechain a compressor, regenerate a part, master, export, and send to the Timeline or Magic.
+  Recording stays yours. See [Mixer](/studio/mixer/).
 - **Timeline**: place, trim, split and order clips, make shots and voice lines, re-render, and export with a preset
   or its own settings.
-- **Gallery**: find takes, filter, sort, star, rename and delete them, with a card for each delete (such as exports
+- **Gallery**: find takes, filter, sort, group by session, star, rename and delete them, with a card for each delete (such as exports
   it made by mistake).
 - **Code shots**: make and edit [code shots](/studio/code-shots/), with a style that fits or **Free**, on Create or on
   a Magic board.
 - **Models**: explain variants, add-ons, licences and machines. For an admin, it prepares a download.
+- **Hosts** (admins): add a machine (it shows the command to paste), rename a host, or remove one after your Yes.
 
 It can also read how long each take took to render, to tell you what a change will cost in time.
 
@@ -310,7 +313,7 @@ While it works, a bubble at the bottom of the chat counts the seconds: **Thinkin
 
 - A failed step or a provider's error shows in plain words. **Details** opens the raw text.
 - If the model gives a broken answer twice, the chat says "The model gave a broken answer twice." **Retry** sends your
-  last message again.
+  last message again. A tool input the model wraps by mistake is now unwrapped instead, so this is rarer.
 - If you reach a per-user cap, the message box stays shut until the cap resets (**Daily limit · back at …**).
 - If your Claude subscription reaches its usage limit, the chat says **Claude limit reached · resets …** with the
   time, and the message box stays shut until then.

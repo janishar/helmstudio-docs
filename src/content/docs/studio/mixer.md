@@ -1,6 +1,6 @@
 ---
 title: Mixer
-description: Mix audio takes as tracks with channel strips, EQ, effects, FX buses and groups; split songs into stems, make a part again, and export the mix or its stems.
+description: Mix audio takes as tracks with channel strips, EQ, effects, FX buses and groups; record from a mic, stretch and pitch a clip, sidechain, split songs into stems, make a part again, and export the mix or its stems.
 sidebar:
   order: 2.3
 ---
@@ -17,17 +17,18 @@ The Mixer is in the rail after **Magic**.
 
 - **Header**: the mix's name (open it for your mixes and **New mix**; right-click it for the mix's menu), its length,
   the **Inspector** and **Console** toggles, **Versions**, the **Undo** and **Redo** icons, and **Export ▾**.
-- **Tracks**: a lane per track under the ruler and the song's sections. Each lane head has the track's name, **M**
-  and **S**. The **+** row below the last lane adds a track; so does a right-click on the empty area.
+- **Tracks**: a lane per track under the ruler and the song's sections. Each lane head has the track's name, **M**,
+  **S** and **R** (arm to record). The **+** row below the last lane adds a track; so does a right-click on the empty area.
 - **Console** (bottom): a channel strip per track, then the groups, then the FX buses, and the **Master** at the
   right. The **+** after the strips opens **Add**.
 - **Inspector** (right): the selected track, clip or bus. It shows once something is selected.
-- **Transport**: **Play**, **To the start**, the time, and the zoom (zoom out, zoom in, the span in view, **Fit**),
+- **Transport**: **Play**, **Record**, **To the start**, the time, and the zoom (zoom out, zoom in, the span in view, **Fit**),
   as on the [Timeline](/studio/timeline/#zoom).
 
 | Key | Does |
 |---|---|
 | Space | Play or pause |
+| **R** | Record, or stop recording |
 | **I** | Show or hide the Inspector |
 | **C** | Show or hide the console |
 | **S** | Split the selected clip at the playhead |
@@ -55,8 +56,8 @@ Create**, **Split stems** or **Empty track**. A mix holds up to 16 tracks.
 - Drag a clip to move it, also onto another track. Drag its ends to trim it.
 - **Snap**: a dragged clip, a trimmed edge and a range snap to the playhead and to the starts and ends of clips on any
   track. The magnet in the toolbar turns it on or off. Hold ⌘ to skip it for one drag.
-- Right-click a clip: **Split at playhead**, **Fade ›**, **Duplicate**, **Loop ›**, **Regenerate part ›**,
-  **Versions ›**, **Show in Gallery** and **Delete**.
+- Right-click a clip: **Split at playhead**, **Fade ›**, **Duplicate**, **Loop ›**, **Stretch and pitch…**,
+  **Stretch ›**, **Regenerate part ›**, **Versions ›**, **Show in Gallery** and **Delete**.
 - Hover a clip for its name and length.
 
 ### Loop a clip
@@ -66,6 +67,52 @@ Create**, **Split stems** or **Empty track**. A mix holds up to 16 tracks.
 
 Each repeat is its own clip. A choice with no room is greyed with the reason, such as **Next clip in the way**. One
 **Undo** takes the loop back.
+
+## Record from a mic
+
+Record onto a track at the playhead while the mix plays.
+
+1. Click **R** on a lane head to arm its track (one at a time). Its menu also has **Arm to record**. With nothing armed, **Record** adds a **Mic** track and
+   arms it.
+2. Put the playhead where recording starts.
+3. Press **Record** (or **R**). A count-in plays first, then it records.
+4. Press **R** or Space to stop.
+
+The recording lands as a clip where it started, as a lossless WAV take. It is named after the track, such as
+**Guitar 1**. If a clip is in the way, it goes on a new track under it. A recording stops by itself at 10 minutes.
+
+- The armed track's Inspector has **Input** (the mic), a level meter, **Count-in** (**Off**, **1 bar**, **2 bars**)
+  and **Monitor** (hear the input through the track).
+- Right-click **Record** for **Input ›**, **Count-in ›**, **Click** (a metronome while recording) and **Offset…**
+  (−300 to 300 ms, per mic, to line the clip up).
+- Space or Esc during the count-in cancels it; nothing is written.
+- While it saves, the clip shows **Saving N%**. If it fails, **Not saved** with **Retry** and **Download WAV**.
+
+| Note | What to do |
+|---|---|
+| **Mic blocked** | Allow the mic in the browser, then **Try again**. |
+| **Mic off in System Settings** | In the Mac app: **Open**, and allow helmstudio. |
+| **No mic** | Connect a mic. |
+| **Needs HTTPS** | Open helmstudio over HTTPS or on localhost. |
+
+![The Mixer recording a Guitar track: its R armed and a 0:14 clip growing at the playhead, and the Inspector's Input with MacBook Pro Mic, the level meter, Count-in 1 bar and Monitor](/screens/mixer-extras.jpg)
+
+## Stretch and pitch a clip
+
+Change a clip's length without its pitch, or its pitch without its length.
+
+1. Right-click a clip › **Stretch and pitch…** (or use the Inspector's row).
+2. Set **Length** (50 to 200%) and **Pitch** (−12 to +12 st). The popup shows the length before and after.
+3. **Formants** keeps a voice natural. It is on by default for vocals and voice.
+4. Press **Apply**. ↺ resets.
+
+Or hold ⌥ (Alt) and drag a clip's edge: the length follows, the pitch stays.
+
+- The stretch renders in the background. Until it is done, the clip shows **Stretch N%** with **×** to stop, and plays
+  the original. Export says **Still stretching** until it is done.
+- Done, the clip shows a badge such as **120% · +2 st**. A failed one says **Stretch failed**; right-click › **Retry**.
+- **Stretch ›** lists **Original** and the versions made from the take. **Delete unused…** removes the versions no
+  clip plays; the original stays.
 
 ## Channel strips
 
@@ -92,7 +139,7 @@ Each effect opens in a popup with an on switch and a reset icon.
 | Effect | Settings |
 |---|---|
 | **EQ** | 8-band parametric. Each band: **Bell**, **Low shelf**, **High shelf**, **Low cut**, **High cut** or **Notch**, with **Freq**, **Gain** (±18 dB) and Q. |
-| **Comp** | **Thresh**, **Ratio**, **Makeup**, and the presets **Gentle**, **Vocal** and **Punch**. |
+| **Comp** | **Thresh**, **Ratio**, **Makeup**, **Key** (sidechain), and the presets **Gentle**, **Vocal** and **Punch**. |
 | **Delay** | **Time** (1/4, 1/8, 1/8., 1/16), **Feedback**, **Mix**, **Ping-pong** and **Tempo** (BPM). |
 | **Limiter** | **Ceiling** and **Release**. |
 
@@ -109,6 +156,16 @@ In the EQ:
 - On a cut or notch band, a vertical drag sets Q. On any band, ⌥-drag sets Q.
 
 Groups, FX buses and the master have an EQ too.
+
+### Sidechain
+
+A compressor's **Key** picks what drives it: **Itself** (the default), another track, or a group. Key the bass's
+compressor to the kick, and the kick ducks the bass.
+
+- The key listens before the source's fader, so a quiet kick still ducks fully.
+- A strip can't key itself, and a key that makes a loop is greyed (**Loop**).
+- The strip's **Comp** row shows the key's name (hover: **Comp ← Kick**).
+- Deleting the source takes the key off.
 
 ## FX buses and sends
 
@@ -261,8 +318,9 @@ revision as a new one.
 
 ## With the Assistant
 
-The [Assistant](/studio/assistant/) can do everything on this page: "Lower the drums 3 dB", "Master to −14", "split
-this song", "add a reverb bus and send the vocals to it". Each change shows as a card with **Apply**; a regenerate
+The [Assistant](/studio/assistant/) can do everything on this page but record: "Lower the drums 3 dB", "Master to
+−14", "split this song", "add a reverb bus and send the vocals to it", "slow the bass clip to 90%", "duck the bass
+with the kick". It can also open another mix. Each change shows as a card with **Apply**; a regenerate
 shows its estimate first.
 
 Over [helm mcp](/mcp/tools/#mixer), the same tools work from an agent outside the app.
